@@ -29,5 +29,8 @@ export function cargarSesion(deps: DepsSesion) {
       c.header('Set-Cookie', cookieBorrado(seguro), { append: true });
     }
     await next();
+    // Una respuesta con Set-Cookie (y el token, si se renueva) nunca debe cachearse,
+    // aunque el handler olvide la cabecera.
+    if (c.res.headers.has('set-cookie')) c.header('Cache-Control', 'no-store');
   });
 }

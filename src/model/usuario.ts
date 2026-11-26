@@ -1,5 +1,6 @@
 // Modelo User. Las cuentas se crean por invitación (nunca registro público)
 // y nacen con email_verified=false. Email único sobre lower(email).
+import { randomBytes } from 'node:crypto';
 import type { Sql } from './db.js';
 import { DatosNoValidosError } from './errores.js';
 import { hashPassword } from './password.js';
@@ -73,6 +74,23 @@ export async function crearUsuario(sql: Sql, actorId: string | null, datos: Dato
     if (err.code === '23505' && err.constraint_name === 'user_email_lower_uk') throw new EmailYaRegistradoError();
     throw e;
   }
+}
+
+// Por invitación solo se dan de alta empresas y alumnos; el staff (ADMIN) va aparte.
+const ROLES_INVITABLES: readonly string[] = ['SOCIO', 'ALUMNO'];
+
+/**
+ * Alta por invitación: el invitado elegirá su contraseña con el enlace de un
+ * solo uso, así que la cuenta nace con una aleatoria (256 bits) que nadie conoce.
+ */
+export async function invitarUsuario(
+  sql: Sql,
+  actorId: string | null,
+  datos: { email: string; rol: Rol },
+): Promise<UsuarioPublico> {
+  if (!ROLES_INVITABLES.includes(datos.rol)) throw new DatosNoValidosError('Rol no válido para una invitación');
+  const passwordAleatoria = randomBytes(32).toString('base64url');
+  return crearUsuario(sql, actorId, { email: datos.email, password: passwordAleatoria, rol: datos.rol });
 }
 
 export async function buscarUsuarioPorEmail(sql: Sql, email: string): Promise<UsuarioConHash | null> {
