@@ -44,6 +44,14 @@
     "tests/model/sesion.test.ts": {
       "sha256": "3962a820ef4f79b2dfd16d136cb5c2fbffffb4f79a3b7f9af5e9efafe55a3a86",
       "lockedAt": "2026-11-26T11:14:59.681Z"
+    },
+    "tests/model/db-destino.test.ts": {
+      "sha256": "d4bbba02828333bbfbe4c158249305b19a49d1af1670db8154ea5c30216721ab",
+      "lockedAt": "2026-11-26T11:19:22.408Z"
+    },
+    "tests/model/sesion-purga.test.ts": {
+      "sha256": "638770f3c9d74f4cbaa42572d1403821d9522d5811a21dc85b11b5c7cb0f3dab",
+      "lockedAt": "2026-11-26T11:19:22.409Z"
     }
   }
 }

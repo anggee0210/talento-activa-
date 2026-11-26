@@ -7,6 +7,11 @@ const DIA_MS = 24 * 60 * 60 * 1000;
 export const DURACION_SESION_MS = 30 * DIA_MS;
 export const UMBRAL_RENOVACION_MS = 15 * DIA_MS;
 
+/** 32 bytes en base64url sin relleno = 43 caracteres. */
+const FORMATO_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+
+export const esTokenValido = (t: unknown): t is string => typeof t === 'string' && FORMATO_TOKEN.test(t);
+
 export function generarToken(): string {
   return randomBytes(32).toString('base64url');
 }

@@ -3,7 +3,10 @@
 import type { Sql } from './db.js';
 import type { Rol } from './usuario.js';
 import { registrarAuditoria } from './auditoria.js';
-import { caducidadNueva, generarToken, hashToken, renovacionNecesaria } from './sesion-token.js';
+import { DatosNoValidosError } from './errores.js';
+import { caducidadNueva, esTokenValido as tokenValido, generarToken, hashToken, renovacionNecesaria } from './sesion-token.js';
+
+const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface Actor {
   id: string;
@@ -16,11 +19,9 @@ export interface SesionResuelta {
   renovada: boolean; // true → el controlador repone la cookie con la nueva caducidad
 }
 
-const FORMATO_TOKEN = /^[A-Za-z0-9_-]{43}$/;
-const tokenValido = (t: unknown): t is string => typeof t === 'string' && FORMATO_TOKEN.test(t);
-
 /** Crea una sesión nueva. El token en claro solo se devuelve aquí, para ponerlo en la cookie. */
 export async function crearSesion(sql: Sql, userId: string, ahora = new Date()) {
+  if (typeof userId !== 'string' || !FORMATO_UUID.test(userId)) throw new DatosNoValidosError('Usuario no válido');
   const token = generarToken();
   const expira = caducidadNueva(ahora);
   await sql.begin(async (tx) => {
@@ -53,7 +54,8 @@ export async function resolverSesion(sql: Sql, token: string, ahora = new Date()
     if (!s.usuario || s.expires_at.getTime() <= ahora.getTime()) {
       await tx`delete from "Session" where id = ${s.id}`;
       await registrarAuditoria(tx as unknown as Sql, {
-        idUsuario: s.usuario ?? null, tabla: 'Session', idRegistro: s.id, operacion: 'DELETE',
+        idUsuario: null, // purga del sistema (el logout sí se atribuye al dueño)
+        tabla: 'Session', idRegistro: s.id, operacion: 'DELETE',
         datosAnteriores: { user_id: s.user_id, expires_at: s.expires_at },
       });
       return null;

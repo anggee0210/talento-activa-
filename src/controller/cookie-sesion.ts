@@ -1,10 +1,9 @@
 // Cookie de sesión. El token viaja SOLO aquí: nunca en body, URL ni almacenamiento del navegador.
 // Flags: HttpOnly, SameSite=Lax, Path=/, Secure solo en producción. Expires absoluto, nunca Max-Age.
 
-export const NOMBRE_COOKIE = 'sesion';
+import { esTokenValido } from '../model/sesion-token.js';
 
-/** 32 bytes en base64url sin relleno = 43 caracteres. */
-const FORMATO_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+export const NOMBRE_COOKIE = 'sesion';
 
 export const esProduccion = () => process.env.NODE_ENV === 'production';
 
@@ -16,7 +15,7 @@ function flags(seguro: boolean, expira: Date): string {
 
 /** Valor de Set-Cookie para establecer o renovar la sesión. */
 export function cookieSesion(token: string, expira: Date, seguro = esProduccion()): string {
-  if (!FORMATO_TOKEN.test(token)) throw new Error('Token de sesión con formato no válido');
+  if (!esTokenValido(token)) throw new Error('Token de sesión con formato no válido');
   if (Number.isNaN(expira.getTime())) throw new Error('Fecha de caducidad no válida');
   return `${NOMBRE_COOKIE}=${token}; ${flags(seguro, expira)}`;
 }
@@ -34,7 +33,7 @@ export function leerTokenSesion(cabecera: string | undefined | null): string | n
     if (i === -1) continue;
     if (trozo.slice(0, i).trim() !== NOMBRE_COOKIE) continue;
     const valor = trozo.slice(i + 1).trim();
-    return FORMATO_TOKEN.test(valor) ? valor : null;
+    return esTokenValido(valor) ? valor : null;
   }
   return null;
 }

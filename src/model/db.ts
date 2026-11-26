@@ -10,18 +10,25 @@ export interface OpcionesConexion {
 }
 
 const HOSTS_LOCALES = new Set(['localhost', '127.0.0.1', '[::1]']);
+const PARAMETROS_PROHIBIDOS = new Set(['host', 'hostaddr', 'sslmode', 'ssl', 'sslrootcert', 'sslcert', 'sslkey']);
 
 export function opcionesConexion(url: string | undefined): OpcionesConexion {
   if (!url) throw new Error('Falta DATABASE_URL (añádela al fichero .env)');
   // Nunca incluir la URL en los errores: lleva la contraseña.
-  let host: string;
+  let u: URL;
   try {
-    const u = new URL(url);
+    u = new URL(url);
     if (u.protocol !== 'postgres:' && u.protocol !== 'postgresql:') throw new Error();
-    host = u.hostname;
   } catch {
     throw new Error('DATABASE_URL no es una URL de Postgres');
   }
+  // postgres.js usaría ?host= por encima del host de la URL (y ?ssl* tocaría el TLS):
+  // se prohíben para que "local" se decida siempre sobre el destino real.
+  for (const clave of u.searchParams.keys()) {
+    const p = clave.toLowerCase();
+    if (PARAMETROS_PROHIBIDOS.has(p)) throw new Error(`DATABASE_URL no puede llevar el parámetro "${p}"`);
+  }
+  const host = u.hostname;
   let decodificada: string;
   try {
     decodificada = decodeURIComponent(url);
