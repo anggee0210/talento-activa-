@@ -68,6 +68,10 @@
     "tests/controller/autorizacion.test.ts": {
       "sha256": "91417c41513c7609bf6fd2e11405b3a38db910091a2f34faa83987c10baa7bfe",
       "lockedAt": "2026-11-26T11:40:38.180Z"
+    },
+    "tests/controller/register.test.ts": {
+      "sha256": "7e924833a5320240574f9cbf761def9c29750bc77a7bf88fbddd40639a8dd53f",
+      "lockedAt": "2026-11-26T11:43:13.596Z"
     }
   }
 }
