@@ -36,6 +36,10 @@
     "tests/model/auditoria.test.ts": {
       "sha256": "dde321b828f625f46a80191197ad9b0e05857810b6cb26f843ceb07fb36bf515",
       "lockedAt": "2026-11-26T11:12:21.435Z"
+    },
+    "tests/model/usuario.test.ts": {
+      "sha256": "9b763b14bf8528e63b3af0dee6fd58be1629201214613c00c0f524bfbc6da63c",
+      "lockedAt": "2026-11-26T11:13:45.679Z"
     }
   }
 }
