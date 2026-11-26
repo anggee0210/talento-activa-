@@ -32,6 +32,10 @@
     "tests/model/sesion-token.test.ts": {
       "sha256": "ed376ad1169df80902622413cb481677b1a725777ddd01ae1f979b184341cb52",
       "lockedAt": "2026-11-26T10:50:21.571Z"
+    },
+    "tests/model/auditoria.test.ts": {
+      "sha256": "dde321b828f625f46a80191197ad9b0e05857810b6cb26f843ceb07fb36bf515",
+      "lockedAt": "2026-11-26T11:12:21.435Z"
     }
   }
 }

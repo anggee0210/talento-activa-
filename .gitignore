@@ -16,3 +16,6 @@ coverage/
 
 # Vista compilada (la genera scripts/build-vista.mjs)
 src/view/public/js/
+
+# Certificados (se descargan de Supabase; cada entorno pone el suyo)
+certs/
