@@ -64,6 +64,10 @@
     "tests/controller/logout-me.test.ts": {
       "sha256": "8943778374a4127cbd4dd262abd50bfb4a9f6a876719ceee7e14cc0c9ccf781a",
       "lockedAt": "2026-11-26T11:39:43.684Z"
+    },
+    "tests/controller/autorizacion.test.ts": {
+      "sha256": "91417c41513c7609bf6fd2e11405b3a38db910091a2f34faa83987c10baa7bfe",
+      "lockedAt": "2026-11-26T11:40:38.180Z"
     }
   }
 }
