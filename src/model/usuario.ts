@@ -47,7 +47,12 @@ export interface DatosNuevoUsuario {
   rol: Rol;
 }
 
-/** Crea la cuenta y audita el INSERT en la misma transacción. actorId = admin que invita (o null). */
+/**
+ * Crea la cuenta y audita el INSERT en la misma transacción. actorId = admin que invita (o null).
+ * USO INTERNO (tests, scripts de staff): en la app el alta es por invitación (invitarUsuario).
+ * Una cuenta creada aquí con contraseña conocida nace sin verificar y requiereVerificado
+ * la bloquea en las rutas de negocio hasta que se verifique.
+ */
 export async function crearUsuario(sql: Sql, actorId: string | null, datos: DatosNuevoUsuario): Promise<UsuarioPublico> {
   const email = normalizarEmail(datos.email);
   if (!ROLES.includes(datos.rol)) throw new DatosNoValidosError('Rol no válido');

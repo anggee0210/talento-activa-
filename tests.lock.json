@@ -108,6 +108,18 @@
     "tests/vista/activar.test.ts": {
       "sha256": "ae488116344c98ca80dad52ebede14be52a9f5bc827e6f2806dbb3fd5c10c43a",
       "lockedAt": "2026-11-26T12:02:58.148Z"
+    },
+    "tests/model/email-entorno.test.ts": {
+      "sha256": "1d2a1ef31c4bca2f23da66d9648f2fcd41167c81ee457dd7a22d5e402b55d8c5",
+      "lockedAt": "2026-11-26T12:18:39.260Z"
+    },
+    "tests/model/verificacion-extra.test.ts": {
+      "sha256": "d32950208973959ae6280cd1779586afd0188e368d584c64b85395299049b905",
+      "lockedAt": "2026-11-26T12:18:39.261Z"
+    },
+    "tests/controller/verificado.test.ts": {
+      "sha256": "5da218fb56ba4f8e675295b0155b949f64568baa272d7a2cbc51f45f3dcb1013",
+      "lockedAt": "2026-11-26T12:18:39.261Z"
     }
   }
 }

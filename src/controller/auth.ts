@@ -7,7 +7,7 @@ import { EmailYaRegistradoError, type Rol } from '../model/usuario.js';
 import {
   activarCuenta, crearInvitacion, reenviarInvitacion, CuentaYaActivadaError, UsuarioNoEncontradoError,
 } from '../model/verificacion.js';
-import { emailInvitacion, enviadorPorDefecto, type EnviadorEmail } from '../model/email.js';
+import { emailInvitacion, enviadorPorDefecto, urlBasePorDefecto, type EnviadorEmail } from '../model/email.js';
 import { autenticar } from '../model/autenticacion.js';
 import { borrarSesion, crearSesion } from '../model/sesion.js';
 import { cookieBorrado, cookieSesion, esProduccion, leerTokenSesion } from './cookie-sesion.js';
@@ -43,7 +43,7 @@ export function rutasAuth(deps: DepsAuth) {
   const seguro = () => deps.seguro ?? esProduccion();
   // Perezosos: el .env se carga después de importar la app.
   const email = () => deps.email ?? enviadorPorDefecto();
-  const urlBase = () => deps.urlBase ?? process.env.APP_URL ?? 'http://localhost:3000';
+  const urlBase = () => deps.urlBase ?? urlBasePorDefecto();
   const enviarInvitacion = (para: string, token: string, expira: Date) =>
     email().enviar(emailInvitacion(para, token, urlBase(), expira));
 

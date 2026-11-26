@@ -11,6 +11,13 @@ import { CADUCIDAD_INVITACION_MS } from './verificacion-config.js';
 
 export { CADUCIDAD_INVITACION_MS };
 
+export class CuentaYaActivadaError extends Error {
+  constructor() { super('La cuenta ya está activada'); this.name = 'CuentaYaActivadaError'; }
+}
+export class UsuarioNoEncontradoError extends Error {
+  constructor() { super('No encontrado'); this.name = 'UsuarioNoEncontradoError'; }
+}
+
 const auditar = (tx: unknown, e: Parameters<typeof registrarAuditoria>[1]) => registrarAuditoria(tx as Sql, e);
 
 /** Crea un enlace nuevo e invalida los anteriores sin usar (reenviar invitación). */
@@ -18,6 +25,9 @@ export async function crearTokenVerificacion(sql: Sql, actorId: string | null, u
   const token = generarToken();
   const expira = new Date(ahora.getTime() + CADUCIDAD_INVITACION_MS);
   await sql.begin(async (tx) => {
+    // Bloquea la cuenta: si se activa a la vez, no queda un enlace válido para una cuenta ya activada.
+    const [u] = await tx`select email_verified from "User" where id = ${userId} for update`;
+    if (u?.email_verified) throw new CuentaYaActivadaError();
     const previos = await tx`
       delete from "Email_verification_token" where user_id = ${userId} and used_at is null
       returning id, user_id, expires_at`;
@@ -41,13 +51,22 @@ export async function crearTokenVerificacion(sql: Sql, actorId: string | null, u
 export async function activarCuenta(sql: Sql, token: string, password: string, ahora = new Date()): Promise<UsuarioPublico | null> {
   if (!esTokenValido(token)) return null;
   validarPassword(password);
+
+  // Enlace vigente de una cuenta aún sin verificar (no sirve para cambiar la contraseña
+  // de una cuenta ya activa: eso sería un flujo de "reset" distinto).
+  const vigente = (tx: Sql, bloquear: boolean) => tx`
+    select t.id, t.user_id from "Email_verification_token" t
+    join "User" u on u.id = t.user_id and u.email_verified = false
+    where t.token_sha256 = ${hashToken(token)} and t.used_at is null and t.expires_at > ${ahora}
+    ${bloquear ? tx`for update of t` : tx``}`;
+
+  // Comprobación barata antes del Argon2id: un token falso no cuesta CPU.
+  if ((await vigente(sql, false)).length === 0) return null;
   const passwordHash = await hashPassword(password);
 
-  return sql.begin(async (tx) => {
-    const [t] = await tx`
-      select id, user_id, expires_at from "Email_verification_token"
-      where token_sha256 = ${hashToken(token)} and used_at is null and expires_at > ${ahora}
-      for update`;
+  return sql.begin(async (tx0) => {
+    const tx = tx0 as unknown as Sql;
+    const [t] = await vigente(tx, true); // se re-comprueba con bloqueo: uso único también en concurrencia
     if (!t) return null;
 
     await tx`update "Email_verification_token" set used_at = ${ahora} where id = ${t.id}`;
@@ -74,12 +93,6 @@ export async function activarCuenta(sql: Sql, token: string, password: string, a
   }) as Promise<UsuarioPublico | null>;
 }
 
-export class CuentaYaActivadaError extends Error {
-  constructor() { super('La cuenta ya está activada'); this.name = 'CuentaYaActivadaError'; }
-}
-export class UsuarioNoEncontradoError extends Error {
-  constructor() { super('No encontrado'); this.name = 'UsuarioNoEncontradoError'; }
-}
 
 /** Alta por invitación + enlace de activación, en la misma transacción. */
 export async function crearInvitacion(sql: Sql, actorId: string | null, datos: { email: string; rol: Rol }, ahora = new Date()) {

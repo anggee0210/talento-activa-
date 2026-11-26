@@ -60,6 +60,20 @@ export function enviadorPorDefecto(): EnviadorEmail {
   };
 }
 
+/**
+ * Base de los enlaces de los emails. Fallo en cerrado: fuera de development/test
+ * exige APP_URL y que sea https (el token y la contraseña elegida no viajan sin TLS).
+ */
+export function urlBasePorDefecto(env: Record<string, string | undefined> = process.env): string {
+  const local = env.NODE_ENV === 'development' || env.NODE_ENV === 'test';
+  if (!env.APP_URL) {
+    if (local) return 'http://localhost:3000';
+    throw new Error('Falta APP_URL: no se pueden generar enlaces en los emails');
+  }
+  if (!local && new URL(env.APP_URL).protocol !== 'https:') throw new Error('APP_URL debe usar https en producción');
+  return env.APP_URL;
+}
+
 const escaparHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

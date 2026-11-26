@@ -101,6 +101,10 @@ En cada conexión, de forma autónoma:
 - [x] **T11 · Verificación de email:** token de un solo uso con caducidad + envío;
   bloquear acceso hasta verificar. Tests.
 
+> **Regla para toda ruta de negocio (desde T12):** `cargarSesion` → `requiereRol(...)`
+> → `requiereVerificado(...)`. Las cuentas sin verificar no acceden a nada salvo
+> `/api/me`, login, logout y activación.
+
 ### Administración
 - [ ] **T12 · Ediciones:** CRUD de `Edition` (crear, cerrar). Tests.
 - [ ] **T13 · Alta de alumnos finalizados:** crear `Student` (usuario ALUMNO) y
