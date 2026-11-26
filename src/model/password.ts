@@ -13,18 +13,29 @@ const OPCIONES = {
 export const LONGITUD_MIN = 12;
 export const LONGITUD_MAX = 256;
 
+// Solo ASCII imprimible (espacio a ~), decisión del responsable: las letras con
+// tilde, ñ, ç… pueden codificarse de dos formas (NFC/NFD) según el teclado y
+// entonces la contraseña no coincidiría al entrar.
+const SOLO_ASCII_IMPRIMIBLE = /^[\x20-\x7E]*$/;
+
 function longitudValida(password: unknown): password is string {
-  if (typeof password !== 'string') return false;
-  // Caracteres reales (code points), no unidades UTF-16.
-  const n = [...password].length;
-  return n >= LONGITUD_MIN && n <= LONGITUD_MAX;
+  return typeof password === 'string' && password.length >= LONGITUD_MIN && password.length <= LONGITUD_MAX;
 }
 
-/** Lanza DatosNoValidosError si no es texto de 12 a 256 caracteres. */
+function passwordValida(password: unknown): password is string {
+  return longitudValida(password) && SOLO_ASCII_IMPRIMIBLE.test(password);
+}
+
+/** Lanza DatosNoValidosError si no es texto ASCII imprimible de 12 a 256 caracteres. */
 export function validarPassword(password: unknown): asserts password is string {
   if (!longitudValida(password)) {
     throw new DatosNoValidosError(
       `La contraseña debe tener entre ${LONGITUD_MIN} y ${LONGITUD_MAX} caracteres`,
+    );
+  }
+  if (!SOLO_ASCII_IMPRIMIBLE.test(password)) {
+    throw new DatosNoValidosError(
+      'La contraseña solo puede llevar caracteres ASCII: letras sin tildes ni ñ, números, espacios y símbolos del teclado',
     );
   }
 }
@@ -36,7 +47,7 @@ export async function hashPassword(password: unknown): Promise<string> {
 
 /** true solo si coincide. Nunca lanza: hash corrupto o entrada inválida → false. */
 export async function verificarPassword(hashGuardado: string, password: unknown): Promise<boolean> {
-  if (!longitudValida(password)) return false;
+  if (!passwordValida(password)) return false;
   try {
     return await verify(hashGuardado, password);
   } catch {

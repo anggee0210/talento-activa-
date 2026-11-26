@@ -30,6 +30,9 @@ no se almacenan datos de alumnos que no la completaron.
 ### Contraseñas
 - Hash **Argon2id** con parámetros `m=19456, t=2, p=1`.
 - Longitud entre **12 y 256** caracteres; fuera de rango → error de datos no válidos.
+- Solo caracteres **ASCII imprimibles** (espacio a `~`): sin tildes, ñ, ç, ü, emojis ni
+  caracteres de control → error de datos no válidos. [Decidido 2026-11-26: evita que una
+  misma contraseña se codifique distinto (NFC/NFD) según teclado o dispositivo.]
 
 ### Sesiones (en servidor, NO JWT)
 - Token opaco = **32 bytes** aleatorios criptográficos (`randomBytes`) en base64url.

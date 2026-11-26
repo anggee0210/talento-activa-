@@ -7,7 +7,7 @@ import {
 } from '../../src/model/password.js';
 import { DatosNoValidosError } from '../../src/model/errores.js';
 
-const VALIDA = 'una-contraseña-segura';
+const VALIDA = 'una-contrasena-segura';
 // Formato PHC de Argon2id con los parámetros exigidos por el cliente.
 const FORMATO_ARGON2ID = /^\$argon2id\$v=19\$m=19456,t=2,p=1\$[A-Za-z0-9+/]+\$[A-Za-z0-9+/]+$/;
 
@@ -29,10 +29,24 @@ describe('validarPassword (longitud 12–256)', () => {
     expect(() => validarPassword(123456789012)).toThrow(DatosNoValidosError);
   });
 
-  it('cuenta caracteres reales, no unidades UTF-16 (emojis)', () => {
-    // 11 emojis = 22 unidades UTF-16, pero solo 11 caracteres.
-    expect(() => validarPassword('🔒'.repeat(11))).toThrow(DatosNoValidosError);
-    expect(() => validarPassword('🔒'.repeat(12))).not.toThrow();
+  it('solo admite ASCII imprimible: rechaza tildes, ñ, ç, ü, emojis y otros alfabetos', () => {
+    for (const p of ['contraseñasegura', 'contraseña-tilde-é', 'cañon-ç-ü-segura', 'contrasena-🔒-segura', 'пароль-пароль-12']) {
+      expect(() => validarPassword(p)).toThrow(DatosNoValidosError);
+    }
+  });
+
+  it('rechaza caracteres de control (tabulador, salto de línea)', () => {
+    expect(() => validarPassword('contrasena\tsegura')).toThrow(DatosNoValidosError);
+    expect(() => validarPassword('contrasena\nsegura')).toThrow(DatosNoValidosError);
+  });
+
+  it('acepta letras, números, espacios y todos los símbolos del teclado', () => {
+    expect(() => validarPassword('Una Frase Larga 2026')).not.toThrow();
+    expect(() => validarPassword(' !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')).not.toThrow();
+  });
+
+  it('el mensaje explica la regla de caracteres', () => {
+    expect(() => validarPassword('contraseña-segura')).toThrow(/sin tildes|ASCII/);
   });
 
   it('el error no incluye la contraseña', () => {
@@ -83,6 +97,11 @@ describe('verificarPassword', () => {
     const hash = await hashPassword(VALIDA);
     expect(await verificarPassword(hash, 'a'.repeat(257))).toBe(false);
     expect(await verificarPassword(hash, undefined)).toBe(false);
+  });
+
+  it('devuelve false (sin lanzar) con caracteres fuera de ASCII', async () => {
+    const hash = await hashPassword(VALIDA);
+    expect(await verificarPassword(hash, 'una-contraseña-segura')).toBe(false);
   });
 });
 

@@ -26,7 +26,7 @@ describe.skipIf(!hayBD)('purga y concurrencia de sesiones', () => {
   it('la purga por caducidad se audita como acción del sistema (id_usuario null)', async () => {
     await expect(sql.begin(async (tx0) => {
       const tx = tx0 as unknown as Sql;
-      const u = await crearUsuario(tx, null, { email: `test-${randomUUID()}@ejemplo.test`, password: 'contraseña-de-prueba-123', rol: 'ALUMNO' });
+      const u = await crearUsuario(tx, null, { email: `test-${randomUUID()}@ejemplo.test`, password: 'contrasena-de-prueba-123', rol: 'ALUMNO' });
       const { token } = await crearSesion(tx, u.id, AHORA);
       expect(await resolverSesion(tx, token, new Date(AHORA.getTime() + 31 * DIA))).toBeNull();
       const logs = await tx`
@@ -40,7 +40,7 @@ describe.skipIf(!hayBD)('purga y concurrencia de sesiones', () => {
 
   it('dos resoluciones simultáneas renuevan una sola vez', async () => {
     // Necesita dos conexiones reales: se crea y limpia fuera de una transacción.
-    const u = await crearUsuario(sql, null, { email: `test-${randomUUID()}@ejemplo.test`, password: 'contraseña-de-prueba-123', rol: 'ALUMNO' });
+    const u = await crearUsuario(sql, null, { email: `test-${randomUUID()}@ejemplo.test`, password: 'contrasena-de-prueba-123', rol: 'ALUMNO' });
     try {
       const { token } = await crearSesion(sql, u.id, AHORA);
       const momento = new Date(AHORA.getTime() + 16 * DIA);

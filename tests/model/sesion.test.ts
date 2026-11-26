@@ -6,7 +6,7 @@ import { crearSesion, resolverSesion, borrarSesion } from '../../src/model/sesio
 import { hashToken, generarToken } from '../../src/model/sesion-token.js';
 
 const DIA = 24 * 60 * 60 * 1000;
-const PASSWORD = 'contraseña-de-prueba-123';
+const PASSWORD = 'contrasena-de-prueba-123';
 const AHORA = new Date('2026-11-26T10:00:00.000Z');
 const en = (dias: number) => new Date(AHORA.getTime() + dias * DIA);
 

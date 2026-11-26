@@ -67,7 +67,8 @@ aplicación.
 Estas reglas vienen del cliente. Respétalas al pie de la letra:
 
 - **Contraseñas:** hash **Argon2id** con `m=19456, t=2, p=1`. Longitud 12–256; fuera
-  de rango → error de datos no válidos.
+  de rango → error de datos no válidos. Solo **ASCII imprimible** (sin tildes, ñ, ç,
+  emojis ni caracteres de control), decidido por el responsable.
 - **Sesiones (servidor, NO JWT):** token opaco = 32 bytes de `randomBytes` en
   base64url (prohibido uuid/relojes/PRNG no seguros como secreto). En la tabla
   `Session` se guarda **solo el SHA-256 (hex)** del token, nunca en claro. Duración

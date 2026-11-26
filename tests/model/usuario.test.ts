@@ -10,7 +10,7 @@ import {
 import { verificarPassword } from '../../src/model/password.js';
 import { DatosNoValidosError } from '../../src/model/errores.js';
 
-const PASSWORD = 'contraseña-de-prueba-123';
+const PASSWORD = 'contrasena-de-prueba-123';
 const emailUnico = () => `test-${randomUUID()}@ejemplo.test`;
 
 describe('crearUsuario: validación (sin red)', () => {
