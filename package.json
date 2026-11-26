@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
+    "@node-rs/argon2": "^2.2.2",
     "hono": "^4.13.22",
     "postgres": "^4.1.1"
   },
