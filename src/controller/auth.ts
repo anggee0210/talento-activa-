@@ -4,7 +4,7 @@ import type { Sql } from '../model/db.js';
 import { buscarUsuarioPorEmail } from '../model/usuario.js';
 import { verificarPassword, HASH_SEÑUELO } from '../model/password.js';
 import { borrarSesion, crearSesion } from '../model/sesion.js';
-import { cookieSesion, esProduccion, leerTokenSesion } from './cookie-sesion.js';
+import { cookieBorrado, cookieSesion, esProduccion, leerTokenSesion } from './cookie-sesion.js';
 
 export interface DepsAuth {
   sql: () => Sql;
@@ -43,6 +43,16 @@ export function rutasAuth(deps: DepsAuth) {
     c.header('Cache-Control', 'no-store');
     const { id, email: e, rol, email_verified } = usuario;
     return c.json({ usuario: { id, email: e, rol, email_verified } });
+  });
+
+  // Idempotente: con o sin sesión válida responde 200 y limpia la cookie.
+  // Solo POST (SameSite=Lax impide que otro sitio lo dispare con la cookie).
+  rutas.post('/logout', async (c) => {
+    const token = leerTokenSesion(c.req.header('cookie'));
+    if (token) await borrarSesion(deps.sql(), token);
+    c.header('Set-Cookie', cookieBorrado(deps.seguro ?? esProduccion()));
+    c.header('Cache-Control', 'no-store');
+    return c.json({ ok: true });
   });
 
   return rutas;
