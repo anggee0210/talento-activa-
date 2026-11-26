@@ -92,6 +92,22 @@
     "tests/controller/login-formato.test.ts": {
       "sha256": "7587649dd8963356ff29c1be13851a2cd8996c9d591f415c87ccc9ad0d494a26",
       "lockedAt": "2026-11-26T11:53:05.748Z"
+    },
+    "tests/model/verificacion.test.ts": {
+      "sha256": "e9b0b3dd8cdc5d94502982c0ffbd1c956382886ceb184c48a3847d8dbb4c301d",
+      "lockedAt": "2026-11-26T12:02:58.147Z"
+    },
+    "tests/model/email.test.ts": {
+      "sha256": "9ee1e106e602b7811e55bc068bf03c4fa39921e31d2c496f0d186f7d224258e9",
+      "lockedAt": "2026-11-26T12:02:58.147Z"
+    },
+    "tests/controller/invitacion-flujo.test.ts": {
+      "sha256": "b83395eb4b27265fd444df8b771db383b4fd65fa467daaf4ca12f3fc5147a389",
+      "lockedAt": "2026-11-26T12:02:58.147Z"
+    },
+    "tests/vista/activar.test.ts": {
+      "sha256": "ae488116344c98ca80dad52ebede14be52a9f5bc827e6f2806dbb3fd5c10c43a",
+      "lockedAt": "2026-11-26T12:02:58.148Z"
     }
   }
 }

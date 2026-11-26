@@ -5,11 +5,14 @@ import { crearConexion, type Sql } from './model/db.js';
 import { rutasAuth } from './controller/auth.js';
 import { rutasMe } from './controller/me.js';
 import { origenesDelEntorno, proteccionCsrf } from './controller/csrf.js';
+import type { EnviadorEmail } from './model/email.js';
 
 export interface DepsApp {
   sql: () => Sql; // perezoso: la conexión se abre la primera vez que una ruta la necesita
   seguro?: boolean;
   origenes?: string[]; // orígenes permitidos en mutaciones (por defecto ORIGENES_PERMITIDOS o el propio)
+  email?: EnviadorEmail;
+  urlBase?: string;
 }
 
 const TAMANO_MAX_CUERPO = 16 * 1024;

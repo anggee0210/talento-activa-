@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Activa tu cuenta · Talento Activa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <div class="acceso">
+    <section class="acceso__marca">
+      <div class="logo"><span class="logo__icono">TA</span><span class="logo__texto">Talento Activa</span></div>
+      <div class="acceso__claim">
+        <h1>Te damos la bienvenida a Talento Activa.</h1>
+        <p>Elige tu contraseña para activar la cuenta que el equipo de Xarxatec Activa ha creado para ti.</p>
+      </div>
+      <p class="acceso__pie">Una iniciativa de Xarxatec Activa</p>
+    </section>
+
+    <main class="acceso__form-zona">
+      <form class="form" id="form-activar" novalidate>
+        <div class="form__cabecera">
+          <h2>Activa tu cuenta</h2>
+          <p>Entre 12 y 256 caracteres: letras sin tildes ni ñ, números, espacios y símbolos.</p>
+        </div>
+        <div class="campo">
+          <label for="password">Nueva contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+        </div>
+        <div class="campo">
+          <label for="confirmacion">Repite la contraseña</label>
+          <input id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+        </div>
+        <p class="alerta" id="alerta" role="alert" hidden></p>
+        <button class="boton" type="submit">Activar cuenta</button>
+      </form>
+
+      <section class="form" id="exito" hidden>
+        <div class="form__cabecera">
+          <h2>Cuenta activada</h2>
+          <p>Ya puedes entrar con tu email y la contraseña que acabas de elegir.</p>
+        </div>
+        <a class="boton" href="/">Ir a iniciar sesión</a>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/activar.js"></script>
+</body>
+</html>
