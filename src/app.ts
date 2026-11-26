@@ -6,6 +6,8 @@ import { rutasAuth } from './controller/auth.js';
 import { rutasMe } from './controller/me.js';
 import { origenesDelEntorno, proteccionCsrf } from './controller/csrf.js';
 import type { EnviadorEmail } from './model/email.js';
+import { crearLimitesLogin, type LimitesLogin } from './model/limite-intentos.js';
+import type { Context } from 'hono';
 
 export interface DepsApp {
   sql: () => Sql; // perezoso: la conexión se abre la primera vez que una ruta la necesita
@@ -13,6 +15,8 @@ export interface DepsApp {
   origenes?: string[]; // orígenes permitidos en mutaciones (por defecto ORIGENES_PERMITIDOS o el propio)
   email?: EnviadorEmail;
   urlBase?: string;
+  limitesLogin?: LimitesLogin; // sin él no hay límite de intentos (solo para tests)
+  ipCliente?: (c: Context) => string;
 }
 
 const TAMANO_MAX_CUERPO = 16 * 1024;
@@ -35,10 +39,11 @@ export function crearApp(deps: DepsApp) {
 
   // Vista: ficheros estáticos de la interfaz.
   app.use('/*', serveStatic({ root: './src/view/public' }));
-  return app;
+  return Object.assign(app, { limitesLogin: deps.limitesLogin });
 }
 
 let conexion: Sql | undefined;
 const sqlPorDefecto = () => (conexion ??= crearConexion());
 
-export const app = crearApp({ sql: sqlPorDefecto });
+// La app que arranca server.ts: siempre con límite de intentos de login.
+export const app = crearApp({ sql: sqlPorDefecto, limitesLogin: crearLimitesLogin() });

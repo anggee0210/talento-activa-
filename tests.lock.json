@@ -120,6 +120,14 @@
     "tests/controller/verificado.test.ts": {
       "sha256": "5da218fb56ba4f8e675295b0155b949f64568baa272d7a2cbc51f45f3dcb1013",
       "lockedAt": "2026-11-26T12:18:39.261Z"
+    },
+    "tests/model/limite-intentos.test.ts": {
+      "sha256": "70432864313ebfd1f42dcd8b70b827477a3065175b3be2d741a338450f896287",
+      "lockedAt": "2026-11-26T12:28:14.962Z"
+    },
+    "tests/controller/login-limite.test.ts": {
+      "sha256": "f4b7a42d899f8cf8cae846c1c9956472ee4ae31fcf252674b1654f63f64e5b1d",
+      "lockedAt": "2026-11-26T12:28:14.963Z"
     }
   }
 }

@@ -61,6 +61,15 @@ no se almacenan datos de alumnos que no la completaron.
   email no existe como si la contraseña es incorrecta (verificar contra un
   `HASH_SEÑUELO` cuando el email no existe para igualar tiempos).
 
+### Límite de intentos de login
+- [Decidido 2026-11-26] **3 intentos fallidos** por email + dispositivo (IP) → bloqueo de
+  **1 hora**: `429` "Demasiados intentos…" con `Retry-After`. Un acierto reinicia el contador.
+- Topes adicionales en 1 hora: **10** fallos por email (desde cualquier IP) y **30** por IP
+  (contra cualquier email), para frenar ataques distribuidos.
+- Se cuenta igual exista o no el email (anti-enumeración) y se comprueba antes de calcular
+  Argon2id. Contadores en memoria del proceso (una sola instancia).
+- Detrás de un proxy propio: `CONFIAR_PROXY=1` para usar `X-Forwarded-For`.
+
 ### Verificación de email
 - Las cuentas creadas por invitación nacen con `emailVerified=false`.
 - Se envía un email con enlace de verificación (token de un solo uso, caducidad limitada), vía proveedor de email (p. ej. Resend).

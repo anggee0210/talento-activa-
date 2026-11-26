@@ -13,18 +13,23 @@ import { borrarSesion, crearSesion } from '../model/sesion.js';
 import { cookieBorrado, cookieSesion, esProduccion, leerTokenSesion } from './cookie-sesion.js';
 import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
 import { requiereRol } from './autorizacion.js';
+import { ipClientePorDefecto } from './ip-cliente.js';
+import type { LimitesLogin } from '../model/limite-intentos.js';
 
 export interface DepsAuth {
   sql: () => Sql;
   seguro?: boolean; // flag Secure de la cookie (por defecto según NODE_ENV)
   email?: EnviadorEmail; // por defecto Resend / consola / nulo según el entorno
   urlBase?: string; // base de los enlaces de los emails (por defecto APP_URL)
+  limitesLogin?: LimitesLogin; // límite de intentos de login (la app real siempre lo lleva)
+  ipCliente?: (c: Context) => string;
 }
 
 const ERROR_DATOS = { error: 'Datos no válidos' } as const;
 // Mismo mensaje y estado exista o no el email (anti-enumeración).
 const ERROR_LOGIN = { error: 'Email o contraseña incorrectos' } as const;
 const ERROR_REGISTRO = { error: 'No se ha podido completar el registro' } as const;
+const ERROR_LIMITE = { error: 'Demasiados intentos. Vuelve a intentarlo dentro de una hora.' } as const;
 const ERROR_ENLACE = { error: 'Enlace no válido o caducado' } as const;
 const ERROR_ENVIO = { error: 'Cuenta creada, pero no se pudo enviar la invitación' } as const;
 
@@ -53,9 +58,24 @@ export function rutasAuth(deps: DepsAuth) {
     const password = body?.password;
     if (typeof email !== 'string' || typeof password !== 'string') return c.json(ERROR_DATOS, 400);
 
+    // Límite de intentos: se comprueba antes del Argon2id (un bloqueado no cuesta CPU)
+    // y cuenta igual exista o no el email.
+    const limites = deps.limitesLogin;
+    const ip = (deps.ipCliente ?? ipClientePorDefecto)(c);
+    const ahora = Date.now();
+    const hasta = limites?.bloqueadoHasta(email, ip, ahora);
+    if (hasta) {
+      c.header('Retry-After', String(Math.ceil((hasta - ahora) / 1000)));
+      return c.json(ERROR_LIMITE, 429);
+    }
+
     const sql = deps.sql();
     const usuario = await autenticar(sql, email, password);
-    if (!usuario) return c.json(ERROR_LOGIN, 401);
+    if (!usuario) {
+      limites?.registrarFallo(email, ip, ahora);
+      return c.json(ERROR_LOGIN, 401);
+    }
+    limites?.registrarAcierto(email, ip);
 
     // Sesión nueva siempre (evita fijación de sesión) e invalidación de la previa.
     const previa = leerTokenSesion(c.req.header('cookie'));

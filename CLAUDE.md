@@ -82,6 +82,9 @@ Estas reglas vienen del cliente. Respétalas al pie de la letra:
   completar el registro". En login, mismo error (mensaje + estado) y **mismo coste
   temporal** exista o no el email (verificar contra un `HASH_SEÑUELO` cuando el
   email no existe, para igualar tiempos).
+- **Límite de intentos de login** (decidido por la responsable): 3 fallos por
+  email+IP bloquean 1 hora (`429` + `Retry-After`); topes de 10 por email y 30 por
+  IP. Cuenta igual exista o no el email y se comprueba antes del Argon2id.
 - **Auditoría:** cada mutación escribe en `Audit_log` desde la capa de aplicación
   (`id_usuario, tabla, id_registro, operacion, datos_anteriores, datos_nuevos,
   timestamp`). **Nunca** auditar el hash de la contraseña ni el token en claro.
