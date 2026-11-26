@@ -8,7 +8,8 @@
     "start": "node scripts/build-vista.mjs && tsx src/server.ts",
     "pretest": "node scripts/build-vista.mjs",
     "test": "vitest run",
-    "build": "node scripts/build-vista.mjs && tsc"
+    "build": "node scripts/build-vista.mjs && tsc",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

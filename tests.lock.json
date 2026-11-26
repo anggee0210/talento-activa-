@@ -20,6 +20,14 @@
     "tests/model/password.test.ts": {
       "sha256": "f4ccad0b35c03bcada0e70a47ba85edc67d62ba5947ea344b20a2393a0ef6e40",
       "lockedAt": "2026-11-26T10:38:32.746Z"
+    },
+    "tests/model/db-seguridad.test.ts": {
+      "sha256": "55d78bccc88a36e8ab0709fa7b011ae69e940983ddff9e712ba3e1e4a5c24f6d",
+      "lockedAt": "2026-11-26T10:49:42.775Z"
+    },
+    "tests/controller/cookie-sesion.test.ts": {
+      "sha256": "43d2698c0ea8e0b8a74a178d00c1c6e5a7a180a22c3ad0434caa1bb44e5e986b",
+      "lockedAt": "2026-11-26T10:49:42.776Z"
     }
   }
 }
