@@ -28,6 +28,10 @@
     "tests/controller/cookie-sesion.test.ts": {
       "sha256": "43d2698c0ea8e0b8a74a178d00c1c6e5a7a180a22c3ad0434caa1bb44e5e986b",
       "lockedAt": "2026-11-26T10:49:42.776Z"
+    },
+    "tests/model/sesion-token.test.ts": {
+      "sha256": "ed376ad1169df80902622413cb481677b1a725777ddd01ae1f979b184341cb52",
+      "lockedAt": "2026-11-26T10:50:21.571Z"
     }
   }
 }
