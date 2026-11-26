@@ -52,6 +52,14 @@
     "tests/model/sesion-purga.test.ts": {
       "sha256": "21f6c59bfacb1743525dabd7114063fcb66d01bfbb284253a96734992de224d4",
       "lockedAt": "2026-11-26T11:25:58.521Z"
+    },
+    "tests/controller/login.test.ts": {
+      "sha256": "44fba65fa8983f3178c01c3b127d6d3e51617ecf9bc2f861424d3b5759c3125c",
+      "lockedAt": "2026-11-26T11:37:32.203Z"
+    },
+    "tests/controller/entorno.test.ts": {
+      "sha256": "2703fe5a417731bc3f55d8044650b7a64b83ced3f7ff11f13ba358ce96ff315d",
+      "lockedAt": "2026-11-26T11:37:32.204Z"
     }
   }
 }

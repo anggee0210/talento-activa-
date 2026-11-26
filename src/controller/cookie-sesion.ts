@@ -5,7 +5,8 @@ import { esTokenValido } from '../model/sesion-token.js';
 
 export const NOMBRE_COOKIE = 'sesion';
 
-export const esProduccion = () => process.env.NODE_ENV === 'production';
+// Fallo en cerrado: solo development y test van sin Secure (un despliegue sin NODE_ENV lo lleva).
+export const esProduccion = () => !['development', 'test'].includes(process.env.NODE_ENV ?? '');
 
 function flags(seguro: boolean, expira: Date): string {
   const partes = [`Expires=${expira.toUTCString()}`, 'Path=/', 'HttpOnly', 'SameSite=Lax'];
