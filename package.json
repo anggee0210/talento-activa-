@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
-    "hono": "^4.13.22"
+    "hono": "^4.13.22",
+    "postgres": "^4.1.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -12,6 +12,10 @@
     "tests/vista/paginas.test.ts": {
       "sha256": "787aafcd63a1a6692c1d62d7cb7ab97c5ecffed0d67a24d75a47900e94ea25ac",
       "lockedAt": "2026-11-26T09:49:44.156Z"
+    },
+    "tests/model/db.test.ts": {
+      "sha256": "839c7a7333ff5d9e1d555900dca88e43c99ad93acea7cdf381bc07fb64d4ca9e",
+      "lockedAt": "2026-11-26T10:08:42.318Z"
     }
   }
 }
