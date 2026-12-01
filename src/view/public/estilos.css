@@ -469,3 +469,16 @@ a { color: var(--frambuesa); }
   .kpi__valor { font-size: 26px; }
   .rejilla-campos--4 { grid-template-columns: 1fr; }
 }
+
+/* Panel a pantalla completa: el contenido ocupa todo el ancho disponible. */
+.app { grid-template-columns: clamp(220px, 16vw, 280px) minmax(0, 1fr); }
+.contenido { max-width: none; width: 100%; padding: clamp(20px, 2.5vw, 48px) clamp(20px, 3vw, 56px) 64px; }
+@media (min-width: 1600px) {
+  .kpi__valor { font-size: 38px; }
+  .vista__titulo { font-size: 32px; }
+  .tabla { font-size: 16px; }
+}
+@media (max-width: 900px) {
+  /* La barra superior mide lo que su contenido; el espacio sobrante va al contenido. */
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+}
