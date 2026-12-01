@@ -2,6 +2,7 @@
 // usuario SOCIO, enlazados en Company_user_rel; todo en una transacción auditada.
 import type { Sql } from './db.js';
 import { DatosNoValidosError } from './errores.js';
+import { esUuid, validarNombre } from './validacion.js';
 import { registrarAuditoria } from './auditoria.js';
 import { crearInvitacion } from './verificacion.js';
 import type { UsuarioPublico } from './usuario.js';
@@ -25,17 +26,8 @@ export interface DatosNuevaEmpresa {
   contacto?: string;
 }
 
-const NOMBRE_MAX = 120;
 const CONTACTO_MAX = 200;
-const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const COLUMNAS = 'id, nombre, es_socia, contacto, created_by';
-
-function validarNombre(nombre: unknown): string {
-  if (typeof nombre !== 'string') throw new DatosNoValidosError('Nombre no válido');
-  const limpio = nombre.trim();
-  if (limpio.length === 0 || limpio.length > NOMBRE_MAX) throw new DatosNoValidosError('Nombre no válido');
-  return limpio;
-}
 
 function validarContacto(contacto: unknown): string | null {
   if (contacto === undefined) return null;
@@ -85,7 +77,7 @@ export async function altaEmpresa(
 
 /** Marca o desmarca la empresa como socia. null si no existe. */
 export async function marcarSocia(sql: Sql, actorId: string | null, id: string, esSocia: boolean): Promise<Empresa | null> {
-  if (typeof id !== 'string' || !FORMATO_UUID.test(id)) return null;
+  if (!esUuid(id)) return null;
   const valor = validarSocia(esSocia);
   return await sql.begin(async (tx0) => {
     const tx = tx0 as unknown as Sql;

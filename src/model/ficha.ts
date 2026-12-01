@@ -4,6 +4,7 @@
 // (El estado activo/inactivo y el consentimiento se gestionan aparte.)
 import type { Sql } from './db.js';
 import { DatosNoValidosError } from './errores.js';
+import { esUuid } from './validacion.js';
 import { registrarAuditoria } from './auditoria.js';
 
 export const CAMPOS_PRIVADOS = [
@@ -41,7 +42,6 @@ export interface Ficha {
 /** Lo que una empresa puede ver de la ficha: id, nombre, edición y los campos visibles. */
 export type FichaEmpresa = Pick<Ficha, 'id' | 'nombre' | 'edition_id'> & Partial<Pick<Ficha, CampoPrivado>>;
 
-const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const COLUMNAS_FICHA = `id, user_id, edition_id, nombre, foto_url, bio, ubicacion, disponibilidad_traslado,
   modalidad, estado_laboral, cv_url, linkedin, github, current_company_id, estado, privacy, consent_at, filled_at, created_at`;
 
@@ -134,7 +134,7 @@ function validarPrivacy(valor: unknown): Partial<Record<CampoPrivado, boolean>> 
 // ---- Acceso a datos ----
 
 export async function obtenerFicha(sql: Sql, userId: string): Promise<Ficha | null> {
-  if (typeof userId !== 'string' || !FORMATO_UUID.test(userId)) return null;
+  if (!esUuid(userId)) return null;
   const [f] = await sql<Ficha[]>`select ${sql.unsafe(COLUMNAS_FICHA)} from "Student" where user_id = ${userId}`;
   return f ? normalizar(f) : null;
 }
@@ -159,10 +159,10 @@ export async function actualizarFicha(
   let privacy: Partial<Record<CampoPrivado, boolean>> | undefined;
   for (const clave of claves) {
     if (clave === 'privacy') privacy = validarPrivacy(cambios.privacy);
-    else if (VALIDADORES[clave]) columnas[clave] = VALIDADORES[clave](cambios[clave]);
+    else if (Object.hasOwn(VALIDADORES, clave)) columnas[clave] = VALIDADORES[clave](cambios[clave]);
     else throw new DatosNoValidosError();
   }
-  if (typeof userId !== 'string' || !FORMATO_UUID.test(userId)) return null;
+  if (!esUuid(userId)) return null;
 
   return await sql.begin(async (tx0) => {
     const tx = tx0 as unknown as Sql;

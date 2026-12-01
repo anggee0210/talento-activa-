@@ -3,6 +3,7 @@
 // 'inactivo': no es visible para empresas hasta que el alumno la rellene y active.
 import type { Sql } from './db.js';
 import { DatosNoValidosError } from './errores.js';
+import { esUuid, validarNombre } from './validacion.js';
 import { registrarAuditoria } from './auditoria.js';
 import { crearInvitacion } from './verificacion.js';
 import type { UsuarioPublico } from './usuario.js';
@@ -29,16 +30,6 @@ export class EdicionNoEncontradaError extends Error {
   }
 }
 
-const NOMBRE_MAX = 120;
-const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function validarNombre(nombre: unknown): string {
-  if (typeof nombre !== 'string') throw new DatosNoValidosError('Nombre no válido');
-  const limpio = nombre.trim();
-  if (limpio.length === 0 || limpio.length > NOMBRE_MAX) throw new DatosNoValidosError('Nombre no válido');
-  return limpio;
-}
-
 export async function altaAlumno(
   sql: Sql,
   actorId: string | null,
@@ -46,7 +37,7 @@ export async function altaAlumno(
   ahora = new Date(),
 ): Promise<{ alumno: Alumno; usuario: UsuarioPublico; token: string; expira: Date }> {
   const nombre = validarNombre(datos.nombre);
-  if (typeof datos.edition_id !== 'string' || !FORMATO_UUID.test(datos.edition_id)) {
+  if (!esUuid(datos.edition_id)) {
     throw new DatosNoValidosError('Edición no válida');
   }
 
@@ -69,7 +60,7 @@ export async function altaAlumno(
 }
 
 export async function listarAlumnosDeEdicion(sql: Sql, editionId: string): Promise<AlumnoAdmin[]> {
-  if (typeof editionId !== 'string' || !FORMATO_UUID.test(editionId)) return [];
+  if (!esUuid(editionId)) return [];
   return await sql<AlumnoAdmin[]>`
     select s.id, s.user_id, s.edition_id, s.nombre, s.estado, s.created_at, u.email, u.email_verified
     from "Student" s join "User" u on u.id = s.user_id

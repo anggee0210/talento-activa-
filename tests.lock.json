@@ -172,6 +172,14 @@
     "tests/controller/alta-sin-password.test.ts": {
       "sha256": "81207074003865efeb5242835008c05d1442f9dfcbb87a32c37c52255b119eeb",
       "lockedAt": "2026-12-01T09:39:56.854Z"
+    },
+    "tests/model/ficha-claves.test.ts": {
+      "sha256": "969c103cec244766169316f61a31a9dcce46a0e3fe1a9ac8df7338147ca91691",
+      "lockedAt": "2026-12-01T09:46:04.757Z"
+    },
+    "tests/controller/alumnos-auditoria.test.ts": {
+      "sha256": "3376761a20683288a6d8fa042e1fb9fc065cc84a5cd9afe6845470a14263db98",
+      "lockedAt": "2026-12-01T09:46:04.758Z"
     }
   }
 }

@@ -2,6 +2,7 @@
 // Cada mutación se audita en la misma transacción.
 import type { Sql } from './db.js';
 import { DatosNoValidosError } from './errores.js';
+import { esUuid, validarNombre } from './validacion.js';
 import { registrarAuditoria } from './auditoria.js';
 
 export type EstadoEdicion = 'abierta' | 'cerrada';
@@ -29,21 +30,12 @@ export class EdicionYaCerradaError extends Error {
   }
 }
 
-const NOMBRE_MAX = 120;
 const ANIO_MIN = 2000;
 const ANIO_MAX = 2100;
 const FORMATO_FECHA = /^(\d{4})-(\d{2})-(\d{2})$/;
-const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Las fechas salen como texto YYYY-MM-DD (sin desfases de zona horaria al pasar por Date).
 const COLUMNAS = 'id, nombre, anio, fecha_inicio::text as fecha_inicio, fecha_fin::text as fecha_fin, estado';
-
-function validarNombre(nombre: unknown): string {
-  if (typeof nombre !== 'string') throw new DatosNoValidosError('Nombre no válido');
-  const limpio = nombre.trim();
-  if (limpio.length === 0 || limpio.length > NOMBRE_MAX) throw new DatosNoValidosError('Nombre no válido');
-  return limpio;
-}
 
 function validarAnio(anio: unknown): number {
   if (typeof anio !== 'number' || !Number.isInteger(anio) || anio < ANIO_MIN || anio > ANIO_MAX) {
@@ -93,14 +85,14 @@ export async function listarEdiciones(sql: Sql): Promise<Edicion[]> {
 }
 
 export async function buscarEdicionPorId(sql: Sql, id: string): Promise<Edicion | null> {
-  if (typeof id !== 'string' || !FORMATO_UUID.test(id)) return null;
+  if (!esUuid(id)) return null;
   const [e] = await sql<Edicion[]>`select ${sql.unsafe(COLUMNAS)} from "Edition" where id = ${id}`;
   return e ?? null;
 }
 
 /** Cierra la edición. null si no existe; EdicionYaCerradaError si ya estaba cerrada. */
 export async function cerrarEdicion(sql: Sql, actorId: string | null, id: string): Promise<Edicion | null> {
-  if (typeof id !== 'string' || !FORMATO_UUID.test(id)) return null;
+  if (!esUuid(id)) return null;
   return await sql.begin(async (tx) => {
     // for update: dos cierres simultáneos no auditan dos veces.
     const [antes] = await tx<Edicion[]>`

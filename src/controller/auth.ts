@@ -6,7 +6,8 @@ import { DatosNoValidosError } from '../model/errores.js';
 import {
   activarCuenta, reenviarInvitacion, CuentaYaActivadaError, UsuarioNoEncontradoError,
 } from '../model/verificacion.js';
-import { emailInvitacion, enviadorPorDefecto, urlBasePorDefecto, type EnviadorEmail } from '../model/email.js';
+import type { EnviadorEmail } from '../model/email.js';
+import { enviadorInvitacion } from './invitacion-email.js';
 import { autenticar } from '../model/autenticacion.js';
 import { borrarSesion, crearSesion } from '../model/sesion.js';
 import { cookieBorrado, cookieSesion, esProduccion, leerTokenSesion } from './cookie-sesion.js';
@@ -38,10 +39,7 @@ export function rutasAuth(deps: DepsAuth) {
   const rutas = new Hono<EntornoSesion>();
   const seguro = () => deps.seguro ?? esProduccion();
   // Perezosos: el .env se carga después de importar la app.
-  const email = () => deps.email ?? enviadorPorDefecto();
-  const urlBase = () => deps.urlBase ?? urlBasePorDefecto();
-  const enviarInvitacion = (para: string, token: string, expira: Date) =>
-    email().enviar(emailInvitacion(para, token, urlBase(), expira));
+  const enviarInvitacion = enviadorInvitacion(deps);
 
   rutas.post('/login', async (c) => {
     const body = await leerObjeto(c);
@@ -110,10 +108,7 @@ export function rutasAuth(deps: DepsAuth) {
       if (e instanceof CuentaYaActivadaError) return c.json({ error: e.message }, 409);
       throw e;
     }
-    try {
-      await enviarInvitacion(inv.email, inv.token, inv.expira);
-    } catch (e) {
-      console.error('No se pudo reenviar la invitación:', (e as Error).message);
+    if (!(await enviarInvitacion(inv.email, inv.token, inv.expira))) {
       return c.json({ error: 'No se pudo enviar la invitación' }, 502);
     }
     return c.json({ ok: true });

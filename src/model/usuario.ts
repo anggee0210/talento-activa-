@@ -3,6 +3,7 @@
 import { randomBytes } from 'node:crypto';
 import type { Sql } from './db.js';
 import { DatosNoValidosError } from './errores.js';
+import { esUuid } from './validacion.js';
 import { hashPassword } from './password.js';
 import { registrarAuditoria } from './auditoria.js';
 
@@ -32,7 +33,6 @@ export class EmailYaRegistradoError extends Error {
 }
 
 const FORMATO_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function normalizarEmail(email: unknown): string {
   if (typeof email !== 'string') throw new DatosNoValidosError('Email no válido');
@@ -107,7 +107,7 @@ export async function buscarUsuarioPorEmail(sql: Sql, email: string): Promise<Us
 }
 
 export async function buscarUsuarioPorId(sql: Sql, id: string): Promise<UsuarioPublico | null> {
-  if (typeof id !== 'string' || !FORMATO_UUID.test(id)) return null;
+  if (!esUuid(id)) return null;
   const [u] = await sql<UsuarioPublico[]>`
     select id, email, rol, email_verified, created_at from "User" where id = ${id}`;
   return u ?? null;

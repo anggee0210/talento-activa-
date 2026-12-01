@@ -3,9 +3,8 @@ import { Hono } from 'hono';
 import type { Sql } from '../model/db.js';
 import { DatosNoValidosError } from '../model/errores.js';
 import { actualizarFicha, obtenerFicha, type Ficha } from '../model/ficha.js';
-import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
-import { requiereRol } from './autorizacion.js';
-import { requiereVerificado } from './verificado.js';
+import type { EntornoSesion } from './sesion-mw.js';
+import { rutaNegocio } from './negocio.js';
 import { leerObjeto } from './cuerpo.js';
 import { asignarEmpleo, listarEmpresasSocias } from '../model/empleo.js';
 
@@ -23,10 +22,7 @@ const paraAlumno = ({ user_id: _, ...resto }: Ficha) => resto;
 export function rutasFicha(deps: DepsFicha) {
   const rutas = new Hono<EntornoSesion>();
 
-  rutas.use('*', cargarSesion(deps), requiereRol('ALUMNO'), requiereVerificado(deps), async (c, next) => {
-    await next();
-    c.header('Cache-Control', 'no-store');
-  });
+  rutas.use('*', ...rutaNegocio(deps, 'ALUMNO'));
 
   rutas.get('/', async (c) => {
     const ficha = await obtenerFicha(deps.sql(), c.get('actor')!.id);

@@ -5,9 +5,9 @@ import { DatosNoValidosError } from '../model/errores.js';
 import { EmailYaRegistradoError } from '../model/usuario.js';
 import { altaAlumno, listarAlumnosDeEdicion, EdicionNoEncontradaError } from '../model/alumno.js';
 import { enviadorInvitacion, type DepsInvitacionEmail } from './invitacion-email.js';
-import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
-import { requiereRol } from './autorizacion.js';
-import { requiereVerificado } from './verificado.js';
+import type { EntornoSesion } from './sesion-mw.js';
+import { rutaNegocio } from './negocio.js';
+import { esUuid } from '../model/validacion.js';
 import { leerObjeto } from './cuerpo.js';
 import { asignarEmpleo } from '../model/empleo.js';
 
@@ -17,21 +17,17 @@ export interface DepsAlumnos extends DepsInvitacionEmail {
 }
 
 const ERROR_DATOS = { error: 'Datos no válidos' } as const;
-const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function rutasAlumnos(deps: DepsAlumnos) {
   const rutas = new Hono<EntornoSesion>();
   const enviarInvitacion = enviadorInvitacion(deps);
 
-  rutas.use('*', cargarSesion(deps), requiereRol('ADMIN'), requiereVerificado(deps), async (c, next) => {
-    await next();
-    c.header('Cache-Control', 'no-store');
-  });
+  rutas.use('*', ...rutaNegocio(deps, 'ADMIN'));
 
   // Listado de administración por edición: GET /api/alumnos?edicion=<uuid>
   rutas.get('/', async (c) => {
     const edicion = c.req.query('edicion');
-    if (!edicion || !FORMATO_UUID.test(edicion)) return c.json(ERROR_DATOS, 400);
+    if (!esUuid(edicion)) return c.json(ERROR_DATOS, 400);
     return c.json({ alumnos: await listarAlumnosDeEdicion(deps.sql(), edicion) });
   });
 

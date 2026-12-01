@@ -4,9 +4,8 @@ import type { Sql } from './db.js';
 import type { Rol } from './usuario.js';
 import { registrarAuditoria } from './auditoria.js';
 import { DatosNoValidosError } from './errores.js';
+import { esUuid } from './validacion.js';
 import { caducidadNueva, esTokenValido as tokenValido, generarToken, hashToken, renovacionNecesaria } from './sesion-token.js';
-
-const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface Actor {
   id: string;
@@ -21,7 +20,7 @@ export interface SesionResuelta {
 
 /** Crea una sesión nueva. El token en claro solo se devuelve aquí, para ponerlo en la cookie. */
 export async function crearSesion(sql: Sql, userId: string, ahora = new Date()) {
-  if (typeof userId !== 'string' || !FORMATO_UUID.test(userId)) throw new DatosNoValidosError('Usuario no válido');
+  if (!esUuid(userId)) throw new DatosNoValidosError('Usuario no válido');
   const token = generarToken();
   const expira = caducidadNueva(ahora);
   await sql.begin(async (tx) => {

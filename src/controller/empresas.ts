@@ -4,9 +4,8 @@ import type { Sql } from '../model/db.js';
 import { DatosNoValidosError } from '../model/errores.js';
 import { EmailYaRegistradoError } from '../model/usuario.js';
 import { altaEmpresa, listarEmpresas, marcarSocia } from '../model/empresa.js';
-import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
-import { requiereRol } from './autorizacion.js';
-import { requiereVerificado } from './verificado.js';
+import type { EntornoSesion } from './sesion-mw.js';
+import { rutaNegocio } from './negocio.js';
 import { leerObjeto } from './cuerpo.js';
 import { enviadorInvitacion, type DepsInvitacionEmail } from './invitacion-email.js';
 
@@ -21,10 +20,7 @@ export function rutasEmpresas(deps: DepsEmpresas) {
   const rutas = new Hono<EntornoSesion>();
   const enviarInvitacion = enviadorInvitacion(deps);
 
-  rutas.use('*', cargarSesion(deps), requiereRol('ADMIN'), requiereVerificado(deps), async (c, next) => {
-    await next();
-    c.header('Cache-Control', 'no-store');
-  });
+  rutas.use('*', ...rutaNegocio(deps, 'ADMIN'));
 
   rutas.get('/', async (c) => c.json({ empresas: await listarEmpresas(deps.sql()) }));
 

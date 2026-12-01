@@ -6,11 +6,9 @@
 // - La visibilidad la decide siempre el alumno (privacy.current_company_id, oculta por defecto).
 import type { Sql } from './db.js';
 import { DatosNoValidosError } from './errores.js';
+import { esUuid } from './validacion.js';
 import { registrarAuditoria } from './auditoria.js';
 import { COLUMNAS_FICHA, normalizar, type Ficha } from './ficha.js';
-
-const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const esUuid = (v: unknown): v is string => typeof v === 'string' && FORMATO_UUID.test(v);
 
 /** El alumno se identifica por su usuario (él mismo) o por el id de su ficha (admin). */
 export type AlumnoRef = { userId: string } | { studentId: string };

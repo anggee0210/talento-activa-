@@ -7,9 +7,8 @@ import { DatosNoValidosError } from '../model/errores.js';
 import {
   buscarEdicionPorId, cerrarEdicion, crearEdicion, listarEdiciones, EdicionYaCerradaError,
 } from '../model/edicion.js';
-import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
-import { requiereRol } from './autorizacion.js';
-import { requiereVerificado } from './verificado.js';
+import type { EntornoSesion } from './sesion-mw.js';
+import { rutaNegocio } from './negocio.js';
 
 export interface DepsEdiciones {
   sql: () => Sql;
@@ -21,10 +20,7 @@ const ERROR_NO_ENCONTRADA = { error: 'No encontrado' } as const;
 
 export function rutasEdiciones(deps: DepsEdiciones) {
   const rutas = new Hono<EntornoSesion>();
-  rutas.use('*', cargarSesion(deps), requiereRol('ADMIN'), requiereVerificado(deps), async (c, next) => {
-    await next();
-    c.header('Cache-Control', 'no-store');
-  });
+  rutas.use('*', ...rutaNegocio(deps, 'ADMIN'));
 
   rutas.get('/', async (c) => c.json({ ediciones: await listarEdiciones(deps.sql()) }));
 
