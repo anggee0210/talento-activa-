@@ -10,6 +10,9 @@ import { asignarEmpleo, listarEmpresasSocias } from '../model/empleo.js';
 import { activarPerfil, inactivarPerfil } from '../model/estado.js';
 import { borrarMiCuenta, ContrasenaIncorrectaError } from '../model/olvido.js';
 import { cookieBorrado, esProduccion } from './cookie-sesion.js';
+import { ipClientePorDefecto } from './ip-cliente.js';
+import { buscarUsuarioPorId } from '../model/usuario.js';
+import type { LimitesLogin } from '../model/limite-intentos.js';
 import {
   actualizarProyecto, borrarProyecto, crearProyecto, listarMisProyectos, LimiteProyectosError, type Proyecto,
 } from '../model/proyecto.js';
@@ -18,6 +21,8 @@ import { obtenerMisCompetencias, reemplazarIdiomas, reemplazarSkills } from '../
 export interface DepsFicha {
   sql: () => Sql;
   seguro?: boolean;
+  limitesLogin?: LimitesLogin; // la reconfirmación de contraseña comparte el límite del login
+  ipCliente?: (c: Context) => string;
 }
 
 const ERROR_DATOS = { error: 'Datos no válidos' } as const;
@@ -54,11 +59,27 @@ export function rutasFicha(deps: DepsFicha) {
   rutas.delete('/', async (c) => {
     const body = await leerObjeto(c);
     if (typeof body?.password !== 'string') return c.json(ERROR_DATOS, 400);
+    const id = c.get('actor')!.id;
+    // Mismo límite que el login (3 fallos por email+IP → 1 hora), antes del Argon2id.
+    const usuario = await buscarUsuarioPorId(deps.sql(), id);
+    if (!usuario) return c.json(ERROR_SIN_FICHA, 404);
+    const limites = deps.limitesLogin;
+    const ip = (deps.ipCliente ?? ipClientePorDefecto)(c);
+    const ahora = Date.now();
+    const hasta = limites?.bloqueadoHasta(usuario.email, ip, ahora);
+    if (hasta) {
+      c.header('Retry-After', String(Math.ceil((hasta - ahora) / 1000)));
+      return c.json({ error: 'Demasiados intentos. Vuelve a intentarlo dentro de una hora.' }, 429);
+    }
     try {
-      const borrado = await borrarMiCuenta(deps.sql(), c.get('actor')!.id, body.password);
+      const borrado = await borrarMiCuenta(deps.sql(), id, body.password);
       if (!borrado) return c.json(ERROR_SIN_FICHA, 404);
+      limites?.registrarAcierto(usuario.email, ip);
     } catch (e) {
-      if (e instanceof ContrasenaIncorrectaError) return c.json({ error: e.message }, 403);
+      if (e instanceof ContrasenaIncorrectaError) {
+        limites?.registrarFallo(usuario.email, ip, ahora);
+        return c.json({ error: e.message }, 403);
+      }
       throw e;
     }
     c.header('Set-Cookie', cookieBorrado(deps.seguro ?? esProduccion()));

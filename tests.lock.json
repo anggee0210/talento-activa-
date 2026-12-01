@@ -232,6 +232,18 @@
     "tests/model/staff.test.ts": {
       "sha256": "41ab7f73f0265e4bc011d4ba5de3fa4e54978a2bfece8014294bfc974e0f4502",
       "lockedAt": "2026-12-01T11:11:50.778Z"
+    },
+    "tests/model/olvido-auditoria.test.ts": {
+      "sha256": "b78c7021040a558a0a0c7f88636ad15de199a1621503e96523c88601d53e1527",
+      "lockedAt": "2026-12-01T11:20:03.043Z"
+    },
+    "tests/controller/olvido-limite.test.ts": {
+      "sha256": "227425236a62019d799c723b1a69bf339cb1ac3c279f53bce1f1ab5615ad5226",
+      "lockedAt": "2026-12-01T11:20:03.044Z"
+    },
+    "tests/model/staff-reemision.test.ts": {
+      "sha256": "650c60a5a926e15124127b3e3341dbe46380998668c16e36af15261bd6bed207",
+      "lockedAt": "2026-12-01T11:20:03.044Z"
     }
   }
 }

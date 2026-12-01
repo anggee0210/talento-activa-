@@ -128,7 +128,7 @@ export async function actualizarProyecto(
       select ${tx.unsafe(COLUMNAS_P)}
       from "Project" p join "Student" s on s.id = p.student_id
       where p.id = ${proyectoId} and s.user_id = ${userId}
-      for update of p`;
+      for update of p, s`;
     if (!antes) return null;
     const [despues] = await tx<Proyecto[]>`
       update "Project" set ${tx(campos as never, Object.keys(campos) as never)}
@@ -148,6 +148,9 @@ export async function borrarProyecto(sql: Sql, actorId: string | null, userId: s
   if (!esUuid(userId) || !esUuid(proyectoId)) return false;
   return await sql.begin(async (tx0) => {
     const tx = tx0 as unknown as Sql;
+    // Bloquea la ficha (como crear/editar): serializa con el derecho al olvido.
+    const [duenio] = await tx`select 1 from "Student" where user_id = ${userId} for share`;
+    if (!duenio) return false;
     const [borrado] = await tx<Proyecto[]>`
       delete from "Project" p using "Student" s
       where p.id = ${proyectoId} and s.id = p.student_id and s.user_id = ${userId}
