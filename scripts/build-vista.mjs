@@ -7,6 +7,7 @@ const opciones = {
     buscador: 'src/view/buscador/main.ts',
     activar: 'src/view/activar/main.ts',
     login: 'src/view/login/main.ts',
+    admin: 'src/view/admin/main.ts',
   },
   outdir: 'src/view/public/js',
   bundle: true,

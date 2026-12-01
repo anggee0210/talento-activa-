@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administración · Talento Xarxatec Activa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera__dentro">
+      <a class="logo logo--oscuro" href="/admin.html"><span class="logo__icono" aria-hidden="true">X</span><span class="logo__texto"><b>Xarxatec</b> <span>Activa</span></span><span class="logo__sello">Admin</span></a>
+      <nav class="menu" aria-label="Secciones del panel">
+        <a class="menu__enlace" href="#seccion-ediciones">Ediciones</a>
+        <a class="menu__enlace" href="#seccion-alumnos">Alumnos</a>
+        <a class="menu__enlace" href="#seccion-empresas">Empresas</a>
+      </nav>
+      <button class="cabecera__salir" id="boton-salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main class="pagina" id="panel" hidden>
+    <div class="pagina__titulo">
+      <h1>Panel de administración</h1>
+      <p id="saludo">Gestiona ediciones, alumnos y empresas.</p>
+    </div>
+    <p class="aviso-flotante" id="aviso" role="status" aria-live="polite" hidden></p>
+
+    <section class="bloque" id="seccion-ediciones" aria-labelledby="t-ediciones">
+      <h2 class="bloque__titulo" id="t-ediciones">Ediciones</h2>
+      <div class="bloque__cuerpo">
+        <form class="tarjeta-form" id="form-edicion" novalidate>
+          <h3>Nueva edición</h3>
+          <div class="campo"><label for="ed-nombre">Nombre</label><input id="ed-nombre" name="nombre" required maxlength="120" placeholder="Primavera 2026"></div>
+          <div class="campo"><label for="ed-anio">Año</label><input id="ed-anio" name="anio" inputmode="numeric" required maxlength="4" placeholder="2026"></div>
+          <div class="fila-2">
+            <div class="campo"><label for="ed-inicio">Inicio</label><input id="ed-inicio" name="fecha_inicio" type="date"></div>
+            <div class="campo"><label for="ed-fin">Fin</label><input id="ed-fin" name="fecha_fin" type="date"></div>
+          </div>
+          <p class="alerta" role="alert" hidden></p>
+          <button class="boton boton--bloque" type="submit">Crear edición</button>
+        </form>
+        <div class="tabla-zona">
+          <table class="tabla">
+            <thead><tr><th scope="col">Edición</th><th scope="col">Año</th><th scope="col">Fechas</th><th scope="col">Estado</th><th scope="col"><span class="solo-lector">Acciones</span></th></tr></thead>
+            <tbody id="lista-ediciones"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="seccion-alumnos" aria-labelledby="t-alumnos">
+      <h2 class="bloque__titulo" id="t-alumnos">Alumnos</h2>
+      <div class="bloque__cuerpo">
+        <form class="tarjeta-form" id="form-alumno" novalidate>
+          <h3>Dar de alta</h3>
+          <div class="campo"><label for="al-edicion">Edición</label><select id="al-edicion" name="edicion"></select></div>
+          <div class="campo"><label for="al-nombre">Nombre</label><input id="al-nombre" name="nombre" required maxlength="120"></div>
+          <div class="campo"><label for="al-email">Email</label><input id="al-email" name="email" type="email" required autocomplete="off"></div>
+          <p class="nota">Recibirá un email para crear su contraseña. Su perfil nace oculto hasta que lo active.</p>
+          <p class="alerta" role="alert" hidden></p>
+          <button class="boton boton--bloque" type="submit">Enviar invitación</button>
+        </form>
+        <div class="tabla-zona">
+          <table class="tabla">
+            <thead><tr><th scope="col">Alumno</th><th scope="col">Email</th><th scope="col">Cuenta</th><th scope="col">Perfil</th></tr></thead>
+            <tbody id="lista-alumnos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="seccion-empresas" aria-labelledby="t-empresas">
+      <h2 class="bloque__titulo" id="t-empresas">Empresas</h2>
+      <div class="bloque__cuerpo">
+        <form class="tarjeta-form" id="form-empresa" novalidate>
+          <h3>Dar de alta</h3>
+          <div class="campo"><label for="em-nombre">Empresa</label><input id="em-nombre" name="nombre" required maxlength="120"></div>
+          <div class="campo"><label for="em-email">Email de contacto</label><input id="em-email" name="email" type="email" required autocomplete="off"></div>
+          <div class="campo"><label for="em-contacto">Persona / teléfono <span class="opcional">(opcional)</span></label><input id="em-contacto" name="contacto" maxlength="200"></div>
+          <label class="check"><input id="em-socia" name="es_socia" type="checkbox"> Empresa socia</label>
+          <p class="alerta" role="alert" hidden></p>
+          <button class="boton boton--bloque" type="submit">Enviar invitación</button>
+        </form>
+        <div class="tabla-zona">
+          <table class="tabla">
+            <thead><tr><th scope="col">Empresa</th><th scope="col">Contacto</th><th scope="col">Usuarios</th><th scope="col">Socia</th></tr></thead>
+            <tbody id="lista-empresas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

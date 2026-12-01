@@ -252,6 +252,10 @@
     "tests/vista/acceso-pestanas.test.ts": {
       "sha256": "03ca90cf16607971fcaab9cefca25d183c441de2df527e9759a65aad98646ecf",
       "lockedAt": "2026-12-01T11:29:40.659Z"
+    },
+    "tests/vista/admin.test.ts": {
+      "sha256": "18ab1d8500ab86d2cd5b8a8e79859c73902a231efc99ee03f5948e7605bd4e78",
+      "lockedAt": "2026-12-01T11:33:03.039Z"
     }
   }
 }
