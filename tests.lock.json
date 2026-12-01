@@ -292,6 +292,10 @@
     "tests/vista/admin-letra.test.ts": {
       "sha256": "9c2f67f39af80fcc0c40da07eaee353cb8c24a5bfe6a6acfe3164f18be0f67c9",
       "lockedAt": "2026-12-01T20:05:36.507Z"
+    },
+    "tests/vista/ficha-letra.test.ts": {
+      "sha256": "96933735597eb5906784db51352e684f27781d7f5b3c481d63d024230345d2e3",
+      "lockedAt": "2026-12-01T20:09:06.894Z"
     }
   }
 }

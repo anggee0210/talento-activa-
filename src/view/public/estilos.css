@@ -528,3 +528,36 @@ a { color: var(--frambuesa); }
   .app .kpi { padding: 16px; }
   .app .kpi__etiqueta { font-size: 15px; }
 }
+
+/* Ficha con letra grande (petición de la responsable). Solo afecta a la ficha del alumno. */
+.fondo-suave .cabecera .menu__enlace { font-size: 15px; }
+.fondo-suave .cabecera .cabecera__salir { font-size: 15px; }
+#ficha.pagina--estrecha { max-width: 1040px; }
+#ficha .titulo-limpio { font-size: 44px; }
+#ficha .texto-suave { font-size: 19px; }
+#ficha .caja { padding: 32px; gap: 24px; }
+#ficha .caja__titulo { font-size: 28px; }
+#ficha .campo-login label, #ficha .etiqueta-falsa { font-size: 18px; }
+#ficha .campo-login input, #ficha .campo-login select, #ficha .campo-login textarea { font-size: 19px; min-height: 56px; }
+#ficha .visible { font-size: 16px; }
+#ficha .visible input { width: 20px; height: 20px; }
+#ficha .nota-visible { font-size: 15px; }
+#ficha .check-limpio { font-size: 18px; }
+#ficha .check-limpio--caja { min-height: 56px; }
+#ficha .boton-login { font-size: 19px; min-height: 56px; }
+#ficha .boton-secundario-limpio, #ficha .boton-peligro { font-size: 18px; min-height: 52px; }
+#ficha .boton-texto-limpio { font-size: 17px; }
+#ficha .sub-form__titulo { font-size: 21px; }
+#ficha .proyecto__titulo { font-size: 20px; }
+#ficha .proyecto__desc { font-size: 17px; }
+#ficha .lista-proyectos__vacio { font-size: 18px; }
+#ficha .competencia select { font-size: 18px; min-height: 50px; }
+#ficha .competencia { grid-template-columns: 1fr 130px 40px; }
+#ficha .opcional { font-size: 16px; }
+#ficha .aviso-flotante { font-size: 18px; }
+#ficha .alerta { font-size: 17px; }
+@media (max-width: 720px) {
+  #ficha .caja { padding: 20px; gap: 18px; }
+  #ficha .titulo-limpio { font-size: 36px; }
+  #ficha .caja__titulo { font-size: 24px; }
+}
