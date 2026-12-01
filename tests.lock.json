@@ -184,6 +184,10 @@
     "tests/vista/login.test.ts": {
       "sha256": "f4532ca013e0997276720f25a06bd789fa42b2d508c5aaf2936b482372ed020f",
       "lockedAt": "2026-12-01T09:49:29.341Z"
+    },
+    "tests/vista/marca.test.ts": {
+      "sha256": "26d0d3e430f79a58b58d46707af41d36e0cadd111ada63b328e1b65e1c7a834b",
+      "lockedAt": "2026-12-01T09:56:19.259Z"
     }
   }
 }

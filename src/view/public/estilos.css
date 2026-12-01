@@ -33,66 +33,117 @@ a { color: var(--frambuesa); }
 /* ---------- Acceso (login / activación) ---------- */
 .acceso { min-height: 100vh; display: flex; flex-wrap: wrap; overflow-x: hidden; }
 .acceso__marca {
-  flex: 1 1 min(480px, 100%); min-width: 0; background: var(--marino); color: #fff; padding: 56px 64px;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
-  position: relative; overflow: hidden;
+  flex: 1 1 min(520px, 100%); min-width: 0; position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 90% at 0% 0%, #13306B 0%, var(--marino) 55%, var(--marino-2) 100%);
+  color: #fff; padding: 48px 64px 0; display: flex; flex-direction: column; gap: 40px;
 }
-/* Franja de acento, como los bloques desplazados de la web de la asociación. */
-.acceso__marca::after {
-  content: ''; position: absolute; right: -70px; bottom: -70px; width: 220px; height: 220px;
-  border: 18px solid var(--frambuesa); opacity: .9; z-index: 0;
-}
-.acceso__claim { max-width: 520px; display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
-.acceso__claim h1 { font-size: clamp(28px, 4vw, 50px); overflow-wrap: anywhere; }
-.acceso__claim h1 em { font-style: normal; color: var(--frambuesa); }
-.acceso__claim p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .78); }
-.acceso__pie { margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, .6); position: relative; z-index: 1; }
-.acceso__form-zona { flex: 1 1 min(480px, 100%); min-width: 0; padding: 56px 24px; display: flex; align-items: center; justify-content: center; background: var(--superficie); }
+/* "Xarxa" = red: nodos y conexiones de fondo. */
+.red { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .55; }
+.red__lineas line { stroke: rgba(255, 255, 255, .22); stroke-width: 1.2; }
+.nodo { fill: #fff; transform-box: fill-box; transform-origin: center; animation: latido 3.2s ease-in-out infinite; }
+.nodo--acento { fill: var(--frambuesa); }
+@keyframes latido { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.6); opacity: .45; } }
 
-.logo { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
-.logo__icono {
-  width: 42px; height: 42px; background: var(--frambuesa); color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 900; font-size: 17px; letter-spacing: 1px;
+.acceso__claim { max-width: 540px; display: flex; flex-direction: column; gap: 20px; margin-top: auto; }
+.acceso__kicker {
+  margin: 0; align-self: flex-start; padding: 6px 12px; background: var(--frambuesa); color: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  box-shadow: 6px 6px 0 0 rgba(255, 255, 255, .18);
 }
-.logo__texto { font-weight: 800; font-size: 19px; text-transform: uppercase; letter-spacing: 2px; }
+.acceso__claim h1 { font-size: clamp(30px, 4.4vw, 56px); overflow-wrap: anywhere; text-shadow: 0 2px 24px rgba(10, 30, 70, .6); }
+/* Palabra destacada con trazo de rotulador frambuesa. */
+.acceso__claim h1 em {
+  font-style: normal; white-space: nowrap;
+  background: linear-gradient(transparent 58%, var(--frambuesa) 58%, var(--frambuesa) 92%, transparent 92%);
+  padding: 0 4px; margin: 0 -4px;
+}
+.acceso__claim p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .82); }
+
+/* Cinta de tecnologías en movimiento. */
+.cinta {
+  margin: 8px -64px 0; padding: 14px 0; background: var(--frambuesa); transform: rotate(-2deg) translateY(6px);
+  overflow: hidden; box-shadow: 0 -8px 0 0 rgba(255, 255, 255, .08);
+}
+.cinta__pista { display: flex; width: max-content; animation: desliza 28s linear infinite; }
+.cinta__pista span { padding: 0 22px; font-weight: 900; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; white-space: nowrap; }
+.cinta__pista span::after { content: "\2726"; margin-left: 44px; opacity: .7; }
+@keyframes desliza { to { transform: translateX(-50%); } }
+
+/* Marca de agua gigante en contorno. */
+.marca-agua {
+  position: absolute; z-index: -1; left: -8px; top: 96px; margin: 0; pointer-events: none;
+  font-size: clamp(70px, 11vw, 150px); font-weight: 900; line-height: .85; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .1); white-space: nowrap;
+}
+
+.acceso__form-zona {
+  flex: 1 1 min(480px, 100%); min-width: 0; padding: 56px 24px; display: flex; align-items: center; justify-content: center;
+  background-color: var(--fondo);
+  background-image: radial-gradient(rgba(10, 30, 70, .14) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Logotipo tipográfico: Xarxatec + Activa (frambuesa) + sello. */
+.logo { display: inline-flex; align-items: center; gap: 12px; position: relative; text-decoration: none; color: inherit; align-self: flex-start; }
+.logo__icono {
+  width: 44px; height: 44px; background: var(--frambuesa); color: #fff; flex: none;
+  display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 24px;
+  box-shadow: 5px 5px 0 0 #fff;
+}
+.logo__texto { font-size: 21px; text-transform: uppercase; letter-spacing: 1.5px; line-height: 1; }
+.logo__texto b { font-weight: 900; }
+.logo__texto span { font-weight: 900; color: var(--frambuesa); }
+.logo__sello { padding: 3px 8px; border: 1.5px solid currentColor; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; opacity: .85; }
 
 .form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 22px; }
+.form--tarjeta { max-width: 440px; padding: 40px 36px; background: var(--superficie); border: 2px solid var(--marino); box-shadow: var(--sombra-bloque); }
 .form__cabecera { display: flex; flex-direction: column; gap: 10px; }
 .form__cabecera h2 { font-size: 30px; }
-.form__cabecera h2::after { content: ''; display: block; width: 56px; height: 5px; margin-top: 14px; background: var(--frambuesa); }
+.form__cabecera h2::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 14px; background: var(--frambuesa); }
 .form__cabecera p { margin: 0; font-size: 15px; color: var(--texto-suave); }
 .campo { display: flex; flex-direction: column; gap: 6px; }
 .campo label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--pizarra); }
 .campo input, .campo select, .campo textarea {
   min-height: 48px; padding: 0 14px; border: 2px solid var(--borde); border-radius: var(--radio);
-  font: inherit; font-size: 16px; color: var(--texto); background: var(--superficie);
+  font: inherit; font-size: 16px; color: var(--texto); background: var(--superficie); transition: border-color .15s, box-shadow .15s;
 }
 .campo textarea { padding: 12px 14px; min-height: 120px; resize: vertical; }
-.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--marino); }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--marino); box-shadow: 4px 4px 0 0 var(--frambuesa); }
 .boton {
   min-height: 52px; padding: 0 28px; border: 0; border-radius: var(--radio); background: var(--frambuesa); color: #fff;
   font: inherit; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 4px;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;
   transition: background .15s, box-shadow .15s, transform .15s;
 }
+.boton::after { content: "\2192"; font-size: 18px; letter-spacing: 0; transition: transform .15s; }
 .boton:hover { background: var(--frambuesa-osc); box-shadow: 6px 6px 0 0 var(--marino); transform: translate(-2px, -2px); }
+.boton:hover::after { transform: translateX(4px); }
 .boton:disabled { opacity: .6; cursor: progress; box-shadow: none; transform: none; }
 .alerta { margin: 0; padding: 12px 14px; border-left: 5px solid var(--frambuesa); background: var(--error-fondo); color: var(--error-texto); font-size: 14px; }
 .aviso { margin: 0; padding: 14px 16px; border-left: 5px solid var(--marino); background: var(--fondo); font-size: 14px; line-height: 1.5; color: var(--pizarra); }
 
-@media (max-width: 600px) {
-  .acceso__marca { padding: 32px 16px; }
-  .acceso__marca::after { display: none; }
+@media (max-width: 700px) {
+  .acceso__marca { padding: 28px 16px 0; gap: 28px; }
+  .cinta { margin-left: -16px; margin-right: -16px; }
+  .marca-agua { top: 70px; }
   .acceso__form-zona { padding: 32px 16px; }
+  .form--tarjeta { padding: 28px 20px; box-shadow: 8px 8px 0 0 var(--marino); }
+  .logo__texto { font-size: 18px; }
+}
+
+/* Accesibilidad: sin movimiento para quien lo pide. */
+@media (prefers-reduced-motion: reduce) {
+  .nodo, .cinta__pista { animation: none; }
+  .boton, .boton::after, .tarjeta { transition: none; }
 }
 
 /* ---------- Páginas internas ---------- */
 .cabecera { background: var(--marino); color: #fff; border-bottom: 5px solid var(--frambuesa); }
 .cabecera__dentro { max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.logo--oscuro { text-decoration: none; color: #fff; }
-.logo--oscuro .logo__icono { width: 36px; height: 36px; font-size: 15px; }
-.logo--oscuro .logo__texto { font-size: 16px; }
+.logo--oscuro { color: #fff; align-self: center; }
+.logo--oscuro .logo__icono { width: 36px; height: 36px; font-size: 19px; box-shadow: 4px 4px 0 0 rgba(255, 255, 255, .85); }
+.logo--oscuro .logo__texto { font-size: 17px; }
+.logo--oscuro .logo__sello { font-size: 10px; }
 .menu { display: flex; flex-wrap: wrap; gap: 4px; }
 .menu__enlace {
   padding: 10px 14px; color: rgba(255, 255, 255, .8); text-decoration: none;
