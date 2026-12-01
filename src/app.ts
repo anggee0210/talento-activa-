@@ -50,6 +50,12 @@ export function crearApp(deps: DepsApp) {
   app.route('/api', api);
 
   // Vista: ficheros estáticos de la interfaz.
+  // Revalidar siempre: tras un cambio de la interfaz el navegador no muestra la versión vieja
+  // (si no cambió, responde 304 sin volver a descargarla).
+  app.use('/*', async (c, next) => {
+    await next();
+    if (c.res.ok) c.header('Cache-Control', 'no-cache');
+  });
   app.use('/*', serveStatic({ root: './src/view/public' }));
   return Object.assign(app, { limitesLogin: deps.limitesLogin });
 }

@@ -284,6 +284,10 @@
     "tests/vista/admin-alto.test.ts": {
       "sha256": "097d506e492728e59f825c092ece401c8ae3a67408147d2ca030bf58390e21d0",
       "lockedAt": "2026-12-01T19:43:03.947Z"
+    },
+    "tests/vista/cache-estaticos.test.ts": {
+      "sha256": "55431ff789e9625e2dcae68058a92883e9c43a4fbf1e7156dd031a1a0a36a020",
+      "lockedAt": "2026-12-01T19:46:17.179Z"
     }
   }
 }
