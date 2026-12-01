@@ -244,6 +244,14 @@
     "tests/model/staff-reemision.test.ts": {
       "sha256": "650c60a5a926e15124127b3e3341dbe46380998668c16e36af15261bd6bed207",
       "lockedAt": "2026-12-01T11:20:03.044Z"
+    },
+    "tests/model/demo.test.ts": {
+      "sha256": "ae63db71b02f92da49c23c0e6082c9c9cc50d39780f2330c93ee921611158b9f",
+      "lockedAt": "2026-12-01T11:29:40.659Z"
+    },
+    "tests/vista/acceso-pestanas.test.ts": {
+      "sha256": "03ca90cf16607971fcaab9cefca25d183c441de2df527e9759a65aad98646ecf",
+      "lockedAt": "2026-12-01T11:29:40.659Z"
     }
   }
 }

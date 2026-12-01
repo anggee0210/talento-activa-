@@ -32,3 +32,10 @@ export function mensajeErrorLogin(estado: number, retryAfter: string | null): st
   }
   return 'No se ha podido iniciar sesión. Inténtalo de nuevo en unos minutos.';
 }
+
+export type Pestana = 'entrar' | 'crear';
+
+/** #obtener-acceso abre directamente la pestaña que explica cómo conseguir cuenta. */
+export function pestanaInicial(hash: string): Pestana {
+  return hash === '#obtener-acceso' ? 'crear' : 'entrar';
+}

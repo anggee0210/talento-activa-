@@ -23,24 +23,55 @@
     </section>
 
     <main class="acceso__form-zona">
-      <form class="form form--tarjeta" id="form-login" novalidate>
-        <div class="form__cabecera">
-          <h2>Iniciar sesión</h2>
-          <p>Accede con la cuenta que te enviamos por invitación.</p>
+      <div class="acceso__caja">
+        <div class="pestanas" role="tablist" aria-label="Acceso">
+          <button class="pestana" type="button" role="tab" id="tab-entrar" aria-controls="panel-entrar" aria-selected="true">Iniciar sesión</button>
+          <button class="pestana" type="button" role="tab" id="tab-crear" aria-controls="panel-crear" aria-selected="false" tabindex="-1">Obtener acceso</button>
         </div>
-        <div class="campo">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com" required>
-        </div>
-        <div class="campo">
-          <label for="password">Contraseña</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
-        </div>
-        <p class="alerta" id="alerta" role="alert" hidden></p>
-        <button class="boton" type="submit">Entrar</button>
-        <p class="aviso">No hay registro público. El equipo de Xarxatec Activa crea las cuentas por invitación.</p>
-        <p class="vista-previa">Vista previa en desarrollo: <a href="/alumnos.html">buscador de alumnos</a></p>
-      </form>
+
+        <section class="panel" id="panel-entrar" role="tabpanel" aria-labelledby="tab-entrar">
+          <form class="form form--tarjeta" id="form-login" novalidate>
+            <div class="form__cabecera">
+              <h2>Accede a tu cuenta</h2>
+              <p>Entra con el email y la contraseña de tu cuenta.</p>
+            </div>
+            <div class="campo">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com" required>
+            </div>
+            <div class="campo">
+              <label for="password">Contraseña</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+            </div>
+            <p class="alerta" id="alerta" role="alert" hidden></p>
+            <button class="boton boton--bloque" type="submit">Entrar</button>
+          </form>
+        </section>
+
+        <section class="panel" id="panel-crear" role="tabpanel" aria-labelledby="tab-crear" hidden>
+          <div class="form form--tarjeta">
+            <div class="form__cabecera">
+              <h2>¿Aún no tienes cuenta?</h2>
+              <p>Las cuentas se crean por invitación del equipo de Xarxatec Activa.</p>
+            </div>
+            <ol class="pasos">
+              <li>
+                <span class="pasos__num" aria-hidden="true">1</span>
+                <div><strong>Recibe tu invitación</strong><span>Si terminaste la formación o tu empresa colabora con nosotros, te enviamos un email.</span></div>
+              </li>
+              <li>
+                <span class="pasos__num" aria-hidden="true">2</span>
+                <div><strong>Abre el enlace del email</strong><span>Es personal y de un solo uso. Caduca a los 7 días.</span></div>
+              </li>
+              <li>
+                <span class="pasos__num" aria-hidden="true">3</span>
+                <div><strong>Elige tu contraseña</strong><span>Y ya puedes entrar desde «Iniciar sesión».</span></div>
+              </li>
+            </ol>
+            <p class="aviso">¿Eres una empresa y quieres acceder al talento? <a href="https://xarxatecactiva.com/" target="_blank" rel="noopener">Contacta con Xarxatec Activa</a>.</p>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
   <script type="module" src="/js/login.js"></script>

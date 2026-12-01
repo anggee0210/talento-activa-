@@ -95,8 +95,29 @@ a { color: var(--frambuesa); }
 .logo__sello { padding: 3px 8px; border: 1.5px solid currentColor; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; opacity: .85; }
 
 .form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 22px; }
+/* Zona de acceso: caja centrada con pestañas Entrar / Crear cuenta. */
+.acceso__caja { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 32px; }
+.pestanas { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--borde); }
+.pestana {
+  min-height: 48px; padding: 0 8px; border: 0; background: none; cursor: pointer; font: inherit;
+  font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--texto-suave);
+  border-bottom: 3px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s;
+}
+.pestana:hover { color: var(--marino); }
+.pestana[aria-selected="true"] { color: var(--marino); border-bottom-color: var(--frambuesa); }
+.panel[hidden] { display: none; }
+.boton--bloque { width: 100%; }
+.pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.pasos li { display: flex; gap: 14px; align-items: flex-start; }
+.pasos__num {
+  flex: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  background: var(--marino); color: #fff; font-weight: 900; font-size: 15px;
+}
+.pasos strong { display: block; font-size: 16px; color: var(--marino); }
+.pasos span:not(.pasos__num) { display: block; font-size: 15px; line-height: 1.45; color: var(--texto-suave); }
+.aviso a { color: var(--frambuesa); font-weight: 700; }
 /* Zona de acceso sobria: el formulario va limpio sobre blanco, con aire. */
-.form--tarjeta { max-width: 440px; gap: 24px; }
+.form--tarjeta { max-width: none; gap: 24px; }
 .form__cabecera { display: flex; flex-direction: column; gap: 10px; }
 .form__cabecera h2 { font-size: 40px; line-height: 1; letter-spacing: -.5px; }
 .form__cabecera h2::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 14px; background: var(--frambuesa); }
@@ -108,7 +129,7 @@ a { color: var(--frambuesa); }
   font: inherit; font-size: 18px; color: var(--texto); background: var(--superficie); transition: border-color .15s, box-shadow .15s;
 }
 .campo textarea { padding: 12px 14px; min-height: 120px; resize: vertical; }
-.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--marino); box-shadow: 0 0 0 3px rgba(10, 30, 70, .12); }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--marino); box-shadow: 0 0 0 3px rgba(214, 39, 79, .35); }
 .boton {
   min-height: 56px; padding: 0 28px; border: 0; border-radius: var(--radio); background: var(--frambuesa); color: #fff;
   font: inherit; font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: 1.5px;

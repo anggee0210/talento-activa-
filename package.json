@@ -10,7 +10,9 @@
     "test": "vitest run",
     "build": "node scripts/build-vista.mjs && tsc",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
-    "crear-admin": "tsx scripts/crear-admin.ts"
+    "crear-admin": "tsx scripts/crear-admin.ts",
+    "demo:cargar": "tsx scripts/demo.ts cargar",
+    "demo:borrar": "tsx scripts/demo.ts borrar"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
