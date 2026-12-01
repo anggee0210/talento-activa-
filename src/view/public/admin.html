@@ -8,91 +8,115 @@
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/estilos.css">
 </head>
-<body>
-  <header class="cabecera">
-    <div class="cabecera__dentro">
-      <a class="logo logo--oscuro" href="/admin.html"><span class="logo__icono" aria-hidden="true">X</span><span class="logo__texto"><b>Xarxatec</b> <span>Activa</span></span><span class="logo__sello">Admin</span></a>
-      <nav class="menu" aria-label="Secciones del panel">
-        <a class="menu__enlace" href="#seccion-ediciones">Ediciones</a>
-        <a class="menu__enlace" href="#seccion-alumnos">Alumnos</a>
-        <a class="menu__enlace" href="#seccion-empresas">Empresas</a>
+<body class="fondo-suave">
+  <div class="app" id="panel" hidden>
+    <aside class="lateral" aria-label="Navegación del panel">
+      <a class="logo logo--oscuro lateral__logo" href="/admin.html"><span class="logo__icono" aria-hidden="true">X</span><span class="logo__texto"><b>Xarxatec</b> <span>Activa</span></span></a>
+      <p class="lateral__rol">Panel de administración</p>
+      <nav class="lateral__nav">
+        <a class="lateral__enlace" href="#ediciones" data-seccion="ediciones">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Ediciones</a>
+        <a class="lateral__enlace" href="#alumnos" data-seccion="alumnos">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Alumnos</a>
+        <a class="lateral__enlace" href="#empresas" data-seccion="empresas">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>Empresas</a>
       </nav>
-      <button class="cabecera__salir" id="boton-salir" type="button">Salir</button>
-    </div>
-  </header>
+      <div class="lateral__usuario">
+        <span class="lateral__email" id="usuario-email"></span>
+        <button class="lateral__salir" id="boton-salir" type="button">Cerrar sesión</button>
+      </div>
+    </aside>
 
-  <main class="pagina" id="panel" hidden>
-    <div class="pagina__titulo">
-      <h1>Panel de administración</h1>
-      <p id="saludo">Gestiona ediciones, alumnos y empresas.</p>
-    </div>
-    <p class="aviso-flotante" id="aviso" role="status" aria-live="polite" hidden></p>
+    <main class="contenido">
+      <p class="aviso-flotante" id="aviso" role="status" aria-live="polite" hidden></p>
+      <p class="texto-suave contenido__saludo" id="saludo"></p>
 
-    <section class="bloque" id="seccion-ediciones" aria-labelledby="t-ediciones">
-      <h2 class="bloque__titulo" id="t-ediciones">Ediciones</h2>
-      <div class="bloque__cuerpo">
-        <form class="tarjeta-form" id="form-edicion" novalidate>
-          <h3>Nueva edición</h3>
-          <div class="campo"><label for="ed-nombre">Nombre</label><input id="ed-nombre" name="nombre" required maxlength="120" placeholder="Primavera 2026"></div>
-          <div class="campo"><label for="ed-anio">Año</label><input id="ed-anio" name="anio" inputmode="numeric" required maxlength="4" placeholder="2026"></div>
-          <div class="fila-2">
-            <div class="campo"><label for="ed-inicio">Inicio</label><input id="ed-inicio" name="fecha_inicio" type="date"></div>
-            <div class="campo"><label for="ed-fin">Fin</label><input id="ed-fin" name="fecha_fin" type="date"></div>
+      <div class="resumen" id="resumen" aria-label="Resumen">
+        <div class="kpi"><span class="kpi__valor" id="kpi-abiertas">–</span><span class="kpi__etiqueta">Ediciones abiertas</span></div>
+        <div class="kpi"><span class="kpi__valor" id="kpi-ediciones">–</span><span class="kpi__etiqueta">Ediciones en total</span></div>
+        <div class="kpi"><span class="kpi__valor" id="kpi-socias">–</span><span class="kpi__etiqueta">Empresas socias</span></div>
+        <div class="kpi"><span class="kpi__valor" id="kpi-empresas">–</span><span class="kpi__etiqueta">Empresas en total</span></div>
+      </div>
+
+      <!-- Ediciones -->
+      <section class="vista" id="seccion-ediciones" aria-labelledby="t-ediciones">
+        <header class="vista__cabecera">
+          <div><h1 class="vista__titulo" id="t-ediciones">Ediciones</h1><p class="texto-suave">Promociones de la formación. Ciérralas cuando terminen.</p></div>
+          <button class="boton-login boton-ancho-auto" type="button" data-desplegar aria-controls="form-edicion" aria-expanded="false">+ Nueva edición</button>
+        </header>
+        <form class="caja form-panel" id="form-edicion" novalidate hidden>
+          <h2 class="sub-form__titulo">Nueva edición</h2>
+          <div class="rejilla-campos rejilla-campos--4">
+            <div class="campo-login campo-doble"><label for="ed-nombre">Nombre</label><input id="ed-nombre" name="nombre" required maxlength="120" placeholder="Primavera 2026"></div>
+            <div class="campo-login"><label for="ed-anio">Año</label><input id="ed-anio" name="anio" inputmode="numeric" required maxlength="4" placeholder="2026"></div>
+            <div class="campo-login"><label for="ed-inicio">Inicio</label><input id="ed-inicio" name="fecha_inicio" type="date"></div>
+            <div class="campo-login"><label for="ed-fin">Fin</label><input id="ed-fin" name="fecha_fin" type="date"></div>
           </div>
           <p class="alerta" role="alert" hidden></p>
-          <button class="boton boton--bloque" type="submit">Crear edición</button>
+          <div class="caja__acciones"><button class="boton-texto-limpio" type="button" data-cancelar>Cancelar</button><button class="boton-login boton-ancho-auto" type="submit">Crear edición</button></div>
         </form>
-        <div class="tabla-zona">
-          <table class="tabla">
+        <div class="caja caja--tabla">
+          <table class="tabla tabla--adaptable">
             <thead><tr><th scope="col">Edición</th><th scope="col">Año</th><th scope="col">Fechas</th><th scope="col">Estado</th><th scope="col"><span class="solo-lector">Acciones</span></th></tr></thead>
             <tbody id="lista-ediciones"></tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="bloque" id="seccion-alumnos" aria-labelledby="t-alumnos">
-      <h2 class="bloque__titulo" id="t-alumnos">Alumnos</h2>
-      <div class="bloque__cuerpo">
-        <form class="tarjeta-form" id="form-alumno" novalidate>
-          <h3>Dar de alta</h3>
-          <div class="campo"><label for="al-edicion">Edición</label><select id="al-edicion" name="edicion"></select></div>
-          <div class="campo"><label for="al-nombre">Nombre</label><input id="al-nombre" name="nombre" required maxlength="120"></div>
-          <div class="campo"><label for="al-email">Email</label><input id="al-email" name="email" type="email" required autocomplete="off"></div>
-          <p class="nota">Recibirá un email para crear su contraseña. Su perfil nace oculto hasta que lo active.</p>
+      <!-- Alumnos -->
+      <section class="vista" id="seccion-alumnos" aria-labelledby="t-alumnos" hidden>
+        <header class="vista__cabecera">
+          <div><h1 class="vista__titulo" id="t-alumnos">Alumnos</h1><p class="texto-suave">Alumnos que terminaron la formación, por edición.</p></div>
+          <button class="boton-login boton-ancho-auto" type="button" data-desplegar aria-controls="form-alumno" aria-expanded="false">+ Nuevo alumno</button>
+        </header>
+        <div class="barra-filtro">
+          <label for="al-edicion">Edición</label>
+          <select id="al-edicion" name="edicion" form="form-alumno"></select>
+        </div>
+        <form class="caja form-panel" id="form-alumno" novalidate hidden>
+          <h2 class="sub-form__titulo">Dar de alta en la edición seleccionada</h2>
+          <div class="rejilla-campos">
+            <div class="campo-login"><label for="al-nombre">Nombre</label><input id="al-nombre" name="nombre" required maxlength="120"></div>
+            <div class="campo-login"><label for="al-email">Email</label><input id="al-email" name="email" type="email" required autocomplete="off"></div>
+          </div>
+          <p class="nota">Recibirá un email para crear su contraseña. Su perfil nace oculto hasta que lo publique.</p>
           <p class="alerta" role="alert" hidden></p>
-          <button class="boton boton--bloque" type="submit">Enviar invitación</button>
+          <div class="caja__acciones"><button class="boton-texto-limpio" type="button" data-cancelar>Cancelar</button><button class="boton-login boton-ancho-auto" type="submit">Enviar invitación</button></div>
         </form>
-        <div class="tabla-zona">
-          <table class="tabla">
+        <div class="caja caja--tabla">
+          <table class="tabla tabla--adaptable">
             <thead><tr><th scope="col">Alumno</th><th scope="col">Email</th><th scope="col">Cuenta</th><th scope="col">Perfil</th><th scope="col"><span class="solo-lector">Acciones</span></th></tr></thead>
             <tbody id="lista-alumnos"></tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="bloque" id="seccion-empresas" aria-labelledby="t-empresas">
-      <h2 class="bloque__titulo" id="t-empresas">Empresas</h2>
-      <div class="bloque__cuerpo">
-        <form class="tarjeta-form" id="form-empresa" novalidate>
-          <h3>Dar de alta</h3>
-          <div class="campo"><label for="em-nombre">Empresa</label><input id="em-nombre" name="nombre" required maxlength="120"></div>
-          <div class="campo"><label for="em-email">Email de contacto</label><input id="em-email" name="email" type="email" required autocomplete="off"></div>
-          <div class="campo"><label for="em-contacto">Persona / teléfono <span class="opcional">(opcional)</span></label><input id="em-contacto" name="contacto" maxlength="200"></div>
-          <label class="check"><input id="em-socia" name="es_socia" type="checkbox"> Empresa socia</label>
+      <!-- Empresas -->
+      <section class="vista" id="seccion-empresas" aria-labelledby="t-empresas" hidden>
+        <header class="vista__cabecera">
+          <div><h1 class="vista__titulo" id="t-empresas">Empresas</h1><p class="texto-suave">Empresas con acceso al talento. Las socias aparecen en la sección de empleo.</p></div>
+          <button class="boton-login boton-ancho-auto" type="button" data-desplegar aria-controls="form-empresa" aria-expanded="false">+ Nueva empresa</button>
+        </header>
+        <form class="caja form-panel" id="form-empresa" novalidate hidden>
+          <h2 class="sub-form__titulo">Nueva empresa</h2>
+          <div class="rejilla-campos">
+            <div class="campo-login"><label for="em-nombre">Empresa</label><input id="em-nombre" name="nombre" required maxlength="120"></div>
+            <div class="campo-login"><label for="em-email">Email de contacto</label><input id="em-email" name="email" type="email" required autocomplete="off"></div>
+            <div class="campo-login"><label for="em-contacto">Persona / teléfono <span class="opcional">(opcional)</span></label><input id="em-contacto" name="contacto" maxlength="200"></div>
+            <div class="campo-login campo-login--centro"><label class="check-limpio"><input id="em-socia" name="es_socia" type="checkbox"> <span>Empresa socia</span></label></div>
+          </div>
           <p class="alerta" role="alert" hidden></p>
-          <button class="boton boton--bloque" type="submit">Enviar invitación</button>
+          <div class="caja__acciones"><button class="boton-texto-limpio" type="button" data-cancelar>Cancelar</button><button class="boton-login boton-ancho-auto" type="submit">Enviar invitación</button></div>
         </form>
-        <div class="tabla-zona">
-          <table class="tabla">
+        <div class="caja caja--tabla">
+          <table class="tabla tabla--adaptable">
             <thead><tr><th scope="col">Empresa</th><th scope="col">Contacto</th><th scope="col">Usuarios</th><th scope="col">Socia</th></tr></thead>
             <tbody id="lista-empresas"></tbody>
           </table>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
   <script type="module" src="/js/admin.js"></script>
 </body>
 </html>

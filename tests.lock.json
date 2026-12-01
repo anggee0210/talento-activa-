@@ -272,6 +272,10 @@
     "tests/vista/admin-reenviar.test.ts": {
       "sha256": "92f7d9bc3ec9d64a7bbebacf2be1eb52309df478aa363662af4768ece2240cb8",
       "lockedAt": "2026-12-01T12:32:51.721Z"
+    },
+    "tests/vista/admin-diseno.test.ts": {
+      "sha256": "34b05cb4da3e8d5c1a38afe159771ef1b29756f18d813aeec1e604ec2fa73f4e",
+      "lockedAt": "2026-12-01T12:37:06.975Z"
     }
   }
 }

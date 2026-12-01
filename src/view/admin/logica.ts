@@ -68,3 +68,21 @@ export function mensajeReenvio(estado: number, cuerpo: { error?: string } | null
   if (estado === 502) return 'No se pudo enviar el email. Inténtalo de nuevo en unos minutos.';
   return mensajeErrorApi(estado, cuerpo);
 }
+
+export type Seccion = 'ediciones' | 'alumnos' | 'empresas';
+const SECCIONES: readonly string[] = ['ediciones', 'alumnos', 'empresas'];
+
+/** #alumnos, #empresas…; cualquier otra cosa → ediciones. */
+export function seccionDesdeHash(hash: string): Seccion {
+  const s = hash.replace(/^#/, '');
+  return (SECCIONES.includes(s) ? s : 'ediciones') as Seccion;
+}
+
+export function resumenPanel(ediciones: { estado: string }[], empresas: { es_socia: boolean }[]) {
+  return {
+    ediciones: ediciones.length,
+    abiertas: ediciones.filter((e) => e.estado === 'abierta').length,
+    empresas: empresas.length,
+    socias: empresas.filter((e) => e.es_socia).length,
+  };
+}

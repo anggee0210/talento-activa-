@@ -2,7 +2,7 @@
 // Los datos de la API se pintan con textContent (nunca innerHTML).
 import {
   datosNuevaEdicion, datosNuevaEmpresa, datosNuevoAlumno, decidirAcceso, formatearFecha, mensajeErrorApi,
-  mensajeReenvio, puedeReenviarInvitacion,
+  mensajeReenvio, puedeReenviarInvitacion, resumenPanel, seccionDesdeHash,
 } from './logica.js';
 
 interface Edicion { id: string; nombre: string; anio: number; fecha_inicio: string | null; fecha_fin: string | null; estado: string }
@@ -33,11 +33,55 @@ function avisar(texto: string) {
   temporizador = window.setTimeout(() => { aviso.hidden = true; }, 4000);
 }
 
-function celda(texto: string, clase?: string) {
+function celda(texto: string, clase?: string, etiquetaMovil?: string) {
   const td = document.createElement('td');
   td.textContent = texto;
   if (clase) td.className = clase;
+  if (etiquetaMovil) td.dataset.etiqueta = etiquetaMovil;
   return td;
+}
+/** Celda con contenido (chips, botones) y su etiqueta para móvil. */
+function celdaCon(etiquetaMovil: string, ...hijos: Node[]) {
+  const td = document.createElement('td');
+  if (etiquetaMovil) td.dataset.etiqueta = etiquetaMovil;
+  td.append(...hijos);
+  return td;
+}
+
+// ---------- Resumen y navegación ----------
+let empresasCargadas: { es_socia: boolean }[] = [];
+function pintarResumen() {
+  const r = resumenPanel(ediciones, empresasCargadas);
+  $('kpi-abiertas').textContent = String(r.abiertas);
+  $('kpi-ediciones').textContent = String(r.ediciones);
+  $('kpi-socias').textContent = String(r.socias);
+  $('kpi-empresas').textContent = String(r.empresas);
+}
+function mostrarSeccion() {
+  const activa = seccionDesdeHash(location.hash);
+  for (const s of ['ediciones', 'alumnos', 'empresas']) $(`seccion-${s}`).hidden = s !== activa;
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-seccion]')) {
+    if (a.dataset.seccion === activa) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+}
+/** Botones «+ Nuevo…»: despliegan/pliegan su formulario. */
+function conectarDesplegables() {
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-desplegar]')) {
+    const form = $<HTMLFormElement>(b.getAttribute('aria-controls')!);
+    const fijar = (abierto: boolean) => {
+      form.hidden = !abierto;
+      b.setAttribute('aria-expanded', String(abierto));
+      if (abierto) (form.querySelector('input') as HTMLInputElement | null)?.focus();
+    };
+    b.addEventListener('click', () => fijar(form.hidden !== false));
+    form.querySelector('[data-cancelar]')?.addEventListener('click', () => { form.reset(); fijar(false); b.focus(); });
+  }
+}
+/** Tras guardar, el formulario se pliega y su botón vuelve a «cerrado». */
+function plegar(form: HTMLFormElement) {
+  form.hidden = true;
+  document.querySelector(`[aria-controls="${form.id}"]`)?.setAttribute('aria-expanded', 'false');
 }
 function etiqueta(texto: string, tipo: string) {
   const span = document.createElement('span');
@@ -78,6 +122,7 @@ async function cargarEdiciones() {
   const r = await api('GET', '/api/ediciones');
   ediciones = (r.datos?.ediciones as Edicion[]) ?? [];
   const tbody = $('lista-ediciones');
+  pintarResumen();
   if (ediciones.length === 0) filaVacia(tbody, 5, 'Aún no hay ediciones.');
   else tbody.replaceChildren(...ediciones.map(filaEdicion));
 
@@ -90,8 +135,7 @@ async function cargarEdiciones() {
 
 function filaEdicion(e: Edicion) {
   const tr = document.createElement('tr');
-  const estado = document.createElement('td');
-  estado.append(e.estado === 'abierta' ? etiqueta('Abierta', 'ok') : etiqueta('Cerrada', 'neutro'));
+  const estado = celdaCon('Estado', e.estado === 'abierta' ? etiqueta('Abierta', 'ok') : etiqueta('Cerrada', 'neutro'));
   const acciones = document.createElement('td');
   acciones.className = 'tabla__acciones';
   if (e.estado === 'abierta') {
@@ -114,8 +158,8 @@ function filaEdicion(e: Edicion) {
     acciones.append(b);
   }
   tr.append(
-    celda(e.nombre, 'tabla__principal'), celda(String(e.anio)),
-    celda(`${formatearFecha(e.fecha_inicio)} – ${formatearFecha(e.fecha_fin)}`), estado, acciones,
+    celda(e.nombre, 'tabla__principal'), celda(String(e.anio), undefined, 'Año'),
+    celda(`${formatearFecha(e.fecha_inicio)} – ${formatearFecha(e.fecha_fin)}`, undefined, 'Fechas'), estado, acciones,
   );
   return tr;
 }
@@ -130,10 +174,8 @@ async function cargarAlumnos() {
   if (alumnos.length === 0) return filaVacia(tbody, 5, 'Esta edición aún no tiene alumnos.');
   tbody.replaceChildren(...alumnos.map((a) => {
     const tr = document.createElement('tr');
-    const cuenta = document.createElement('td');
-    cuenta.append(a.email_verified ? etiqueta('Activada', 'ok') : etiqueta('Invitación enviada', 'aviso'));
-    const perfil = document.createElement('td');
-    perfil.append(a.estado === 'activo' ? etiqueta('Visible', 'ok') : etiqueta('Oculto', 'neutro'));
+    const cuenta = celdaCon('Cuenta', a.email_verified ? etiqueta('Activada', 'ok') : etiqueta('Invitación enviada', 'aviso'));
+    const perfil = celdaCon('Perfil', a.estado === 'activo' ? etiqueta('Visible', 'ok') : etiqueta('Oculto', 'neutro'));
     const acciones = document.createElement('td');
     acciones.className = 'tabla__acciones';
     if (puedeReenviarInvitacion(a)) {
@@ -150,7 +192,7 @@ async function cargarAlumnos() {
       });
       acciones.append(b);
     }
-    tr.append(celda(a.nombre, 'tabla__principal'), celda(a.email, 'tabla__secundaria'), cuenta, perfil, acciones);
+    tr.append(celda(a.nombre, 'tabla__principal'), celda(a.email, 'tabla__secundaria', 'Email'), cuenta, perfil, acciones);
     return tr;
   }));
 }
@@ -159,11 +201,13 @@ async function cargarAlumnos() {
 async function cargarEmpresas() {
   const r = await api('GET', '/api/empresas');
   const empresas = (r.datos?.empresas as Empresa[]) ?? [];
+  empresasCargadas = empresas;
+  pintarResumen();
   const tbody = $('lista-empresas');
   if (empresas.length === 0) return filaVacia(tbody, 4, 'Aún no hay empresas.');
   tbody.replaceChildren(...empresas.map((em) => {
     const tr = document.createElement('tr');
-    const socia = document.createElement('td');
+    const socia = celdaCon('Socia');
     const interruptor = document.createElement('input');
     interruptor.type = 'checkbox';
     interruptor.className = 'interruptor';
@@ -171,13 +215,13 @@ async function cargarEmpresas() {
     interruptor.setAttribute('aria-label', `${em.nombre} es socia`);
     interruptor.addEventListener('change', async () => {
       const r2 = await api('PATCH', `/api/empresas/${em.id}`, { es_socia: interruptor.checked });
-      if (r2.ok) avisar(interruptor.checked ? `${em.nombre} marcada como socia.` : `${em.nombre} ya no es socia.`);
+      if (r2.ok) { em.es_socia = interruptor.checked; pintarResumen(); avisar(interruptor.checked ? `${em.nombre} marcada como socia.` : `${em.nombre} ya no es socia.`); }
       else { interruptor.checked = !interruptor.checked; avisar(mensajeErrorApi(r2.estado, r2.datos as { error?: string })); }
     });
     socia.append(interruptor);
     tr.append(
-      celda(em.nombre, 'tabla__principal'), celda(em.contacto ?? '—', 'tabla__secundaria'),
-      celda(em.usuarios.map((u) => u.email).join(', ') || '—', 'tabla__secundaria'), socia,
+      celda(em.nombre, 'tabla__principal'), celda(em.contacto ?? '—', 'tabla__secundaria', 'Contacto'),
+      celda(em.usuarios.map((u) => u.email).join(', ') || '—', 'tabla__secundaria', 'Usuarios'), socia,
     );
     return tr;
   }));
@@ -190,8 +234,12 @@ async function iniciar() {
   const decision = decidirAcceso(me.status, usuario);
   if (decision !== 'ok') return location.assign(decision);
 
-  $('saludo').textContent = `Sesión iniciada como ${usuario!.email}. Gestiona ediciones, alumnos y empresas.`;
+  $('usuario-email').textContent = usuario!.email;
+  $('saludo').hidden = true;
   $('panel').hidden = false;
+  mostrarSeccion();
+  window.addEventListener('hashchange', mostrarSeccion);
+  conectarDesplegables();
 
   $('boton-salir').addEventListener('click', async () => {
     await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
@@ -209,6 +257,7 @@ async function iniciar() {
     const r = await api('POST', '/api/ediciones', d.datos);
     if (!r.ok) return mensajeErrorApi(r.estado, r.datos as { error?: string });
     formEdicion.reset();
+    plegar(formEdicion);
     avisar(`Edición «${d.datos.nombre}» creada.`);
     await cargarEdiciones();
     return null;
@@ -237,6 +286,7 @@ async function iniciar() {
     const r = await api('POST', '/api/empresas', d.datos);
     if (!r.ok && r.estado !== 502) return mensajeErrorApi(r.estado, r.datos as { error?: string });
     formEmpresa.reset();
+    plegar(formEmpresa);
     avisar(r.ok ? `Invitación enviada a ${d.datos.email}.` : mensajeErrorApi(502, null));
     await cargarEmpresas();
     return null;
