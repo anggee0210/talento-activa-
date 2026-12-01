@@ -288,6 +288,10 @@
     "tests/vista/cache-estaticos.test.ts": {
       "sha256": "55431ff789e9625e2dcae68058a92883e9c43a4fbf1e7156dd031a1a0a36a020",
       "lockedAt": "2026-12-01T19:46:17.179Z"
+    },
+    "tests/vista/admin-letra.test.ts": {
+      "sha256": "9c2f67f39af80fcc0c40da07eaee353cb8c24a5bfe6a6acfe3164f18be0f67c9",
+      "lockedAt": "2026-12-01T20:05:36.507Z"
     }
   }
 }

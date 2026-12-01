@@ -490,3 +490,41 @@ a { color: var(--frambuesa); }
 @media (max-width: 900px) {
   .contenido { min-height: 0; }
 }
+
+/* Panel con letra grande (petición de la responsable). Va al final para mandar sobre lo anterior. */
+.app .lateral__logo .logo__texto { font-size: 18px; }
+.app .lateral__rol { font-size: 15px; }
+.app .lateral__enlace { font-size: 18px; padding: 13px 14px; }
+.app .lateral__enlace svg { width: 22px; height: 22px; }
+.app .lateral__email { font-size: 15px; }
+.app .lateral__salir { font-size: 16px; padding: 10px 14px; }
+.app .kpi { padding: 22px 24px; }
+.app .kpi__valor { font-size: 42px; }
+.app .kpi__etiqueta { font-size: 17px; }
+.app .vista__titulo { font-size: 36px; }
+.app .vista .texto-suave { font-size: 18px; }
+.app .boton-login { font-size: 18px; min-height: 54px; }
+.app .tabla { font-size: 18px; }
+.app .tabla th { font-size: 14px; }
+@media (min-width: 901px) {
+  .app .tabla th { padding: 14px 20px; }
+  .app .tabla td { padding: 18px 20px; }
+}
+.app .tabla__secundaria { font-size: 17px; }
+.app .estado-chip { font-size: 14px; padding: 4px 12px; }
+.app .caja--tabla .boton-texto { font-size: 16px; }
+.app .barra-filtro label { font-size: 17px; }
+.app .barra-filtro select { font-size: 17px; min-height: 50px; }
+.app .sub-form__titulo { font-size: 20px; }
+.app .nota { font-size: 16px; }
+.app .aviso-flotante { font-size: 17px; }
+@media (max-width: 900px) {
+  .app .kpi__valor { font-size: 32px; }
+  .app .vista__titulo { font-size: 28px; }
+  .app .lateral__enlace { font-size: 17px; padding: 9px 12px; }
+  .app .tabla { font-size: 17px; }
+  .app .lateral__salir { font-size: 14px; padding: 8px 12px; }
+  .app .lateral__logo .logo__texto { font-size: 15px; }
+  .app .kpi { padding: 16px; }
+  .app .kpi__etiqueta { font-size: 15px; }
+}
