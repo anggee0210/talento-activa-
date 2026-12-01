@@ -1,39 +1,20 @@
 // Página de acceso: POST /api/auth/login y redirección según el rol.
 // El token de sesión viaja solo en la cookie HttpOnly: aquí nunca se ve ni se guarda.
-import { destinoPorRol, mensajeErrorLogin, pestanaInicial, validarFormularioLogin, type Pestana } from './logica.js';
+import { destinoPorRol, mensajeErrorLogin, validarFormularioLogin } from './logica.js';
 
-const pestanas = {
-  entrar: { tab: document.getElementById('tab-entrar') as HTMLButtonElement, panel: document.getElementById('panel-entrar') as HTMLElement },
-  crear: { tab: document.getElementById('tab-crear') as HTMLButtonElement, panel: document.getElementById('panel-crear') as HTMLElement },
-};
-function mostrarPestana(activa: Pestana, foco = false) {
-  for (const [nombre, { tab, panel }] of Object.entries(pestanas)) {
-    const sel = nombre === activa;
-    tab.setAttribute('aria-selected', String(sel));
-    tab.tabIndex = sel ? 0 : -1;
-    panel.hidden = !sel;
-  }
-  if (foco) pestanas[activa].tab.focus();
-  history.replaceState(null, '', activa === 'crear' ? '#obtener-acceso' : location.pathname);
-}
-pestanas.entrar.tab.addEventListener('click', () => mostrarPestana('entrar'));
-pestanas.crear.tab.addEventListener('click', () => mostrarPestana('crear'));
-for (const { tab } of Object.values(pestanas)) {
-  tab.addEventListener('keydown', (e) => {
-    const actual: Pestana = tab === pestanas.entrar.tab ? 'entrar' : 'crear';
-    const otra: Pestana = actual === 'entrar' ? 'crear' : 'entrar';
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') mostrarPestana(otra, true);
-    else if (e.key === 'Home') mostrarPestana('entrar', true);
-    else if (e.key === 'End') mostrarPestana('crear', true);
-    else return;
-    e.preventDefault();
-  });
-}
-mostrarPestana(pestanaInicial(location.hash));
+// Mostrar u ocultar la contraseña (el botón anuncia su estado con aria-pressed).
+const verPassword = document.getElementById('ver-password') as HTMLButtonElement;
+const campoPassword = document.getElementById('password') as HTMLInputElement;
+verPassword.addEventListener('click', () => {
+  const mostrar = campoPassword.type === 'password';
+  campoPassword.type = mostrar ? 'text' : 'password';
+  verPassword.setAttribute('aria-pressed', String(mostrar));
+  verPassword.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+});
 
 const form = document.getElementById('form-login') as HTMLFormElement;
 const alerta = document.getElementById('alerta') as HTMLParagraphElement;
-const boton = form.querySelector('button') as HTMLButtonElement;
+const boton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
 
 function mostrar(mensaje: string) {
   alerta.textContent = mensaje;

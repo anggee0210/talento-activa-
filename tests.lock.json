@@ -249,13 +249,17 @@
       "sha256": "ae63db71b02f92da49c23c0e6082c9c9cc50d39780f2330c93ee921611158b9f",
       "lockedAt": "2026-12-01T11:29:40.659Z"
     },
-    "tests/vista/acceso-pestanas.test.ts": {
-      "sha256": "03ca90cf16607971fcaab9cefca25d183c441de2df527e9759a65aad98646ecf",
-      "lockedAt": "2026-12-01T11:29:40.659Z"
-    },
     "tests/vista/admin.test.ts": {
       "sha256": "18ab1d8500ab86d2cd5b8a8e79859c73902a231efc99ee03f5948e7605bd4e78",
       "lockedAt": "2026-12-01T11:33:03.039Z"
+    },
+    "tests/vista/acceso-pestanas.test.ts": {
+      "sha256": "dd82bf53885a696a0352c9507447211d3c227ba0eafac4efb7b7002b2fb6cff6",
+      "lockedAt": "2026-12-01T11:51:03.236Z"
+    },
+    "tests/vista/acceso-tarjeta.test.ts": {
+      "sha256": "59ea99213ae64cb897339209d02f1329584ad7be3c2cf6d25cde67352c8e86e3",
+      "lockedAt": "2026-12-01T11:51:03.237Z"
     }
   }
 }

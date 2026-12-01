@@ -281,3 +281,38 @@ a { color: var(--frambuesa); }
   .bloque__cuerpo { grid-template-columns: 1fr; }
   .aviso-flotante { left: 16px; right: 16px; bottom: 16px; max-width: none; }
 }
+
+/* ---------- Tarjeta de acceso (diseño elegido por la responsable) ---------- */
+.acceso__form-zona:has(.tarjeta-login) { background: #F4F5F7; }
+.tarjeta-login {
+  width: 100%; max-width: 400px; padding: 28px 26px; background: var(--superficie);
+  border: 1px solid #E3E5EA; border-radius: 10px; box-shadow: 0 1px 3px rgba(10, 30, 70, .06), 0 8px 24px rgba(10, 30, 70, .06);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.tarjeta-login h2 { font-size: 22px; font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--marino); }
+.tarjeta-login__sub { margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: var(--texto-suave); }
+.form-login { display: flex; flex-direction: column; gap: 16px; }
+.campo-login { display: flex; flex-direction: column; gap: 6px; }
+.campo-login label { font-size: 14px; font-weight: 700; color: var(--marino); }
+.campo-login input {
+  width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #D5D8DF; border-radius: 6px;
+  font: inherit; font-size: 15px; color: var(--texto); background: var(--superficie);
+  transition: border-color .15s, box-shadow .15s;
+}
+.campo-login input:focus { outline: none; border-color: var(--frambuesa); box-shadow: 0 0 0 3px rgba(214, 39, 79, .2); }
+.campo-login__con-boton { position: relative; }
+.campo-login__con-boton input { padding-right: 44px; }
+.campo-login__ojo {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center; border: 0; border-radius: 6px;
+  background: none; color: var(--texto-suave); cursor: pointer;
+}
+.campo-login__ojo:hover, .campo-login__ojo[aria-pressed="true"] { color: var(--marino); background: #F1F2F5; }
+.boton-login {
+  margin-top: 6px; min-height: 44px; border: 0; border-radius: 6px; background: var(--frambuesa); color: #fff;
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .15s;
+}
+.boton-login:hover { background: var(--frambuesa-osc); }
+.boton-login:disabled { opacity: .6; cursor: progress; }
+.tarjeta-login .alerta { border-radius: 6px; }
+.tarjeta-login__pie { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #EEF0F3; font-size: 13px; line-height: 1.45; color: var(--texto-suave); }
