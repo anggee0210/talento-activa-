@@ -260,6 +260,10 @@
     "tests/vista/acceso-tarjeta.test.ts": {
       "sha256": "59ea99213ae64cb897339209d02f1329584ad7be3c2cf6d25cde67352c8e86e3",
       "lockedAt": "2026-12-01T11:51:03.237Z"
+    },
+    "tests/vista/activar-tarjeta.test.ts": {
+      "sha256": "d8c8c7bc6ff57ea8ce8f6ca8e3296ebd815cbcd35dc8c187de6b3bba0de7cc06",
+      "lockedAt": "2026-12-01T11:55:08.495Z"
     }
   }
 }

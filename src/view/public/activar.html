@@ -24,29 +24,38 @@
     </section>
 
     <main class="acceso__form-zona">
-      <form class="form form--tarjeta" id="form-activar" novalidate>
-        <div class="form__cabecera">
-          <h2>Activa tu cuenta</h2>
-          <p>Entre 12 y 256 caracteres: letras sin tildes ni ñ, números, espacios y símbolos.</p>
-        </div>
-        <div class="campo">
-          <label for="password">Nueva contraseña</label>
-          <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
-        </div>
-        <div class="campo">
-          <label for="confirmacion">Repite la contraseña</label>
-          <input id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
-        </div>
-        <p class="alerta" id="alerta" role="alert" hidden></p>
-        <button class="boton" type="submit">Activar cuenta</button>
-      </form>
+      <div class="tarjeta-login">
+        <h2>Activa tu cuenta</h2>
+        <p class="tarjeta-login__sub">Elige tu contraseña: entre 12 y 256 caracteres, sin tildes ni ñ (letras, números, espacios y símbolos).</p>
+        <form class="form-login" id="form-activar" novalidate>
+          <div class="campo-login">
+            <label for="password">Nueva contraseña</label>
+            <div class="campo-login__con-boton">
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+              <button class="campo-login__ojo" type="button" data-ver="password" aria-label="Mostrar contraseña" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="campo-login">
+            <label for="confirmacion">Repite la contraseña</label>
+            <div class="campo-login__con-boton">
+              <input id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+              <button class="campo-login__ojo" type="button" data-ver="confirmacion" aria-label="Mostrar contraseña" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="alerta" id="alerta" role="alert" hidden></p>
+          <button class="boton-login" type="submit">Activar cuenta</button>
+        </form>
+        <p class="tarjeta-login__pie">El enlace del email es personal y de un solo uso.</p>
+      </div>
 
-      <section class="form form--tarjeta" id="exito" hidden>
-        <div class="form__cabecera">
-          <h2>Cuenta activada</h2>
-          <p>Ya puedes entrar con tu email y la contraseña que acabas de elegir.</p>
-        </div>
-        <a class="boton" href="/">Ir a iniciar sesión</a>
+      <section class="tarjeta-login" id="exito" hidden>
+        <h2>Cuenta activada</h2>
+        <p class="tarjeta-login__sub">Ya puedes entrar con tu email y la contraseña que acabas de elegir.</p>
+        <a class="boton-login boton-login--enlace" href="/">Ir a iniciar sesión</a>
       </section>
     </main>
   </div>

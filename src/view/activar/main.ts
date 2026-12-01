@@ -8,7 +8,19 @@ history.replaceState(null, '', location.pathname);
 const form = document.getElementById('form-activar') as HTMLFormElement;
 const alerta = document.getElementById('alerta') as HTMLParagraphElement;
 const exito = document.getElementById('exito') as HTMLElement;
-const boton = form.querySelector('button') as HTMLButtonElement;
+const boton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+const tarjetaFormulario = form.closest('.tarjeta-login') as HTMLElement;
+
+// Botones para mostrar u ocultar cada contraseña.
+for (const ver of document.querySelectorAll<HTMLButtonElement>('[data-ver]')) {
+  const campo = document.getElementById(ver.dataset.ver!) as HTMLInputElement;
+  ver.addEventListener('click', () => {
+    const mostrarTexto = campo.type === 'password';
+    campo.type = mostrarTexto ? 'text' : 'password';
+    ver.setAttribute('aria-pressed', String(mostrarTexto));
+    ver.setAttribute('aria-label', mostrarTexto ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  });
+}
 
 function mostrar(mensaje: string) {
   alerta.textContent = mensaje;
@@ -36,7 +48,7 @@ form.addEventListener('submit', async (e) => {
       body: JSON.stringify({ token, password }),
     });
     if (res.ok) {
-      form.hidden = true;
+      tarjetaFormulario.hidden = true;
       exito.hidden = false;
       return;
     }
