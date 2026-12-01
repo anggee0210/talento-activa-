@@ -31,23 +31,23 @@ a { color: var(--frambuesa); }
 :focus-visible { outline: 3px solid var(--frambuesa); outline-offset: 2px; }
 
 /* ---------- Acceso (login / activación) ---------- */
-.acceso { min-height: 100vh; display: flex; flex-wrap: wrap; }
+.acceso { min-height: 100vh; display: flex; flex-wrap: wrap; overflow-x: hidden; }
 .acceso__marca {
-  flex: 1 1 480px; background: var(--marino); color: #fff; padding: 56px 64px;
+  flex: 1 1 min(480px, 100%); min-width: 0; background: var(--marino); color: #fff; padding: 56px 64px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
   position: relative; overflow: hidden;
 }
 /* Franja de acento, como los bloques desplazados de la web de la asociación. */
 .acceso__marca::after {
-  content: ''; position: absolute; right: -60px; bottom: 80px; width: 220px; height: 220px;
-  border: 18px solid var(--frambuesa); opacity: .9;
+  content: ''; position: absolute; right: -70px; bottom: -70px; width: 220px; height: 220px;
+  border: 18px solid var(--frambuesa); opacity: .9; z-index: 0;
 }
 .acceso__claim { max-width: 520px; display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
-.acceso__claim h1 { font-size: clamp(32px, 4vw, 50px); }
+.acceso__claim h1 { font-size: clamp(28px, 4vw, 50px); overflow-wrap: anywhere; }
 .acceso__claim h1 em { font-style: normal; color: var(--frambuesa); }
 .acceso__claim p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .78); }
 .acceso__pie { margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, .6); position: relative; z-index: 1; }
-.acceso__form-zona { flex: 1 1 480px; padding: 56px 24px; display: flex; align-items: center; justify-content: center; background: var(--superficie); }
+.acceso__form-zona { flex: 1 1 min(480px, 100%); min-width: 0; padding: 56px 24px; display: flex; align-items: center; justify-content: center; background: var(--superficie); }
 
 .logo { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
 .logo__icono {
