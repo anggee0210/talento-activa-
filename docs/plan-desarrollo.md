@@ -115,6 +115,10 @@ En cada conexión, de forma autónoma:
 ### Alumno
 - [x] **T15 · Ficha de alumno:** modelo `Student` + endpoints de lectura/edición de
   su ficha; `privacy` por campo. Tests.
+- [x] **T15b · Empleo del alumno:** el alumno declara su empresa socia
+  (`PUT /api/ficha/empleo`, lista en `GET /api/ficha/empresas-socias`) y el admin
+  la asigna/quita (`PUT /api/alumnos/:id/empleo`); coherencia con
+  `estado_laboral`. Tests.
 - [ ] **T16 · Estado activo/inactivo:** el alumno (y el admin) cambian `estado`;
   un `inactivo` no es consultable por empresas. Tests de enforcement.
 - [ ] **T17 · Derecho al olvido:** borrado en cascada de datos del alumno. Tests.

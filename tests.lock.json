@@ -160,6 +160,14 @@
     "tests/controller/ficha.test.ts": {
       "sha256": "1eee8f2f0cc3044928c1ae5ec3c1d4a035e2be27bf393ddf5f2b56d452fc9677",
       "lockedAt": "2026-12-01T09:19:29.552Z"
+    },
+    "tests/model/empleo.test.ts": {
+      "sha256": "5797977184b1995bae1de915a7474788298a905974f1984ee026b6d800fdad69",
+      "lockedAt": "2026-12-01T09:28:17.037Z"
+    },
+    "tests/controller/empleo.test.ts": {
+      "sha256": "a6da419c09ce852078b3b7a34cecad21e2de5a1023612b6fe896e9de0d2d3a54",
+      "lockedAt": "2026-12-01T09:28:17.038Z"
     }
   }
 }

@@ -7,6 +7,7 @@ import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
 import { requiereRol } from './autorizacion.js';
 import { requiereVerificado } from './verificado.js';
 import { leerObjeto } from './cuerpo.js';
+import { asignarEmpleo, listarEmpresasSocias } from '../model/empleo.js';
 
 export interface DepsFicha {
   sql: () => Sql;
@@ -38,6 +39,22 @@ export function rutasFicha(deps: DepsFicha) {
     const id = c.get('actor')!.id;
     try {
       const ficha = await actualizarFicha(deps.sql(), id, id, body);
+      return ficha ? c.json({ ficha: paraAlumno(ficha) }) : c.json(ERROR_SIN_FICHA, 404);
+    } catch (e) {
+      if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);
+      throw e;
+    }
+  });
+
+  // Empleo: el alumno elige entre las empresas socias (o null para quitarlo).
+  rutas.get('/empresas-socias', async (c) => c.json({ empresas: await listarEmpresasSocias(deps.sql()) }));
+
+  rutas.put('/empleo', async (c) => {
+    const body = await leerObjeto(c);
+    if (!body || !('current_company_id' in body)) return c.json(ERROR_DATOS, 400);
+    const id = c.get('actor')!.id;
+    try {
+      const ficha = await asignarEmpleo(deps.sql(), id, { userId: id }, body.current_company_id as string | null);
       return ficha ? c.json({ ficha: paraAlumno(ficha) }) : c.json(ERROR_SIN_FICHA, 404);
     } catch (e) {
       if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);

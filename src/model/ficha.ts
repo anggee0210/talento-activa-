@@ -42,7 +42,7 @@ export interface Ficha {
 export type FichaEmpresa = Pick<Ficha, 'id' | 'nombre' | 'edition_id'> & Partial<Pick<Ficha, CampoPrivado>>;
 
 const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const COLUMNAS = `id, user_id, edition_id, nombre, foto_url, bio, ubicacion, disponibilidad_traslado,
+export const COLUMNAS_FICHA = `id, user_id, edition_id, nombre, foto_url, bio, ubicacion, disponibilidad_traslado,
   modalidad, estado_laboral, cv_url, linkedin, github, current_company_id, estado, privacy, consent_at, filled_at, created_at`;
 
 const MODALIDADES: readonly string[] = ['remoto', 'presencial', 'hibrido'];
@@ -55,7 +55,8 @@ function normalizarPrivacy(guardado: unknown): Record<CampoPrivado, boolean> {
   return Object.fromEntries(CAMPOS_PRIVADOS.map((c) => [c, p[c] === true])) as Record<CampoPrivado, boolean>;
 }
 
-const normalizar = (fila: Ficha): Ficha => ({ ...fila, privacy: normalizarPrivacy(fila.privacy) });
+/** Uso interno del modelo (empleo.ts): fila de "Student" → Ficha con privacy completa. */
+export const normalizar = (fila: Ficha): Ficha => ({ ...fila, privacy: normalizarPrivacy(fila.privacy) });
 
 export function proyectarParaEmpresa(f: Ficha): FichaEmpresa {
   const p: FichaEmpresa = { id: f.id, nombre: f.nombre, edition_id: f.edition_id };
@@ -134,7 +135,7 @@ function validarPrivacy(valor: unknown): Partial<Record<CampoPrivado, boolean>> 
 
 export async function obtenerFicha(sql: Sql, userId: string): Promise<Ficha | null> {
   if (typeof userId !== 'string' || !FORMATO_UUID.test(userId)) return null;
-  const [f] = await sql<Ficha[]>`select ${sql.unsafe(COLUMNAS)} from "Student" where user_id = ${userId}`;
+  const [f] = await sql<Ficha[]>`select ${sql.unsafe(COLUMNAS_FICHA)} from "Student" where user_id = ${userId}`;
   return f ? normalizar(f) : null;
 }
 
@@ -166,18 +167,20 @@ export async function actualizarFicha(
   return await sql.begin(async (tx0) => {
     const tx = tx0 as unknown as Sql;
     const [fila] = await tx<Ficha[]>`
-      select ${tx.unsafe(COLUMNAS)} from "Student" where user_id = ${userId} for update`;
+      select ${tx.unsafe(COLUMNAS_FICHA)} from "Student" where user_id = ${userId} for update`;
     if (!fila) return null;
     const antes = normalizar(fila);
 
     const nuevos: Record<string, unknown> = { ...columnas, filled_at: ahora };
     if (privacy) nuevos.privacy = { ...antes.privacy, ...privacy };
+    // Coherencia con el empleo: quien vuelve a buscar ya no trabaja en esa empresa.
+    if (columnas.estado_laboral === 'buscando' && antes.current_company_id !== null) nuevos.current_company_id = null;
 
     const valores = { ...nuevos, ...(nuevos.privacy ? { privacy: tx.json(nuevos.privacy as never) } : {}) };
     const [despues] = await tx<Ficha[]>`
       update "Student" set ${tx(valores as never, Object.keys(valores) as never)}
       where id = ${antes.id}
-      returning ${tx.unsafe(COLUMNAS)}`;
+      returning ${tx.unsafe(COLUMNAS_FICHA)}`;
 
     const anteriores = Object.fromEntries(Object.keys(nuevos).map((k) => [k, antes[k as keyof Ficha]]));
     await registrarAuditoria(tx, {

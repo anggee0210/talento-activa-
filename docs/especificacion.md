@@ -157,8 +157,14 @@ no se almacenan datos de alumnos que no la completaron.
   un campo solo es visible para empresas si el alumno lo marca visible; lo no
   configurado queda **oculto**. El **nombre** siempre es visible. Campos con
   privacidad: foto, bio, ubicación, disponibilidad de traslado, modalidad,
-  estado laboral, CV, LinkedIn, GitHub y **empleo** (`current_company_id`: el
-  alumno decide si se muestra, no su valor).
+  estado laboral, CV, LinkedIn, GitHub y **empleo** (`current_company_id`).
+- **Empleo** (`current_company_id`, decidido por la responsable): lo **declara el
+  alumno** eligiendo entre las empresas **socias** (o ninguna) y el **admin** puede
+  asignarlo, cambiarlo o quitarlo (auditado). Asignar empresa implica
+  `estado_laboral = 'trabajando'`; pasar a `'buscando'` vacía la empresa; quitarla
+  no cambia el estado (puede trabajar en una no socia). Si la empresa deja de ser
+  socia el vínculo se mantiene, pero la sección de socias filtra por `es_socia`.
+  La visibilidad la decide siempre el alumno.
 - **Derecho al olvido:** el alumno puede ejercerlo; supone el **borrado** de sus
   datos del sistema (no es un estado).
 - Un alumno **inactivo** **nunca** aparece en escaparate, ediciones, búsqueda ni

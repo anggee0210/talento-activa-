@@ -9,6 +9,7 @@ import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
 import { requiereRol } from './autorizacion.js';
 import { requiereVerificado } from './verificado.js';
 import { leerObjeto } from './cuerpo.js';
+import { asignarEmpleo } from '../model/empleo.js';
 
 export interface DepsAlumnos extends DepsInvitacionEmail {
   sql: () => Sql;
@@ -61,6 +62,21 @@ export function rutasAlumnos(deps: DepsAlumnos) {
         edition_id: alumno.edition_id, estado: alumno.estado, email_verified: usuario.email_verified,
       },
     }, 201);
+  });
+
+  // Empleo de un alumno (por id de su ficha): el admin lo asigna, cambia o quita.
+  rutas.put('/:id/empleo', async (c) => {
+    const body = await leerObjeto(c);
+    if (!body || !('current_company_id' in body)) return c.json(ERROR_DATOS, 400);
+    try {
+      const ficha = await asignarEmpleo(deps.sql(), c.get('actor')!.id, { studentId: c.req.param('id') }, body.current_company_id as string | null);
+      if (!ficha) return c.json({ error: 'No encontrado' }, 404);
+      const { user_id: _, ...alumno } = ficha;
+      return c.json({ alumno });
+    } catch (e) {
+      if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);
+      throw e;
+    }
   });
 
   return rutas;
