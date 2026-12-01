@@ -2,6 +2,7 @@
 // Los datos de la API se pintan con textContent (nunca innerHTML).
 import {
   datosNuevaEdicion, datosNuevaEmpresa, datosNuevoAlumno, decidirAcceso, formatearFecha, mensajeErrorApi,
+  mensajeReenvio, puedeReenviarInvitacion,
 } from './logica.js';
 
 interface Edicion { id: string; nombre: string; anio: number; fecha_inicio: string | null; fecha_fin: string | null; estado: string }
@@ -123,17 +124,33 @@ function filaEdicion(e: Edicion) {
 async function cargarAlumnos() {
   const tbody = $('lista-alumnos');
   const edicion = $<HTMLSelectElement>('al-edicion').value;
-  if (!edicion) return filaVacia(tbody, 4, 'Crea primero una edición.');
+  if (!edicion) return filaVacia(tbody, 5, 'Crea primero una edición.');
   const r = await api('GET', `/api/alumnos?edicion=${encodeURIComponent(edicion)}`);
   const alumnos = (r.datos?.alumnos as Alumno[]) ?? [];
-  if (alumnos.length === 0) return filaVacia(tbody, 4, 'Esta edición aún no tiene alumnos.');
+  if (alumnos.length === 0) return filaVacia(tbody, 5, 'Esta edición aún no tiene alumnos.');
   tbody.replaceChildren(...alumnos.map((a) => {
     const tr = document.createElement('tr');
     const cuenta = document.createElement('td');
     cuenta.append(a.email_verified ? etiqueta('Activada', 'ok') : etiqueta('Invitación enviada', 'aviso'));
     const perfil = document.createElement('td');
     perfil.append(a.estado === 'activo' ? etiqueta('Visible', 'ok') : etiqueta('Oculto', 'neutro'));
-    tr.append(celda(a.nombre, 'tabla__principal'), celda(a.email, 'tabla__secundaria'), cuenta, perfil);
+    const acciones = document.createElement('td');
+    acciones.className = 'tabla__acciones';
+    if (puedeReenviarInvitacion(a)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'boton-texto';
+      b.textContent = 'Reenviar invitación';
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        const r = await api('POST', '/api/auth/invitaciones/reenviar', { email: a.email });
+        avisar(mensajeReenvio(r.estado, r.datos as { error?: string } | null, a.email));
+        b.disabled = false;
+        if (r.estado === 409) await cargarAlumnos();
+      });
+      acciones.append(b);
+    }
+    tr.append(celda(a.nombre, 'tabla__principal'), celda(a.email, 'tabla__secundaria'), cuenta, perfil, acciones);
     return tr;
   }));
 }

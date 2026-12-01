@@ -57,3 +57,14 @@ export function mensajeErrorApi(estado: number, cuerpo: { error?: string } | nul
   if (estado === 502) return 'Se ha guardado, pero no se pudo enviar el email de invitación.';
   return 'No se ha podido completar la acción. Inténtalo de nuevo.';
 }
+
+/** El reenvío solo tiene sentido mientras la cuenta no se haya activado. */
+export function puedeReenviarInvitacion(alumno: { email_verified: boolean }): boolean {
+  return !alumno.email_verified;
+}
+
+export function mensajeReenvio(estado: number, cuerpo: { error?: string } | null, email: string): string {
+  if (estado === 200) return `Invitación reenviada a ${email}. El enlace anterior ya no vale.`;
+  if (estado === 502) return 'No se pudo enviar el email. Inténtalo de nuevo en unos minutos.';
+  return mensajeErrorApi(estado, cuerpo);
+}

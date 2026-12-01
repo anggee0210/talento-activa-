@@ -268,6 +268,10 @@
     "tests/vista/ficha.test.ts": {
       "sha256": "7a78aa247c1e6f8c8a74dae48b290b35721da50c69d0d4495c130fec60594ae1",
       "lockedAt": "2026-12-01T12:28:25.836Z"
+    },
+    "tests/vista/admin-reenviar.test.ts": {
+      "sha256": "92f7d9bc3ec9d64a7bbebacf2be1eb52309df478aa363662af4768ece2240cb8",
+      "lockedAt": "2026-12-01T12:32:51.721Z"
     }
   }
 }
