@@ -3,7 +3,11 @@
 import * as esbuild from 'esbuild';
 
 const opciones = {
-  entryPoints: { buscador: 'src/view/buscador/main.ts', activar: 'src/view/activar/main.ts' },
+  entryPoints: {
+    buscador: 'src/view/buscador/main.ts',
+    activar: 'src/view/activar/main.ts',
+    login: 'src/view/login/main.ts',
+  },
   outdir: 'src/view/public/js',
   bundle: true,
   format: 'esm',

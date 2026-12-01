@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acceso · Talento Activa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/estilos.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <section class="acceso__marca">
       <div class="logo"><span class="logo__icono">TA</span><span class="logo__texto">Talento Activa</span></div>
       <div class="acceso__claim">
-        <h1>Talento IT reconvertido, listo para tu equipo.</h1>
+        <h1>Talento IT <em>reconvertido</em>, listo para tu equipo.</h1>
         <p>Perfiles de las personas que han terminado con éxito la formación Xarxatec Activa, con sus proyectos y su stack.</p>
       </div>
       <p class="acceso__pie">Una iniciativa de Xarxatec Activa</p>
@@ -31,7 +31,7 @@
         </div>
         <div class="campo">
           <label for="password">Contraseña</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Mínimo 12 caracteres" minlength="12" maxlength="256" required>
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
         </div>
         <p class="alerta" id="alerta" role="alert" hidden></p>
         <button class="boton" type="submit">Entrar</button>
@@ -40,14 +40,6 @@
       </form>
     </main>
   </div>
-  <script>
-    // Provisional: el login real llega en la T07 (POST /api/auth/login).
-    document.getElementById('form-login').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const alerta = document.getElementById('alerta');
-      alerta.textContent = 'El inicio de sesión aún no está disponible.';
-      alerta.hidden = false;
-    });
-  </script>
+  <script type="module" src="/js/login.js"></script>
 </body>
 </html>
