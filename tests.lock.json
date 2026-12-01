@@ -304,6 +304,10 @@
     "tests/vista/version-recursos.test.ts": {
       "sha256": "48a9b828d6a2a7cdb5783661b1cdff5d15b91e5b91aa532471da8cda87c1033d",
       "lockedAt": "2026-12-01T21:05:04.571Z"
+    },
+    "tests/vista/admin-letra-xxl.test.ts": {
+      "sha256": "74bf44c8bd8d8ba1fdfd21b2f072e5333464fd10dbd33c72b2bac24207bc0264",
+      "lockedAt": "2026-12-01T21:14:54.426Z"
     }
   }
 }
