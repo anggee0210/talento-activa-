@@ -152,6 +152,14 @@
     "tests/controller/empresas.test.ts": {
       "sha256": "3ecba148c3969b8a9197ffc6d8756d288b4066f1a38d830ce8274156a84c1b77",
       "lockedAt": "2026-12-01T09:11:26.733Z"
+    },
+    "tests/model/ficha.test.ts": {
+      "sha256": "1b9488491d66f66803606e2f41a72baff00636ea676f11e48a49fdc6922ce932",
+      "lockedAt": "2026-12-01T09:19:29.551Z"
+    },
+    "tests/controller/ficha.test.ts": {
+      "sha256": "1eee8f2f0cc3044928c1ae5ec3c1d4a035e2be27bf393ddf5f2b56d452fc9677",
+      "lockedAt": "2026-12-01T09:19:29.552Z"
     }
   }
 }
