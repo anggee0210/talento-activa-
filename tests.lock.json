@@ -136,6 +136,14 @@
     "tests/controller/ediciones.test.ts": {
       "sha256": "540271dad0aec90d711ae171bb8842999ce12a7fb0fe8d08c6f59a7b48943c4b",
       "lockedAt": "2026-12-01T08:51:31.338Z"
+    },
+    "tests/model/alumno.test.ts": {
+      "sha256": "5e8afa837f17065fe0febff02ae58d84bd5d6687c3c9eccf81f211e297ee73d7",
+      "lockedAt": "2026-12-01T08:57:40.393Z"
+    },
+    "tests/controller/alumnos.test.ts": {
+      "sha256": "95bfce77a7e5b5b035827cc79c06f9605c1152e2b7f078a08b3294bfb07f24a0",
+      "lockedAt": "2026-12-01T08:57:40.394Z"
     }
   }
 }
