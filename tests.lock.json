@@ -69,10 +69,6 @@
       "sha256": "91417c41513c7609bf6fd2e11405b3a38db910091a2f34faa83987c10baa7bfe",
       "lockedAt": "2026-11-26T11:40:38.180Z"
     },
-    "tests/controller/register.test.ts": {
-      "sha256": "7e924833a5320240574f9cbf761def9c29750bc77a7bf88fbddd40639a8dd53f",
-      "lockedAt": "2026-11-26T11:43:13.596Z"
-    },
     "tests/model/autenticacion.test.ts": {
       "sha256": "a43b0015b8f5465ecc20cc51327296a39dc786671f36da8413af7408d1763851",
       "lockedAt": "2026-11-26T11:53:05.748Z"
@@ -99,10 +95,6 @@
     },
     "tests/model/email.test.ts": {
       "sha256": "9ee1e106e602b7811e55bc068bf03c4fa39921e31d2c496f0d186f7d224258e9",
-      "lockedAt": "2026-11-26T12:02:58.147Z"
-    },
-    "tests/controller/invitacion-flujo.test.ts": {
-      "sha256": "b83395eb4b27265fd444df8b771db383b4fd65fa467daaf4ca12f3fc5147a389",
       "lockedAt": "2026-11-26T12:02:58.147Z"
     },
     "tests/vista/activar.test.ts": {
@@ -168,6 +160,18 @@
     "tests/controller/empleo.test.ts": {
       "sha256": "a6da419c09ce852078b3b7a34cecad21e2de5a1023612b6fe896e9de0d2d3a54",
       "lockedAt": "2026-12-01T09:28:17.038Z"
+    },
+    "tests/controller/register.test.ts": {
+      "sha256": "26024e9a5eeaea1101761340d29a15b6543cf719737204b7e357fd71c2ca0662",
+      "lockedAt": "2026-12-01T09:39:56.853Z"
+    },
+    "tests/controller/invitacion-flujo.test.ts": {
+      "sha256": "f2f2aad7c47b76269f6d5e8e040206a53ff076a9630ba45830df08637a672cad",
+      "lockedAt": "2026-12-01T09:39:56.854Z"
+    },
+    "tests/controller/alta-sin-password.test.ts": {
+      "sha256": "81207074003865efeb5242835008c05d1442f9dfcbb87a32c37c52255b119eeb",
+      "lockedAt": "2026-12-01T09:39:56.854Z"
     }
   }
 }

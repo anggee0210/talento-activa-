@@ -50,7 +50,10 @@ no se almacenan datos de alumnos que no la completaron.
 - El token viaja **solo en la cookie**: nunca en body, URL ni almacenamiento del navegador.
 
 ### Endpoints (`/api/*`)
-- `POST /api/auth/register` — **restringido a ADMIN** (crea cuentas por invitación; no hay registro público).
+- `POST /api/auth/register` — **retirado** (responde 410 a un ADMIN verificado). Las altas por invitación van por
+  `POST /api/alumnos` (cuenta ALUMNO + ficha en su edición) y `POST /api/empresas` (empresa + usuario SOCIO),
+  para que no existan cuentas sin ficha ni empresa. No hay registro público.
+- `POST /api/auth/invitaciones/reenviar` — solo ADMIN verificado.
 - `POST /api/auth/login` (público): crea sesión nueva **siempre** e invalida la sesión previa que trajera la cookie.
 - `POST /api/auth/logout` (requiere sesión): borra la sesión en BD (idempotente) y limpia la cookie.
 - `GET /api/me`: devuelve el usuario actual (proyección pública, sin hash) a partir de la cookie.

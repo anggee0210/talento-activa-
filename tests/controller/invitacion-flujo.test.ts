@@ -6,6 +6,7 @@ import { crearUsuario } from '../../src/model/usuario.js';
 import { crearSesion } from '../../src/model/sesion.js';
 import { enviadorEnMemoria, type EnviadorEmail } from '../../src/model/email.js';
 import { generarToken } from '../../src/model/sesion-token.js';
+import { crearEdicion } from '../../src/model/edicion.js';
 
 const URL_BASE = 'https://talento.ejemplo.test';
 const ELEGIDA = 'mi-contrasena-elegida-1';
@@ -49,6 +50,8 @@ describe.skipIf(!hayBD)('flujo de invitación contra la BD', () => {
       const buzon = enviadorEnMemoria();
       const app = crearApp({ sql: () => tx, seguro: true, email: email ?? buzon, urlBase: URL_BASE });
       const a = await crearUsuario(tx, null, { email: `admin-${randomUUID()}@ejemplo.test`, password: 'contrasena-de-prueba-123', rol: 'ADMIN' });
+      await tx`update "User" set email_verified = true where id = ${a.id}`;
+      edicionActual = (await crearEdicion(tx, null, { nombre: 'Ed', anio: 2026 })).id;
       const { token } = await crearSesion(tx, a.id);
       await fn(tx, app, buzon, `sesion=${token}`);
       throw new Rollback();
@@ -56,11 +59,17 @@ describe.skipIf(!hayBD)('flujo de invitación contra la BD', () => {
   }
   const login = (app: ReturnType<typeof crearApp>, email: string, password: string) =>
     post(app, '/api/auth/login', { email, password });
+  // Las invitaciones salen de las altas de alumnos y empresas (register está retirado).
+  let edicionActual = '';
+  const invitar = (app: ReturnType<typeof crearApp>, email: string, rol: 'ALUMNO' | 'SOCIO', admin: string) =>
+    rol === 'ALUMNO'
+      ? post(app, '/api/alumnos', { email, nombre: 'Ana', edition_id: edicionActual }, admin)
+      : post(app, '/api/empresas', { nombre: `Acme ${randomUUID()}`, email }, admin);
 
   it('invitar → email con enlace → elegir contraseña → entrar', async () => {
     await enTransaccion(async (_tx, app, buzon, admin) => {
       const email = `test-${randomUUID()}@ejemplo.test`;
-      expect((await post(app, '/api/auth/register', { email, rol: 'ALUMNO' }, admin)).status).toBe(201);
+      expect((await invitar(app, email, 'ALUMNO', admin)).status).toBe(201);
 
       expect(buzon.enviados).toHaveLength(1);
       expect(buzon.enviados[0].para).toBe(email);
@@ -80,7 +89,7 @@ describe.skipIf(!hayBD)('flujo de invitación contra la BD', () => {
 
   it('el enlace es de un solo uso', async () => {
     await enTransaccion(async (_tx, app, buzon, admin) => {
-      await post(app, '/api/auth/register', { email: `test-${randomUUID()}@ejemplo.test`, rol: 'SOCIO' }, admin);
+      await invitar(app, `test-${randomUUID()}@ejemplo.test`, 'SOCIO', admin);
       const token = tokenDelEmail(buzon.enviados[0].texto)!;
       expect((await post(app, '/api/auth/activar', { token, password: ELEGIDA })).status).toBe(200);
       const otra = await post(app, '/api/auth/activar', { token, password: 'otra-contrasena-123' });
@@ -91,7 +100,7 @@ describe.skipIf(!hayBD)('flujo de invitación contra la BD', () => {
 
   it('una contraseña no válida → 400 y el enlace sigue sirviendo', async () => {
     await enTransaccion(async (_tx, app, buzon, admin) => {
-      await post(app, '/api/auth/register', { email: `test-${randomUUID()}@ejemplo.test`, rol: 'SOCIO' }, admin);
+      await invitar(app, `test-${randomUUID()}@ejemplo.test`, 'SOCIO', admin);
       const token = tokenDelEmail(buzon.enviados[0].texto)!;
       const mala = await post(app, '/api/auth/activar', { token, password: 'contraseña-con-eñe' });
       expect(mala.status).toBe(400);
@@ -104,9 +113,9 @@ describe.skipIf(!hayBD)('flujo de invitación contra la BD', () => {
     const roto: EnviadorEmail = { nombre: 'roto', enviar: async () => { throw new Error('SMTP caído'); } };
     await enTransaccion(async (tx, app, _buzon, admin) => {
       const email = `test-${randomUUID()}@ejemplo.test`;
-      const res = await post(app, '/api/auth/register', { email, rol: 'ALUMNO' }, admin);
+      const res = await invitar(app, email, 'ALUMNO', admin);
       expect(res.status).toBe(502);
-      expect(await res.json()).toEqual({ error: 'Cuenta creada, pero no se pudo enviar la invitación' });
+      expect(await res.json()).toEqual({ error: 'Alumno dado de alta, pero no se pudo enviar la invitación' });
       expect(await tx`select 1 from "User" where lower(email) = lower(${email})`).toHaveLength(1);
     }, roto);
   });
@@ -114,7 +123,7 @@ describe.skipIf(!hayBD)('flujo de invitación contra la BD', () => {
   it('reenviar invitación (solo ADMIN): manda un enlace nuevo e invalida el anterior', async () => {
     await enTransaccion(async (tx, app, buzon, admin) => {
       const email = `test-${randomUUID()}@ejemplo.test`;
-      await post(app, '/api/auth/register', { email, rol: 'ALUMNO' }, admin);
+      await invitar(app, email, 'ALUMNO', admin);
       const viejo = tokenDelEmail(buzon.enviados[0].texto)!;
 
       const socio = await crearUsuario(tx, null, { email: `s-${randomUUID()}@ejemplo.test`, password: 'contrasena-de-prueba-123', rol: 'SOCIO' });
@@ -131,10 +140,23 @@ describe.skipIf(!hayBD)('flujo de invitación contra la BD', () => {
     });
   });
 
+  it('reenviar exige ADMIN verificado: sin verificar → 403 y no se envía nada', async () => {
+    await enTransaccion(async (tx, app, buzon, admin) => {
+      const email = `test-${randomUUID()}@ejemplo.test`;
+      await invitar(app, email, 'ALUMNO', admin);
+      const otro = await crearUsuario(tx, null, { email: `admin2-${randomUUID()}@ejemplo.test`, password: 'contrasena-de-prueba-123', rol: 'ADMIN' });
+      const cookieSinVerificar = `sesion=${(await crearSesion(tx, otro.id)).token}`;
+      const res = await post(app, '/api/auth/invitaciones/reenviar', { email }, cookieSinVerificar);
+      expect(res.status).toBe(403);
+      expect(await res.json()).toEqual({ error: 'Cuenta sin verificar' });
+      expect(buzon.enviados).toHaveLength(1);
+    });
+  });
+
   it('reenviar: cuenta ya activada → 409; email desconocido → 404', async () => {
     await enTransaccion(async (_tx, app, buzon, admin) => {
       const email = `test-${randomUUID()}@ejemplo.test`;
-      await post(app, '/api/auth/register', { email, rol: 'ALUMNO' }, admin);
+      await invitar(app, email, 'ALUMNO', admin);
       await post(app, '/api/auth/activar', { token: tokenDelEmail(buzon.enviados[0].texto), password: ELEGIDA });
       const yaActiva = await post(app, '/api/auth/invitaciones/reenviar', { email }, admin);
       expect(yaActiva.status).toBe(409);
@@ -143,4 +165,4 @@ describe.skipIf(!hayBD)('flujo de invitación contra la BD', () => {
       expect(desconocido.status).toBe(404);
     });
   });
-});
+}, 30_000); // altas con Argon2id contra la BD remota

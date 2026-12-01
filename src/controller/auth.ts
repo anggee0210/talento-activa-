@@ -3,9 +3,8 @@
 import { Hono, type Context } from 'hono';
 import type { Sql } from '../model/db.js';
 import { DatosNoValidosError } from '../model/errores.js';
-import { EmailYaRegistradoError, type Rol } from '../model/usuario.js';
 import {
-  activarCuenta, crearInvitacion, reenviarInvitacion, CuentaYaActivadaError, UsuarioNoEncontradoError,
+  activarCuenta, reenviarInvitacion, CuentaYaActivadaError, UsuarioNoEncontradoError,
 } from '../model/verificacion.js';
 import { emailInvitacion, enviadorPorDefecto, urlBasePorDefecto, type EnviadorEmail } from '../model/email.js';
 import { autenticar } from '../model/autenticacion.js';
@@ -13,6 +12,7 @@ import { borrarSesion, crearSesion } from '../model/sesion.js';
 import { cookieBorrado, cookieSesion, esProduccion, leerTokenSesion } from './cookie-sesion.js';
 import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
 import { requiereRol } from './autorizacion.js';
+import { requiereVerificado } from './verificado.js';
 import { ipClientePorDefecto } from './ip-cliente.js';
 import { leerObjeto } from './cuerpo.js';
 import type { LimitesLogin } from '../model/limite-intentos.js';
@@ -29,10 +29,9 @@ export interface DepsAuth {
 const ERROR_DATOS = { error: 'Datos no válidos' } as const;
 // Mismo mensaje y estado exista o no el email (anti-enumeración).
 const ERROR_LOGIN = { error: 'Email o contraseña incorrectos' } as const;
-const ERROR_REGISTRO = { error: 'No se ha podido completar el registro' } as const;
+const ERROR_REGISTRO_RETIRADO = { error: 'Ruta retirada: da de alta con /api/alumnos o /api/empresas' } as const;
 const ERROR_LIMITE = { error: 'Demasiados intentos. Vuelve a intentarlo dentro de una hora.' } as const;
 const ERROR_ENLACE = { error: 'Enlace no válido o caducado' } as const;
-const ERROR_ENVIO = { error: 'Cuenta creada, pero no se pudo enviar la invitación' } as const;
 
 
 export function rutasAuth(deps: DepsAuth) {
@@ -89,32 +88,17 @@ export function rutasAuth(deps: DepsAuth) {
     return c.json({ ok: true });
   });
 
-  // Alta por invitación (no hay registro público): solo ADMIN, solo email y rol.
-  // Crea la cuenta y su enlace de activación y envía el email de invitación.
-  rutas.post('/register', cargarSesion(deps), requiereRol('ADMIN'), async (c) => {
+  // RETIRADO (decisión de la responsable, 2026-12-01): las altas van por /api/alumnos
+  // (cuenta + ficha) y /api/empresas (empresa + usuario SOCIO), para que no existan
+  // cuentas ALUMNO sin ficha ni SOCIO sin empresa. Se mantiene la autorización completa
+  // para no revelar nada a quien no es ADMIN verificado.
+  rutas.post('/register', cargarSesion(deps), requiereRol('ADMIN'), requiereVerificado(deps), (c) => {
     c.header('Cache-Control', 'no-store');
-    const body = await leerObjeto(c);
-    if (!body) return c.json(ERROR_DATOS, 400);
-    let inv: Awaited<ReturnType<typeof crearInvitacion>>;
-    try {
-      inv = await crearInvitacion(deps.sql(), c.get('actor')!.id, { email: body.email as string, rol: body.rol as Rol });
-    } catch (e) {
-      if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);
-      if (e instanceof EmailYaRegistradoError) return c.json(ERROR_REGISTRO, 409);
-      throw e;
-    }
-    try {
-      await enviarInvitacion(inv.usuario.email, inv.token, inv.expira);
-    } catch (e) {
-      console.error('No se pudo enviar la invitación:', (e as Error).message);
-      return c.json(ERROR_ENVIO, 502);
-    }
-    const u = inv.usuario;
-    return c.json({ usuario: { id: u.id, email: u.email, rol: u.rol, email_verified: u.email_verified } }, 201);
+    return c.json(ERROR_REGISTRO_RETIRADO, 410);
   });
 
-  // Reenvío de la invitación (enlace nuevo; el anterior deja de valer). Solo ADMIN.
-  rutas.post('/invitaciones/reenviar', cargarSesion(deps), requiereRol('ADMIN'), async (c) => {
+  // Reenvío de la invitación (enlace nuevo; el anterior deja de valer). Solo ADMIN verificado.
+  rutas.post('/invitaciones/reenviar', cargarSesion(deps), requiereRol('ADMIN'), requiereVerificado(deps), async (c) => {
     c.header('Cache-Control', 'no-store');
     const body = await leerObjeto(c);
     if (typeof body?.email !== 'string') return c.json(ERROR_DATOS, 400);

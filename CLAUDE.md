@@ -93,8 +93,10 @@ Estas reglas vienen del cliente. Respétalas al pie de la letra:
 
 - Roles: `ADMIN`, `SOCIO` (empresa), `ALUMNO`.
 - **No hay registro público.** Todas las cuentas se crean **por invitación del
-  admin**; `POST /api/auth/register` queda restringido a ADMIN. El staff se da de
-  alta aparte.
+  admin** (ADMIN verificado): alumnos por `POST /api/alumnos` (cuenta + ficha en
+  su edición) y empresas por `POST /api/empresas` (empresa + usuario SOCIO).
+  `POST /api/auth/register` está **retirado** (410) para que no existan cuentas
+  sin ficha ni empresa. El staff se da de alta aparte.
 - Cuentas nacen con `email_verified=false`; verificación por email (token de un
   solo uso) antes de dar acceso real.
 - Endpoints base: `POST /api/auth/login` (crea sesión nueva siempre e invalida la
