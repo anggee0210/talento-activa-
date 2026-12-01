@@ -95,8 +95,10 @@ export async function crearProyecto(
     if (n >= MAX_PROYECTOS) throw new LimiteProyectosError();
 
     const [p] = await tx<Proyecto[]>`
-      insert into "Project" (student_id, titulo, descripcion, url)
-      values (${alumno.id}, ${campos.titulo as string}, ${(campos.descripcion as string | null) ?? null}, ${campos.url as string})
+      -- clock_timestamp(): hora real de cada inserción (now() es fija en toda la
+      -- transacción y empataría el orden de creación).
+      insert into "Project" (student_id, titulo, descripcion, url, created_at)
+      values (${alumno.id}, ${campos.titulo as string}, ${(campos.descripcion as string | null) ?? null}, ${campos.url as string}, clock_timestamp())
       returning ${tx.unsafe(COLUMNAS)}`;
     await registrarAuditoria(tx, { idUsuario: actorId, tabla: 'Project', idRegistro: p.id, operacion: 'INSERT', datosNuevos: p });
     return p;
