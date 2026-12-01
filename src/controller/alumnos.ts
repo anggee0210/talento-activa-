@@ -11,6 +11,7 @@ import { esUuid } from '../model/validacion.js';
 import { leerObjeto } from './cuerpo.js';
 import { asignarEmpleo } from '../model/empleo.js';
 import { inactivarPerfil } from '../model/estado.js';
+import { borrarAlumno } from '../model/olvido.js';
 
 export interface DepsAlumnos extends DepsInvitacionEmail {
   sql: () => Sql;
@@ -59,6 +60,12 @@ export function rutasAlumnos(deps: DepsAlumnos) {
         edition_id: alumno.edition_id, estado: alumno.estado, email_verified: usuario.email_verified,
       },
     }, 201);
+  });
+
+  // Derecho al olvido a petición del alumno (p. ej. si ya no puede entrar).
+  rutas.delete('/:id', async (c) => {
+    const borrado = await borrarAlumno(deps.sql(), c.get('actor')!.id, { studentId: c.req.param('id') });
+    return borrado ? c.json({ ok: true }) : c.json({ error: 'No encontrado' }, 404);
   });
 
   // Estado de un alumno: el admin solo puede INACTIVAR (activar exige el

@@ -8,6 +8,8 @@ import { rutaNegocio } from './negocio.js';
 import { leerObjeto } from './cuerpo.js';
 import { asignarEmpleo, listarEmpresasSocias } from '../model/empleo.js';
 import { activarPerfil, inactivarPerfil } from '../model/estado.js';
+import { borrarMiCuenta, ContrasenaIncorrectaError } from '../model/olvido.js';
+import { cookieBorrado, esProduccion } from './cookie-sesion.js';
 
 export interface DepsFicha {
   sql: () => Sql;
@@ -41,6 +43,22 @@ export function rutasFicha(deps: DepsFicha) {
       if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);
       throw e;
     }
+  });
+
+  // Derecho al olvido: el alumno borra su cuenta y todos sus datos (irreversible),
+  // reconfirmando su contraseña. Limpia la cookie: la sesión ya no existe.
+  rutas.delete('/', async (c) => {
+    const body = await leerObjeto(c);
+    if (typeof body?.password !== 'string') return c.json(ERROR_DATOS, 400);
+    try {
+      const borrado = await borrarMiCuenta(deps.sql(), c.get('actor')!.id, body.password);
+      if (!borrado) return c.json(ERROR_SIN_FICHA, 404);
+    } catch (e) {
+      if (e instanceof ContrasenaIncorrectaError) return c.json({ error: e.message }, 403);
+      throw e;
+    }
+    c.header('Set-Cookie', cookieBorrado(deps.seguro ?? esProduccion()));
+    return c.json({ ok: true });
   });
 
   // Estado del perfil: activar exige consentimiento explícito; inactivar, nada.

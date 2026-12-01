@@ -196,6 +196,14 @@
     "tests/controller/estado.test.ts": {
       "sha256": "838c5eec4a914ba963e6ec26b417364dc7da22fe1d29248584ec8bc642c29d8f",
       "lockedAt": "2026-12-01T10:04:37.372Z"
+    },
+    "tests/model/olvido.test.ts": {
+      "sha256": "06869e56706028443e9cde8888927c63e2dc0ae1ab2d0730e56dec07ad79b7fb",
+      "lockedAt": "2026-12-01T10:09:02.931Z"
+    },
+    "tests/controller/olvido.test.ts": {
+      "sha256": "22867bc2daf433a1d48a22735fd25e7b945c51482a6e25d5736174499a6444f3",
+      "lockedAt": "2026-12-01T10:09:02.932Z"
     }
   }
 }
