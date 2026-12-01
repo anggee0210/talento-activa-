@@ -170,6 +170,11 @@ no se almacenan datos de alumnos que no la completaron.
   La visibilidad la decide siempre el alumno.
 - **Derecho al olvido:** el alumno puede ejercerlo; supone el **borrado** de sus
   datos del sistema (no es un estado).
+- **Activar** el perfil lo hace **solo el propio alumno** y exige consentimiento
+  explícito (`consentimiento: true`), que queda en `consent_at`. El admin solo
+  puede **inactivar**. Las consultas para empresas (`/api/perfiles`) filtran
+  `estado = 'activo'` y `consent_at` no nulo en la propia consulta, y después
+  aplican la privacidad por campo. Inexistente e inactivo dan el mismo 404.
 - Un alumno **inactivo** **nunca** aparece en escaparate, ediciones, búsqueda ni
   respuestas del chatbot; solo los **activos** son consultables por empresas.
 

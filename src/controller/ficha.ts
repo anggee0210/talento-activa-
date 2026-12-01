@@ -7,6 +7,7 @@ import type { EntornoSesion } from './sesion-mw.js';
 import { rutaNegocio } from './negocio.js';
 import { leerObjeto } from './cuerpo.js';
 import { asignarEmpleo, listarEmpresasSocias } from '../model/empleo.js';
+import { activarPerfil, inactivarPerfil } from '../model/estado.js';
 
 export interface DepsFicha {
   sql: () => Sql;
@@ -35,6 +36,22 @@ export function rutasFicha(deps: DepsFicha) {
     const id = c.get('actor')!.id;
     try {
       const ficha = await actualizarFicha(deps.sql(), id, id, body);
+      return ficha ? c.json({ ficha: paraAlumno(ficha) }) : c.json(ERROR_SIN_FICHA, 404);
+    } catch (e) {
+      if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);
+      throw e;
+    }
+  });
+
+  // Estado del perfil: activar exige consentimiento explícito; inactivar, nada.
+  rutas.put('/estado', async (c) => {
+    const body = await leerObjeto(c);
+    const id = c.get('actor')!.id;
+    try {
+      let ficha;
+      if (body?.estado === 'activo') ficha = await activarPerfil(deps.sql(), id, body.consentimiento as boolean);
+      else if (body?.estado === 'inactivo') ficha = await inactivarPerfil(deps.sql(), id, { userId: id });
+      else return c.json(ERROR_DATOS, 400);
       return ficha ? c.json({ ficha: paraAlumno(ficha) }) : c.json(ERROR_SIN_FICHA, 404);
     } catch (e) {
       if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);

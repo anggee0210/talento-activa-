@@ -119,7 +119,7 @@ En cada conexión, de forma autónoma:
   (`PUT /api/ficha/empleo`, lista en `GET /api/ficha/empresas-socias`) y el admin
   la asigna/quita (`PUT /api/alumnos/:id/empleo`); coherencia con
   `estado_laboral`. Tests.
-- [ ] **T16 · Estado activo/inactivo:** el alumno (y el admin) cambian `estado`;
+- [x] **T16 · Estado activo/inactivo:** el alumno (y el admin) cambian `estado`;
   un `inactivo` no es consultable por empresas. Tests de enforcement.
 - [ ] **T17 · Derecho al olvido:** borrado en cascada de datos del alumno. Tests.
 - [ ] **T18 · Proyectos:** CRUD de `Project` vinculado al alumno; validar URL;

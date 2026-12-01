@@ -10,6 +10,7 @@ import { rutaNegocio } from './negocio.js';
 import { esUuid } from '../model/validacion.js';
 import { leerObjeto } from './cuerpo.js';
 import { asignarEmpleo } from '../model/empleo.js';
+import { inactivarPerfil } from '../model/estado.js';
 
 export interface DepsAlumnos extends DepsInvitacionEmail {
   sql: () => Sql;
@@ -58,6 +59,17 @@ export function rutasAlumnos(deps: DepsAlumnos) {
         edition_id: alumno.edition_id, estado: alumno.estado, email_verified: usuario.email_verified,
       },
     }, 201);
+  });
+
+  // Estado de un alumno: el admin solo puede INACTIVAR (activar exige el
+  // consentimiento del propio alumno).
+  rutas.put('/:id/estado', async (c) => {
+    const body = await leerObjeto(c);
+    if (body?.estado !== 'inactivo') return c.json(ERROR_DATOS, 400);
+    const ficha = await inactivarPerfil(deps.sql(), c.get('actor')!.id, { studentId: c.req.param('id') });
+    if (!ficha) return c.json({ error: 'No encontrado' }, 404);
+    const { user_id: _, ...alumno } = ficha;
+    return c.json({ alumno });
   });
 
   // Empleo de un alumno (por id de su ficha): el admin lo asigna, cambia o quita.
