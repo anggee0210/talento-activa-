@@ -300,6 +300,10 @@
     "tests/vista/admin-letra-xl.test.ts": {
       "sha256": "f9fba72ef624192ae12067192b74b54e7ceb2df2f02955c26c754c1819c7acd9",
       "lockedAt": "2026-12-01T20:25:28.177Z"
+    },
+    "tests/vista/version-recursos.test.ts": {
+      "sha256": "48a9b828d6a2a7cdb5783661b1cdff5d15b91e5b91aa532471da8cda87c1033d",
+      "lockedAt": "2026-12-01T21:05:04.571Z"
     }
   }
 }
