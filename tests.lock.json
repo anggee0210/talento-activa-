@@ -280,6 +280,10 @@
     "tests/vista/admin-ajuste.test.ts": {
       "sha256": "7cf767366016dff6cfd4b96966ec712b04d8676fce4720e6db9ff04c4c18c057",
       "lockedAt": "2026-12-01T19:33:00.281Z"
+    },
+    "tests/vista/admin-alto.test.ts": {
+      "sha256": "097d506e492728e59f825c092ece401c8ae3a67408147d2ca030bf58390e21d0",
+      "lockedAt": "2026-12-01T19:43:03.947Z"
     }
   }
 }

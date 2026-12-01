@@ -472,7 +472,6 @@ a { color: var(--frambuesa); }
 
 /* Panel a pantalla completa: el contenido ocupa todo el ancho disponible. */
 .app { grid-template-columns: clamp(220px, 16vw, 280px) minmax(0, 1fr); }
-.contenido { max-width: none; width: 100%; padding: clamp(20px, 2.5vw, 48px) clamp(20px, 3vw, 56px) 64px; }
 @media (min-width: 1600px) {
   .kpi__valor { font-size: 38px; }
   .vista__titulo { font-size: 32px; }
@@ -481,4 +480,13 @@ a { color: var(--frambuesa); }
 @media (max-width: 900px) {
   /* La barra superior mide lo que su contenido; el espacio sobrante va al contenido. */
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+}
+
+/* Panel a alto completo: la caja de la tabla llega hasta el final de la pantalla. */
+.contenido { max-width: none; width: 100%; min-height: 100vh; padding: clamp(20px, 2.5vw, 48px) clamp(20px, 3vw, 56px); }
+.vista { flex: 1; }
+.caja--tabla { flex: 1; display: flex; flex-direction: column; }
+.caja--tabla .tabla { flex: none; }
+@media (max-width: 900px) {
+  .contenido { min-height: 0; }
 }
