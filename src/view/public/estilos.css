@@ -471,7 +471,7 @@ a { color: var(--frambuesa); }
 }
 
 /* Panel a pantalla completa: el contenido ocupa todo el ancho disponible. */
-.app { grid-template-columns: clamp(220px, 16vw, 280px) minmax(0, 1fr); }
+.app { grid-template-columns: clamp(250px, 18vw, 300px) minmax(0, 1fr); }
 @media (min-width: 1600px) {
   .kpi__valor { font-size: 38px; }
   .vista__titulo { font-size: 32px; }
@@ -527,6 +527,51 @@ a { color: var(--frambuesa); }
   .app .lateral__logo .logo__texto { font-size: 15px; }
   .app .kpi { padding: 16px; }
   .app .kpi__etiqueta { font-size: 15px; }
+}
+
+/* Panel con letra extra grande (segunda ampliación pedida por la responsable). */
+.app .lateral__logo .logo__texto { font-size: 17px; white-space: nowrap; }
+.app .lateral__rol { font-size: 16px; }
+.app .lateral__enlace { font-size: 20px; padding: 14px 14px; gap: 14px; }
+.app .lateral__enlace svg { width: 24px; height: 24px; }
+.app .lateral__email { font-size: 15px; overflow-wrap: normal; word-break: normal; }
+.app .lateral__salir { font-size: 17px; }
+.app .kpi { padding: 24px 26px; gap: 6px; }
+.app .kpi__valor { font-size: 52px; }
+.app .kpi__etiqueta { font-size: 20px; }
+.app .vista__titulo { font-size: 44px; }
+.app .vista .texto-suave { font-size: 21px; }
+.app .boton-login { font-size: 20px; min-height: 58px; padding: 0 30px; }
+.app .tabla { font-size: 21px; }
+.app .tabla th { font-size: 16px; }
+.app .tabla__secundaria { font-size: 19px; }
+.app .estado-chip { font-size: 16px; padding: 5px 14px; }
+.app .caja--tabla .boton-texto { font-size: 18px; }
+.app .barra-filtro label { font-size: 20px; }
+.app .barra-filtro select { font-size: 20px; min-height: 56px; }
+.app .sub-form__titulo { font-size: 23px; }
+.app .campo-login label { font-size: 19px; }
+.app .campo-login input, .app .campo-login select { font-size: 20px; min-height: 58px; }
+.app .check-limpio { font-size: 19px; }
+.app .boton-texto-limpio { font-size: 19px; }
+.app .nota { font-size: 18px; }
+.app .aviso-flotante { font-size: 19px; }
+@media (min-width: 901px) {
+  .app .tabla th { padding: 16px 22px; }
+  .app .tabla td { padding: 22px 22px; }
+}
+@media (max-width: 900px) {
+  .app .kpi__valor { font-size: 38px; }
+  .app .kpi__etiqueta { font-size: 16px; }
+  .app .kpi { padding: 16px; }
+  .app .vista__titulo { font-size: 32px; }
+  .app .vista .texto-suave { font-size: 18px; }
+  .app .lateral__enlace { font-size: 18px; padding: 9px 12px; }
+  .app .lateral__enlace svg { width: 20px; height: 20px; }
+  .app .lateral__logo .logo__texto { font-size: 15px; }
+  .app .lateral__salir { font-size: 14px; }
+  .app .tabla { font-size: 18px; }
+  .app .boton-login { font-size: 18px; min-height: 52px; }
 }
 
 /* Ficha con letra grande (petición de la responsable). Solo afecta a la ficha del alumno. */
