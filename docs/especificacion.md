@@ -168,7 +168,7 @@ no se almacenan datos de alumnos que no la completaron.
   no cambia el estado (puede trabajar en una no socia). Si la empresa deja de ser
   socia el vínculo se mantiene, pero la sección de socias filtra por `es_socia`.
   La visibilidad la decide siempre el alumno.
-- **Derecho al olvido (implementación):** el alumno lo ejerce con `DELETE /api/ficha`
+- **Derecho al olvido (implementación, decidido por la responsable: alumno y admin):** el alumno lo ejerce con `DELETE /api/ficha`
   reconfirmando su contraseña; el admin, a petición del alumno, con
   `DELETE /api/alumnos/:id`. Se borra la cuenta y en cascada todo lo vinculado; en
   `Audit_log` se vacían los datos personales de ese alumno (queda tabla, operación
