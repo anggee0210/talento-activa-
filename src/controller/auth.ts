@@ -14,6 +14,7 @@ import { cookieBorrado, cookieSesion, esProduccion, leerTokenSesion } from './co
 import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
 import { requiereRol } from './autorizacion.js';
 import { ipClientePorDefecto } from './ip-cliente.js';
+import { leerObjeto } from './cuerpo.js';
 import type { LimitesLogin } from '../model/limite-intentos.js';
 
 export interface DepsAuth {
@@ -33,15 +34,6 @@ const ERROR_LIMITE = { error: 'Demasiados intentos. Vuelve a intentarlo dentro d
 const ERROR_ENLACE = { error: 'Enlace no válido o caducado' } as const;
 const ERROR_ENVIO = { error: 'Cuenta creada, pero no se pudo enviar la invitación' } as const;
 
-/** Cuerpo JSON como objeto, o null si no es JSON válido o no es un objeto. */
-async function leerObjeto(c: Context): Promise<Record<string, unknown> | null> {
-  try {
-    const body: unknown = await c.req.json();
-    return body && typeof body === 'object' && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
-  } catch {
-    return null;
-  }
-}
 
 export function rutasAuth(deps: DepsAuth) {
   const rutas = new Hono<EntornoSesion>();

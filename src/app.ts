@@ -4,6 +4,7 @@ import { serveStatic } from '@hono/node-server/serve-static';
 import { crearConexion, type Sql } from './model/db.js';
 import { rutasAuth } from './controller/auth.js';
 import { rutasMe } from './controller/me.js';
+import { rutasEdiciones } from './controller/ediciones.js';
 import { origenesDelEntorno, proteccionCsrf } from './controller/csrf.js';
 import type { EnviadorEmail } from './model/email.js';
 import { crearLimitesLogin, type LimitesLogin } from './model/limite-intentos.js';
@@ -32,6 +33,7 @@ export function crearApp(deps: DepsApp) {
   api.get('/health', (c) => c.json({ ok: true }));
   api.route('/auth', rutasAuth(deps));
   api.route('/me', rutasMe(deps));
+  api.route('/ediciones', rutasEdiciones(deps));
   api.all('/*', (c) => c.json({ error: 'No encontrado' }, 404));
 
   const app = new Hono();

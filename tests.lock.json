@@ -128,6 +128,14 @@
     "tests/controller/login-limite.test.ts": {
       "sha256": "f4b7a42d899f8cf8cae846c1c9956472ee4ae31fcf252674b1654f63f64e5b1d",
       "lockedAt": "2026-11-26T12:28:14.963Z"
+    },
+    "tests/model/edicion.test.ts": {
+      "sha256": "89e40dabc54894fb9ae365ed750a769ec0c8eb9c276a63a0e26c3a0c9077db8a",
+      "lockedAt": "2026-12-01T08:51:31.337Z"
+    },
+    "tests/controller/ediciones.test.ts": {
+      "sha256": "540271dad0aec90d711ae171bb8842999ce12a7fb0fe8d08c6f59a7b48943c4b",
+      "lockedAt": "2026-12-01T08:51:31.338Z"
     }
   }
 }
