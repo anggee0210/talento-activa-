@@ -50,14 +50,15 @@ a { color: var(--frambuesa); }
   font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
   box-shadow: 6px 6px 0 0 rgba(255, 255, 255, .18);
 }
-.acceso__claim h1 { font-size: clamp(30px, 4.4vw, 56px); overflow-wrap: anywhere; text-shadow: 0 2px 24px rgba(10, 30, 70, .6); }
+.acceso__claim h1 { font-size: clamp(36px, 5.4vw, 72px); line-height: .95; letter-spacing: -1px; overflow-wrap: anywhere; text-shadow: 0 2px 24px rgba(10, 30, 70, .6); }
 /* Palabra destacada con trazo de rotulador frambuesa. */
 .acceso__claim h1 em {
   font-style: normal; white-space: nowrap;
   background: linear-gradient(transparent 58%, var(--frambuesa) 58%, var(--frambuesa) 92%, transparent 92%);
   padding: 0 4px; margin: 0 -4px;
 }
-.acceso__claim p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .82); }
+.sin-corte { white-space: nowrap; } /* la palabra destacada y su puntuación no se separan */
+.acceso__claim p { margin: 0; font-size: 20px; line-height: 1.45; color: rgba(255, 255, 255, .82); }
 
 /* Cinta de tecnologías en movimiento. */
 .cinta {
@@ -95,22 +96,22 @@ a { color: var(--frambuesa); }
 
 .form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 22px; }
 /* Zona de acceso sobria: el formulario va limpio sobre blanco, con aire. */
-.form--tarjeta { max-width: 400px; gap: 24px; }
+.form--tarjeta { max-width: 440px; gap: 24px; }
 .form__cabecera { display: flex; flex-direction: column; gap: 10px; }
-.form__cabecera h2 { font-size: 30px; }
+.form__cabecera h2 { font-size: 40px; line-height: 1; letter-spacing: -.5px; }
 .form__cabecera h2::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 14px; background: var(--frambuesa); }
-.form__cabecera p { margin: 0; font-size: 15px; color: var(--texto-suave); }
+.form__cabecera p { margin: 0; font-size: 17px; line-height: 1.4; color: var(--texto-suave); }
 .campo { display: flex; flex-direction: column; gap: 6px; }
-.campo label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--pizarra); }
+.campo label { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--pizarra); }
 .campo input, .campo select, .campo textarea {
-  min-height: 48px; padding: 0 14px; border: 1px solid var(--borde); border-radius: var(--radio);
-  font: inherit; font-size: 16px; color: var(--texto); background: var(--superficie); transition: border-color .15s, box-shadow .15s;
+  min-height: 54px; padding: 0 16px; border: 1px solid var(--borde); border-radius: var(--radio);
+  font: inherit; font-size: 18px; color: var(--texto); background: var(--superficie); transition: border-color .15s, box-shadow .15s;
 }
 .campo textarea { padding: 12px 14px; min-height: 120px; resize: vertical; }
 .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--marino); box-shadow: 0 0 0 3px rgba(10, 30, 70, .12); }
 .boton {
-  min-height: 52px; padding: 0 28px; border: 0; border-radius: var(--radio); background: var(--frambuesa); color: #fff;
-  font: inherit; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 4px;
+  min-height: 56px; padding: 0 28px; border: 0; border-radius: var(--radio); background: var(--frambuesa); color: #fff;
+  font: inherit; font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: 1.5px;
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;
   transition: background .15s, box-shadow .15s, transform .15s;
 }
@@ -119,7 +120,7 @@ a { color: var(--frambuesa); }
 .boton:hover::after { transform: translateX(3px); }
 .boton:disabled { opacity: .6; cursor: progress; box-shadow: none; transform: none; }
 .alerta { margin: 0; padding: 12px 14px; border-left: 5px solid var(--frambuesa); background: var(--error-fondo); color: var(--error-texto); font-size: 14px; }
-.aviso { margin: 0; padding: 14px 16px; border-left: 3px solid var(--marino); background: var(--fondo); font-size: 14px; line-height: 1.5; color: var(--pizarra); }
+.aviso { margin: 0; padding: 14px 16px; border-left: 3px solid var(--marino); background: var(--fondo); font-size: 15px; line-height: 1.5; color: var(--pizarra); }
 
 @media (max-width: 700px) {
   .acceso__marca { padding: 28px 16px 0; gap: 28px; }

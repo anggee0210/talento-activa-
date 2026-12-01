@@ -228,6 +228,10 @@
     "tests/controller/competencias.test.ts": {
       "sha256": "78c70c8a6f4dd04217d1f0b460762eb3dbbe0f77462133279f9e3624223d0be3",
       "lockedAt": "2026-12-01T11:00:44.329Z"
+    },
+    "tests/model/staff.test.ts": {
+      "sha256": "41ab7f73f0265e4bc011d4ba5de3fa4e54978a2bfece8014294bfc974e0f4502",
+      "lockedAt": "2026-12-01T11:11:50.778Z"
     }
   }
 }

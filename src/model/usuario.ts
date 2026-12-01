@@ -34,7 +34,7 @@ export class EmailYaRegistradoError extends Error {
 
 const FORMATO_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function normalizarEmail(email: unknown): string {
+export function normalizarEmail(email: unknown): string {
   if (typeof email !== 'string') throw new DatosNoValidosError('Email no válido');
   const limpio = email.trim();
   if (limpio.length > 254 || !FORMATO_EMAIL.test(limpio)) throw new DatosNoValidosError('Email no válido');
