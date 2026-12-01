@@ -320,3 +320,76 @@ a { color: var(--frambuesa); }
 .tarjeta-login__pie { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid #EEF0F3; font-size: 15px; line-height: 1.45; color: var(--texto-suave); }
 .boton-login--enlace { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 10px; }
 .acceso__form-zona:has(.tarjeta-login) { flex-direction: column; }
+
+/* ---------- Ficha del alumno (estilo limpio, como la tarjeta de acceso) ---------- */
+.fondo-suave { background: #F4F5F7; }
+.pagina--estrecha { max-width: 920px; }
+.cabecera-ficha { display: flex; flex-direction: column; gap: 6px; }
+.titulo-limpio { font-size: 34px; font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--marino); }
+.texto-suave { margin: 0; font-size: 16px; line-height: 1.5; color: var(--texto-suave); }
+.caja {
+  background: var(--superficie); border: 1px solid #E3E5EA; border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(10, 30, 70, .05); padding: 28px; display: flex; flex-direction: column; gap: 20px;
+}
+.caja__cabecera { display: flex; flex-direction: column; gap: 6px; }
+.caja__titulo { font-size: 22px; font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--marino); }
+.caja__acciones { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+.caja .alerta { border-radius: 6px; }
+.caja--peligro { border-color: #F1C7D1; }
+.caja--peligro .caja__titulo { color: var(--error-texto); }
+.campo-login select, .campo-login textarea {
+  width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #D5D8DF; border-radius: 6px;
+  font: inherit; font-size: 17px; color: var(--texto); background: var(--superficie);
+}
+.campo-login textarea { padding: 12px 14px; line-height: 1.5; resize: vertical; }
+.campo-login select:focus, .campo-login textarea:focus { outline: none; border-color: var(--frambuesa); box-shadow: 0 0 0 3px rgba(214, 39, 79, .2); }
+.campo-login__fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.etiqueta-falsa { font-size: 16px; font-weight: 700; color: var(--marino); }
+.rejilla-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.campo-ancho { grid-column: 1 / -1; }
+.visible { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--texto-suave); cursor: pointer; white-space: nowrap; }
+.visible input { width: 18px; height: 18px; accent-color: var(--frambuesa); }
+.nota-visible { font-size: 13px; font-weight: 600; color: var(--exito-texto); }
+.check-limpio { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 1.45; color: var(--pizarra); cursor: pointer; }
+.check-limpio input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--frambuesa); }
+.check-limpio--caja { min-height: 50px; align-items: center; padding: 0 14px; border: 1px solid #D5D8DF; border-radius: 6px; }
+.check-limpio--caja input { margin-top: 0; }
+.boton-ancho-auto { padding: 0 26px; flex: none; }
+.boton-secundario-limpio {
+  min-height: 46px; padding: 0 22px; border: 1px solid var(--marino); border-radius: 6px; background: var(--superficie);
+  color: var(--marino); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.boton-secundario-limpio:hover { background: var(--marino); color: #fff; }
+.boton-texto-limpio { border: 0; background: none; padding: 6px 4px; font: inherit; font-size: 15px; font-weight: 700; color: var(--frambuesa); cursor: pointer; }
+.boton-texto-limpio[data-confirmar="si"] { color: var(--error-texto); text-decoration: underline; }
+.boton-peligro {
+  min-height: 46px; padding: 0 22px; border: 0; border-radius: 6px; background: var(--error-texto); color: #fff;
+  font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.boton-peligro:hover { background: #7E1530; }
+.estado-perfil { flex-direction: row; align-items: flex-start; gap: 18px; }
+.estado-perfil__punto { flex: none; width: 14px; height: 14px; margin-top: 8px; border-radius: 50%; background: #B8BCC8; box-shadow: 0 0 0 5px #EEF0F3; }
+.estado-perfil__punto.es-visible { background: #1E9E5A; box-shadow: 0 0 0 5px #D9F2E4; }
+.estado-perfil__texto { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.sub-form { display: flex; flex-direction: column; gap: 16px; padding-top: 20px; border-top: 1px solid #EEF0F3; }
+.sub-form__titulo { margin: 0; font-size: 17px; font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--marino); }
+.lista-proyectos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lista-proyectos__vacio { color: var(--texto-suave); font-size: 16px; }
+.proyecto { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 16px; border: 1px solid #E3E5EA; border-radius: 8px; }
+.proyecto__titulo { font-size: 17px; font-weight: 700; color: var(--marino); text-decoration: none; }
+.proyecto__titulo:hover { text-decoration: underline; }
+.proyecto__desc { margin: 4px 0 0; font-size: 15px; color: var(--texto-suave); overflow-wrap: anywhere; }
+.proyecto__acciones { display: flex; gap: 6px; flex: none; }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.competencias { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.competencias__lista { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.competencia { display: grid; grid-template-columns: 1fr 110px 36px; gap: 8px; align-items: center; }
+.competencia select { min-height: 44px; padding: 0 10px; border: 1px solid #D5D8DF; border-radius: 6px; font: inherit; font-size: 16px; background: var(--superficie); color: var(--texto); }
+.competencia__quitar { width: 36px; height: 36px; border: 0; border-radius: 6px; background: none; font-size: 22px; line-height: 1; color: var(--texto-suave); cursor: pointer; }
+.competencia__quitar:hover { background: #F1F2F5; color: var(--error-texto); }
+@media (max-width: 720px) {
+  .rejilla-campos, .dos-columnas { grid-template-columns: 1fr; }
+  .caja { padding: 20px; }
+  .estado-perfil { flex-direction: column; }
+  .proyecto { flex-direction: column; }
+}

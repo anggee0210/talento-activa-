@@ -8,6 +8,7 @@ const opciones = {
     activar: 'src/view/activar/main.ts',
     login: 'src/view/login/main.ts',
     admin: 'src/view/admin/main.ts',
+    ficha: 'src/view/ficha/main.ts',
   },
   outdir: 'src/view/public/js',
   bundle: true,

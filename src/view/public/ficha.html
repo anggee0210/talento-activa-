@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi ficha · Talento Xarxatec Activa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body class="fondo-suave">
+  <header class="cabecera">
+    <div class="cabecera__dentro">
+      <a class="logo logo--oscuro" href="/ficha.html"><span class="logo__icono" aria-hidden="true">X</span><span class="logo__texto"><b>Xarxatec</b> <span>Activa</span></span><span class="logo__sello">Alumno</span></a>
+      <nav class="menu" aria-label="Secciones de la ficha">
+        <a class="menu__enlace" href="#form-datos">Perfil</a>
+        <a class="menu__enlace" href="#seccion-proyectos">Proyectos</a>
+        <a class="menu__enlace" href="#seccion-competencias">Competencias</a>
+        <a class="menu__enlace" href="#seccion-cuenta">Cuenta</a>
+      </nav>
+      <button class="cabecera__salir" id="boton-salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main class="pagina pagina--estrecha" id="ficha" hidden>
+    <div class="cabecera-ficha">
+      <h1 class="titulo-limpio">Mi ficha</h1>
+      <p class="texto-suave" id="saludo">Tu perfil profesional para las empresas de Xarxatec Activa.</p>
+    </div>
+    <p class="aviso-flotante" id="aviso" role="status" aria-live="polite" hidden></p>
+
+    <!-- Estado del perfil: publicar exige consentimiento explícito -->
+    <section class="caja estado-perfil" id="estado-perfil" aria-labelledby="estado-titulo">
+      <span class="estado-perfil__punto" id="estado-punto" aria-hidden="true"></span>
+      <div class="estado-perfil__texto">
+        <h2 class="caja__titulo" id="estado-titulo">Tu perfil está oculto</h2>
+        <p class="texto-suave" id="estado-detalle"></p>
+        <label class="check-limpio" id="consentimiento-zona">
+          <input id="consentimiento" type="checkbox">
+          <span>Doy mi consentimiento para que las empresas de Xarxatec Activa vean mi nombre, mi edición, mis proyectos y competencias, y los campos que marque como visibles.</span>
+        </label>
+        <p class="alerta" id="estado-alerta" role="alert" hidden></p>
+      </div>
+      <button class="boton-login boton-ancho-auto" id="boton-estado" type="button">Publicar mi perfil</button>
+    </section>
+
+    <!-- Datos + privacidad por campo -->
+    <form class="caja" id="form-datos" novalidate aria-labelledby="t-datos">
+      <div class="caja__cabecera">
+        <h2 class="caja__titulo" id="t-datos">Datos del perfil</h2>
+        <p class="texto-suave">Activa «Visible» en cada dato que quieras mostrar a las empresas. Lo que no marques queda oculto.</p>
+      </div>
+      <div class="rejilla-campos">
+        <div class="campo-login campo-ancho">
+          <div class="campo-login__fila"><label for="f-nombre">Nombre</label><span class="nota-visible">Siempre visible</span></div>
+          <input id="f-nombre" name="nombre" maxlength="120" required>
+        </div>
+        <div class="campo-login campo-ancho">
+          <div class="campo-login__fila"><label for="f-bio">Sobre mí</label><label class="visible"><input type="checkbox" data-privacy="bio"> Visible</label></div>
+          <textarea id="f-bio" name="bio" maxlength="2000" rows="4" placeholder="Qué haces, qué te interesa, de dónde vienes…"></textarea>
+        </div>
+        <div class="campo-login">
+          <div class="campo-login__fila"><label for="f-ubicacion">Ubicación</label><label class="visible"><input type="checkbox" data-privacy="ubicacion"> Visible</label></div>
+          <input id="f-ubicacion" name="ubicacion" maxlength="120" placeholder="Ciudad">
+        </div>
+        <div class="campo-login">
+          <div class="campo-login__fila"><label for="f-modalidad">Modalidad</label><label class="visible"><input type="checkbox" data-privacy="modalidad"> Visible</label></div>
+          <select id="f-modalidad" name="modalidad">
+            <option value="">Sin indicar</option><option value="remoto">Remoto</option><option value="presencial">Presencial</option><option value="hibrido">Híbrido</option>
+          </select>
+        </div>
+        <div class="campo-login">
+          <div class="campo-login__fila"><label for="f-estado-laboral">Situación</label><label class="visible"><input type="checkbox" data-privacy="estado_laboral"> Visible</label></div>
+          <select id="f-estado-laboral" name="estado_laboral">
+            <option value="">Sin indicar</option><option value="buscando">Buscando empleo</option><option value="trabajando">Trabajando</option>
+          </select>
+        </div>
+        <div class="campo-login">
+          <div class="campo-login__fila"><span class="etiqueta-falsa">Traslado</span><label class="visible"><input type="checkbox" data-privacy="disponibilidad_traslado"> Visible</label></div>
+          <label class="check-limpio check-limpio--caja"><input id="f-traslado" name="disponibilidad_traslado" type="checkbox"> <span>Dispuesto/a a cambiar de ciudad</span></label>
+        </div>
+        <div class="campo-login">
+          <div class="campo-login__fila"><label for="f-linkedin">LinkedIn</label><label class="visible"><input type="checkbox" data-privacy="linkedin"> Visible</label></div>
+          <input id="f-linkedin" name="linkedin" type="url" maxlength="300" placeholder="https://www.linkedin.com/in/…">
+        </div>
+        <div class="campo-login">
+          <div class="campo-login__fila"><label for="f-github">GitHub</label><label class="visible"><input type="checkbox" data-privacy="github"> Visible</label></div>
+          <input id="f-github" name="github" type="url" maxlength="300" placeholder="https://github.com/…">
+        </div>
+      </div>
+      <p class="alerta" role="alert" hidden></p>
+      <div class="caja__acciones"><button class="boton-login boton-ancho-auto" type="submit">Guardar cambios</button></div>
+    </form>
+
+    <!-- Empleo -->
+    <section class="caja" id="seccion-empleo" aria-labelledby="t-empleo">
+      <div class="caja__cabecera">
+        <h2 class="caja__titulo" id="t-empleo">Empleo</h2>
+        <p class="texto-suave">Si trabajas en una empresa socia de Xarxatec Activa, indícalo aquí.</p>
+      </div>
+      <div class="campo-login">
+        <div class="campo-login__fila"><label for="f-empresa">Empresa</label><label class="visible"><input type="checkbox" id="f-empresa-visible"> Visible</label></div>
+        <select id="f-empresa"></select>
+      </div>
+      <p class="alerta" role="alert" hidden></p>
+      <div class="caja__acciones"><button class="boton-secundario-limpio" id="guardar-empleo" type="button">Guardar empleo</button></div>
+    </section>
+
+    <!-- Proyectos -->
+    <section class="caja" id="seccion-proyectos" aria-labelledby="t-proyectos">
+      <div class="caja__cabecera">
+        <h2 class="caja__titulo" id="t-proyectos">Proyectos</h2>
+        <p class="texto-suave">Repositorios o webs que muestren tu trabajo. Se ven cuando tu perfil es visible.</p>
+      </div>
+      <ul class="lista-proyectos" id="lista-proyectos"></ul>
+      <form class="sub-form" id="form-proyecto" novalidate>
+        <h3 class="sub-form__titulo" id="proyecto-modo">Añadir proyecto</h3>
+        <div class="rejilla-campos">
+          <div class="campo-login"><label for="p-titulo">Título</label><input id="p-titulo" name="titulo" maxlength="120" required></div>
+          <div class="campo-login"><label for="p-url">Enlace (https)</label><input id="p-url" name="url" type="url" maxlength="300" placeholder="https://github.com/…" required></div>
+          <div class="campo-login campo-ancho"><label for="p-descripcion">Descripción <span class="opcional">(opcional)</span></label><textarea id="p-descripcion" name="descripcion" maxlength="1000" rows="2"></textarea></div>
+        </div>
+        <p class="alerta" role="alert" hidden></p>
+        <div class="caja__acciones">
+          <button class="boton-texto-limpio" id="cancelar-proyecto" type="button" hidden>Cancelar</button>
+          <button class="boton-secundario-limpio" type="submit" id="enviar-proyecto">Añadir proyecto</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Competencias -->
+    <section class="caja" id="seccion-competencias" aria-labelledby="t-competencias">
+      <div class="caja__cabecera">
+        <h2 class="caja__titulo" id="t-competencias">Competencias</h2>
+        <p class="texto-suave">Elige del catálogo y marca tu nivel. Las empresas filtran por esto.</p>
+      </div>
+      <div class="dos-columnas">
+        <div class="competencias" data-tipo="skills">
+          <h3 class="sub-form__titulo">Tecnologías</h3>
+          <ul class="competencias__lista" id="lista-skills"></ul>
+          <button class="boton-texto-limpio" type="button" data-anadir="skills">+ Añadir tecnología</button>
+        </div>
+        <div class="competencias" data-tipo="idiomas">
+          <h3 class="sub-form__titulo">Idiomas</h3>
+          <ul class="competencias__lista" id="lista-idiomas"></ul>
+          <button class="boton-texto-limpio" type="button" data-anadir="idiomas">+ Añadir idioma</button>
+        </div>
+      </div>
+      <p class="alerta" role="alert" hidden></p>
+      <div class="caja__acciones"><button class="boton-secundario-limpio" id="guardar-competencias" type="button">Guardar competencias</button></div>
+    </section>
+
+    <!-- Cuenta: derecho al olvido -->
+    <section class="caja caja--peligro" id="seccion-cuenta" aria-labelledby="t-cuenta">
+      <div class="caja__cabecera">
+        <h2 class="caja__titulo" id="t-cuenta">Borrar mi cuenta</h2>
+        <p class="texto-suave">Se eliminan tu cuenta y todos tus datos: ficha, proyectos y competencias. No se puede deshacer.</p>
+      </div>
+      <form class="sub-form" id="form-borrar" novalidate>
+        <div class="campo-login"><label for="b-password">Confirma con tu contraseña</label><input id="b-password" name="password" type="password" autocomplete="current-password" maxlength="256" required></div>
+        <label class="check-limpio"><input id="b-confirmo" type="checkbox"> <span>Entiendo que se borrarán todos mis datos de forma definitiva.</span></label>
+        <p class="alerta" role="alert" hidden></p>
+        <div class="caja__acciones"><button class="boton-peligro" type="submit">Borrar mi cuenta y mis datos</button></div>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/js/ficha.js"></script>
+</body>
+</html>
