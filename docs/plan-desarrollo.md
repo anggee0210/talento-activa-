@@ -127,7 +127,7 @@ En cada conexión, de forma autónoma:
   si el perfil es visible. Tests.
 - [ ] **T18b · Miniatura de proyecto:** subida manual a Supabase Storage
   (`thumbnail_url`); pendiente de configurar bucket y claves. Tests.
-- [ ] **T19 · Skills e idiomas:** catálogo + asociación N:M con nivel
+- [x] **T19 · Skills e idiomas:** catálogo + asociación N:M con nivel
   (`Skill_student_rel`, `Language_student_rel`). Tests.
 
 > Fases 2 (escaparate/empresas), 3 (automatizaciones/emails) y 4 (chatbot) se

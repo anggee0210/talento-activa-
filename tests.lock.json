@@ -220,6 +220,14 @@
     "tests/controller/proyectos.test.ts": {
       "sha256": "5ffea8eed286a8f03079d7897d010ae967e7a823a120d6003f797b87276bc518",
       "lockedAt": "2026-12-01T10:19:01.727Z"
+    },
+    "tests/model/competencias.test.ts": {
+      "sha256": "bde0d8a5d36d3a1afca26c91effa6038882934cb28ef6c488f9e444e7028d138",
+      "lockedAt": "2026-12-01T11:00:44.328Z"
+    },
+    "tests/controller/competencias.test.ts": {
+      "sha256": "78c70c8a6f4dd04217d1f0b460762eb3dbbe0f77462133279f9e3624223d0be3",
+      "lockedAt": "2026-12-01T11:00:44.329Z"
     }
   }
 }

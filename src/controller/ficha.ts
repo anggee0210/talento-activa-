@@ -13,6 +13,7 @@ import { cookieBorrado, esProduccion } from './cookie-sesion.js';
 import {
   actualizarProyecto, borrarProyecto, crearProyecto, listarMisProyectos, LimiteProyectosError, type Proyecto,
 } from '../model/proyecto.js';
+import { obtenerMisCompetencias, reemplazarIdiomas, reemplazarSkills } from '../model/competencias.js';
 
 export interface DepsFicha {
   sql: () => Sql;
@@ -103,6 +104,33 @@ export function rutasFicha(deps: DepsFicha) {
     const id = c.get('actor')!.id;
     return (await borrarProyecto(deps.sql(), id, id, c.req.param('pid'))) ? c.json({ ok: true }) : c.json(ERROR_SIN_FICHA, 404);
   });
+
+  // Skills e idiomas: se leen juntos y se reemplaza cada lista completa.
+  rutas.get('/competencias', async (c) => {
+    const competencias = await obtenerMisCompetencias(deps.sql(), c.get('actor')!.id);
+    return competencias ? c.json(competencias) : c.json(ERROR_SIN_FICHA, 404);
+  });
+
+  for (const [ruta, reemplazar, clave] of [
+    ['/skills', reemplazarSkills, 'skills'], ['/idiomas', reemplazarIdiomas, 'idiomas'],
+  ] as const) {
+    rutas.put(ruta, async (c) => {
+      let lista: unknown;
+      try {
+        lista = await c.req.json();
+      } catch {
+        return c.json(ERROR_DATOS, 400);
+      }
+      const id = c.get('actor')!.id;
+      try {
+        const resultado = await reemplazar(deps.sql(), id, id, lista as never);
+        return resultado ? c.json({ [clave]: resultado }) : c.json(ERROR_SIN_FICHA, 404);
+      } catch (e) {
+        if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);
+        throw e;
+      }
+    });
+  }
 
   // Estado del perfil: activar exige consentimiento explícito; inactivar, nada.
   rutas.put('/estado', async (c) => {
