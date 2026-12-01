@@ -1,5 +1,5 @@
 // Controlador de la ficha del propio alumno: /api/ficha (solo ALUMNO verificado).
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import type { Sql } from '../model/db.js';
 import { DatosNoValidosError } from '../model/errores.js';
 import { actualizarFicha, obtenerFicha, type Ficha } from '../model/ficha.js';
@@ -10,6 +10,9 @@ import { asignarEmpleo, listarEmpresasSocias } from '../model/empleo.js';
 import { activarPerfil, inactivarPerfil } from '../model/estado.js';
 import { borrarMiCuenta, ContrasenaIncorrectaError } from '../model/olvido.js';
 import { cookieBorrado, esProduccion } from './cookie-sesion.js';
+import {
+  actualizarProyecto, borrarProyecto, crearProyecto, listarMisProyectos, LimiteProyectosError, type Proyecto,
+} from '../model/proyecto.js';
 
 export interface DepsFicha {
   sql: () => Sql;
@@ -59,6 +62,46 @@ export function rutasFicha(deps: DepsFicha) {
     }
     c.header('Set-Cookie', cookieBorrado(deps.seguro ?? esProduccion()));
     return c.json({ ok: true });
+  });
+
+  // Proyectos del propio alumno.
+  const proyectoParaAlumno = ({ student_id: _, ...resto }: Proyecto) => resto;
+  const errorProyecto = (c: Context, e: unknown) => {
+    if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);
+    if (e instanceof LimiteProyectosError) return c.json({ error: e.message }, 409);
+    throw e;
+  };
+
+  rutas.get('/proyectos', async (c) =>
+    c.json({ proyectos: (await listarMisProyectos(deps.sql(), c.get('actor')!.id)).map(proyectoParaAlumno) }));
+
+  rutas.post('/proyectos', async (c) => {
+    const body = await leerObjeto(c);
+    if (!body) return c.json(ERROR_DATOS, 400);
+    const id = c.get('actor')!.id;
+    try {
+      const proyecto = await crearProyecto(deps.sql(), id, id, body);
+      return proyecto ? c.json({ proyecto: proyectoParaAlumno(proyecto) }, 201) : c.json(ERROR_SIN_FICHA, 404);
+    } catch (e) {
+      return errorProyecto(c, e);
+    }
+  });
+
+  rutas.patch('/proyectos/:pid', async (c) => {
+    const body = await leerObjeto(c);
+    if (!body) return c.json(ERROR_DATOS, 400);
+    const id = c.get('actor')!.id;
+    try {
+      const proyecto = await actualizarProyecto(deps.sql(), id, id, c.req.param('pid'), body);
+      return proyecto ? c.json({ proyecto: proyectoParaAlumno(proyecto) }) : c.json(ERROR_SIN_FICHA, 404);
+    } catch (e) {
+      return errorProyecto(c, e);
+    }
+  });
+
+  rutas.delete('/proyectos/:pid', async (c) => {
+    const id = c.get('actor')!.id;
+    return (await borrarProyecto(deps.sql(), id, id, c.req.param('pid'))) ? c.json({ ok: true }) : c.json(ERROR_SIN_FICHA, 404);
   });
 
   // Estado del perfil: activar exige consentimiento explícito; inactivar, nada.

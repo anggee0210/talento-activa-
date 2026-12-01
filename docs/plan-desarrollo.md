@@ -122,8 +122,11 @@ En cada conexión, de forma autónoma:
 - [x] **T16 · Estado activo/inactivo:** el alumno (y el admin) cambian `estado`;
   un `inactivo` no es consultable por empresas. Tests de enforcement.
 - [x] **T17 · Derecho al olvido:** borrado en cascada de datos del alumno. Tests.
-- [ ] **T18 · Proyectos:** CRUD de `Project` vinculado al alumno; validar URL;
-  miniatura por subida manual. Tests.
+- [x] **T18a · Proyectos:** CRUD de `Project` del propio alumno (`/api/ficha/proyectos`),
+  URL https validada, máx. 20; empresas en `GET /api/perfiles/:id/proyectos` solo
+  si el perfil es visible. Tests.
+- [ ] **T18b · Miniatura de proyecto:** subida manual a Supabase Storage
+  (`thumbnail_url`); pendiente de configurar bucket y claves. Tests.
 - [ ] **T19 · Skills e idiomas:** catálogo + asociación N:M con nivel
   (`Skill_student_rel`, `Language_student_rel`). Tests.
 

@@ -212,6 +212,14 @@
     "tests/controller/alumnos-proyeccion.test.ts": {
       "sha256": "77191748223071440d3fd435a2ead77abe3edee68152cbb9c781f5aeac685b0d",
       "lockedAt": "2026-12-01T10:14:55.091Z"
+    },
+    "tests/model/proyecto.test.ts": {
+      "sha256": "43dff0ce0d91ef9956a0c92052f00d2c91260e08a93f7e2d841cb58a6ed4b57c",
+      "lockedAt": "2026-12-01T10:19:01.726Z"
+    },
+    "tests/controller/proyectos.test.ts": {
+      "sha256": "5ffea8eed286a8f03079d7897d010ae967e7a823a120d6003f797b87276bc518",
+      "lockedAt": "2026-12-01T10:19:01.727Z"
     }
   }
 }

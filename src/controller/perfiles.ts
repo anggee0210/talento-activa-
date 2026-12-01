@@ -3,6 +3,7 @@
 import { Hono } from 'hono';
 import type { Sql } from '../model/db.js';
 import { listarPerfilesVisibles, obtenerPerfilVisible } from '../model/perfiles.js';
+import { listarProyectosVisibles } from '../model/proyecto.js';
 import type { EntornoSesion } from './sesion-mw.js';
 import { rutaNegocio } from './negocio.js';
 
@@ -16,6 +17,11 @@ export function rutasPerfiles(deps: { sql: () => Sql; seguro?: boolean }) {
   rutas.get('/:id', async (c) => {
     const perfil = await obtenerPerfilVisible(deps.sql(), c.req.param('id'));
     return perfil ? c.json({ perfil }) : c.json({ error: 'No encontrado' }, 404);
+  });
+
+  rutas.get('/:id/proyectos', async (c) => {
+    const proyectos = await listarProyectosVisibles(deps.sql(), c.req.param('id'));
+    return proyectos ? c.json({ proyectos }) : c.json({ error: 'No encontrado' }, 404);
   });
 
   return rutas;
