@@ -173,8 +173,10 @@ export async function actualizarFicha(
 
     const nuevos: Record<string, unknown> = { ...columnas, filled_at: ahora };
     if (privacy) nuevos.privacy = { ...antes.privacy, ...privacy };
-    // Coherencia con el empleo: quien vuelve a buscar ya no trabaja en esa empresa.
-    if (columnas.estado_laboral === 'buscando' && antes.current_company_id !== null) nuevos.current_company_id = null;
+    // Coherencia con el empleo: sin estado 'trabajando' (buscando o null) no hay empresa.
+    if ('estado_laboral' in columnas && columnas.estado_laboral !== 'trabajando' && antes.current_company_id !== null) {
+      nuevos.current_company_id = null;
+    }
 
     const valores = { ...nuevos, ...(nuevos.privacy ? { privacy: tx.json(nuevos.privacy as never) } : {}) };
     const [despues] = await tx<Ficha[]>`

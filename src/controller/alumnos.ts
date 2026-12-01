@@ -75,8 +75,7 @@ export function rutasAlumnos(deps: DepsAlumnos) {
     if (body?.estado !== 'inactivo') return c.json(ERROR_DATOS, 400);
     const ficha = await inactivarPerfil(deps.sql(), c.get('actor')!.id, { studentId: c.req.param('id') });
     if (!ficha) return c.json({ error: 'No encontrado' }, 404);
-    const { user_id: _, ...alumno } = ficha;
-    return c.json({ alumno });
+    return c.json({ alumno: ficha });
   });
 
   // Empleo de un alumno (por id de su ficha): el admin lo asigna, cambia o quita.
@@ -86,8 +85,7 @@ export function rutasAlumnos(deps: DepsAlumnos) {
     try {
       const ficha = await asignarEmpleo(deps.sql(), c.get('actor')!.id, { studentId: c.req.param('id') }, body.current_company_id as string | null);
       if (!ficha) return c.json({ error: 'No encontrado' }, 404);
-      const { user_id: _, ...alumno } = ficha;
-      return c.json({ alumno });
+      return c.json({ alumno: ficha });
     } catch (e) {
       if (e instanceof DatosNoValidosError) return c.json(ERROR_DATOS, 400);
       throw e;

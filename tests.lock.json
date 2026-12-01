@@ -204,6 +204,14 @@
     "tests/controller/olvido.test.ts": {
       "sha256": "22867bc2daf433a1d48a22735fd25e7b945c51482a6e25d5736174499a6444f3",
       "lockedAt": "2026-12-01T10:09:02.932Z"
+    },
+    "tests/model/empleo-coherencia.test.ts": {
+      "sha256": "2540662c9e45f869a5371011b343afd34b7a85dbabd867c73334b71878dc03ef",
+      "lockedAt": "2026-12-01T10:14:55.091Z"
+    },
+    "tests/controller/alumnos-proyeccion.test.ts": {
+      "sha256": "77191748223071440d3fd435a2ead77abe3edee68152cbb9c781f5aeac685b0d",
+      "lockedAt": "2026-12-01T10:14:55.091Z"
     }
   }
 }

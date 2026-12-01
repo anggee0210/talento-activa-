@@ -164,7 +164,7 @@ no se almacenan datos de alumnos que no la completaron.
 - **Empleo** (`current_company_id`, decidido por la responsable): lo **declara el
   alumno** eligiendo entre las empresas **socias** (o ninguna) y el **admin** puede
   asignarlo, cambiarlo o quitarlo (auditado). Asignar empresa implica
-  `estado_laboral = 'trabajando'`; pasar a `'buscando'` vacía la empresa; quitarla
+  `estado_laboral = 'trabajando'`; pasar a `'buscando'` o dejarlo en blanco (`null`) vacía la empresa; quitarla
   no cambia el estado (puede trabajar en una no socia). Si la empresa deja de ser
   socia el vínculo se mantiene, pero la sección de socias filtra por `es_socia`.
   La visibilidad la decide siempre el alumno.
