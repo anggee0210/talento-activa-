@@ -78,9 +78,7 @@ a { color: var(--frambuesa); }
 
 .acceso__form-zona {
   flex: 1 1 min(480px, 100%); min-width: 0; padding: 56px 24px; display: flex; align-items: center; justify-content: center;
-  background-color: var(--fondo);
-  background-image: radial-gradient(rgba(10, 30, 70, .14) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
+  background: var(--superficie);
 }
 
 /* Logotipo tipográfico: Xarxatec + Activa (frambuesa) + sello. */
@@ -96,7 +94,8 @@ a { color: var(--frambuesa); }
 .logo__sello { padding: 3px 8px; border: 1.5px solid currentColor; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; opacity: .85; }
 
 .form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 22px; }
-.form--tarjeta { max-width: 440px; padding: 40px 36px; background: var(--superficie); border: 2px solid var(--marino); box-shadow: var(--sombra-bloque); }
+/* Zona de acceso sobria: el formulario va limpio sobre blanco, con aire. */
+.form--tarjeta { max-width: 400px; gap: 24px; }
 .form__cabecera { display: flex; flex-direction: column; gap: 10px; }
 .form__cabecera h2 { font-size: 30px; }
 .form__cabecera h2::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 14px; background: var(--frambuesa); }
@@ -104,11 +103,11 @@ a { color: var(--frambuesa); }
 .campo { display: flex; flex-direction: column; gap: 6px; }
 .campo label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--pizarra); }
 .campo input, .campo select, .campo textarea {
-  min-height: 48px; padding: 0 14px; border: 2px solid var(--borde); border-radius: var(--radio);
+  min-height: 48px; padding: 0 14px; border: 1px solid var(--borde); border-radius: var(--radio);
   font: inherit; font-size: 16px; color: var(--texto); background: var(--superficie); transition: border-color .15s, box-shadow .15s;
 }
 .campo textarea { padding: 12px 14px; min-height: 120px; resize: vertical; }
-.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--marino); box-shadow: 4px 4px 0 0 var(--frambuesa); }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--marino); box-shadow: 0 0 0 3px rgba(10, 30, 70, .12); }
 .boton {
   min-height: 52px; padding: 0 28px; border: 0; border-radius: var(--radio); background: var(--frambuesa); color: #fff;
   font: inherit; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 4px;
@@ -116,18 +115,17 @@ a { color: var(--frambuesa); }
   transition: background .15s, box-shadow .15s, transform .15s;
 }
 .boton::after { content: "\2192"; font-size: 18px; letter-spacing: 0; transition: transform .15s; }
-.boton:hover { background: var(--frambuesa-osc); box-shadow: 6px 6px 0 0 var(--marino); transform: translate(-2px, -2px); }
-.boton:hover::after { transform: translateX(4px); }
+.boton:hover { background: var(--frambuesa-osc); }
+.boton:hover::after { transform: translateX(3px); }
 .boton:disabled { opacity: .6; cursor: progress; box-shadow: none; transform: none; }
 .alerta { margin: 0; padding: 12px 14px; border-left: 5px solid var(--frambuesa); background: var(--error-fondo); color: var(--error-texto); font-size: 14px; }
-.aviso { margin: 0; padding: 14px 16px; border-left: 5px solid var(--marino); background: var(--fondo); font-size: 14px; line-height: 1.5; color: var(--pizarra); }
+.aviso { margin: 0; padding: 14px 16px; border-left: 3px solid var(--marino); background: var(--fondo); font-size: 14px; line-height: 1.5; color: var(--pizarra); }
 
 @media (max-width: 700px) {
   .acceso__marca { padding: 28px 16px 0; gap: 28px; }
   .cinta { margin-left: -16px; margin-right: -16px; }
   .marca-agua { top: 70px; }
   .acceso__form-zona { padding: 32px 16px; }
-  .form--tarjeta { padding: 28px 20px; box-shadow: 8px 8px 0 0 var(--marino); }
   .logo__texto { font-size: 18px; }
 }
 
