@@ -4,17 +4,15 @@ import type { Sql } from '../model/db.js';
 import { DatosNoValidosError } from '../model/errores.js';
 import { EmailYaRegistradoError } from '../model/usuario.js';
 import { altaAlumno, listarAlumnosDeEdicion, EdicionNoEncontradaError } from '../model/alumno.js';
-import { emailInvitacion, enviadorPorDefecto, urlBasePorDefecto, type EnviadorEmail } from '../model/email.js';
+import { enviadorInvitacion, type DepsInvitacionEmail } from './invitacion-email.js';
 import { cargarSesion, type EntornoSesion } from './sesion-mw.js';
 import { requiereRol } from './autorizacion.js';
 import { requiereVerificado } from './verificado.js';
 import { leerObjeto } from './cuerpo.js';
 
-export interface DepsAlumnos {
+export interface DepsAlumnos extends DepsInvitacionEmail {
   sql: () => Sql;
   seguro?: boolean;
-  email?: EnviadorEmail;
-  urlBase?: string;
 }
 
 const ERROR_DATOS = { error: 'Datos no válidos' } as const;
@@ -22,8 +20,7 @@ const FORMATO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 
 export function rutasAlumnos(deps: DepsAlumnos) {
   const rutas = new Hono<EntornoSesion>();
-  const email = () => deps.email ?? enviadorPorDefecto();
-  const urlBase = () => deps.urlBase ?? urlBasePorDefecto();
+  const enviarInvitacion = enviadorInvitacion(deps);
 
   rutas.use('*', cargarSesion(deps), requiereRol('ADMIN'), requiereVerificado(deps), async (c, next) => {
     await next();
@@ -54,10 +51,7 @@ export function rutasAlumnos(deps: DepsAlumnos) {
       if (e instanceof EmailYaRegistradoError) return c.json({ error: e.message }, 409);
       throw e;
     }
-    try {
-      await email().enviar(emailInvitacion(alta.usuario.email, alta.token, urlBase(), alta.expira));
-    } catch (e) {
-      console.error('No se pudo enviar la invitación:', (e as Error).message);
+    if (!(await enviarInvitacion(alta.usuario.email, alta.token, alta.expira))) {
       return c.json({ error: 'Alumno dado de alta, pero no se pudo enviar la invitación' }, 502);
     }
     const { alumno, usuario } = alta;

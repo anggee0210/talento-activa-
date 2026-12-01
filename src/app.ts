@@ -6,6 +6,7 @@ import { rutasAuth } from './controller/auth.js';
 import { rutasMe } from './controller/me.js';
 import { rutasEdiciones } from './controller/ediciones.js';
 import { rutasAlumnos } from './controller/alumnos.js';
+import { rutasEmpresas } from './controller/empresas.js';
 import { origenesDelEntorno, proteccionCsrf } from './controller/csrf.js';
 import type { EnviadorEmail } from './model/email.js';
 import { crearLimitesLogin, type LimitesLogin } from './model/limite-intentos.js';
@@ -36,6 +37,7 @@ export function crearApp(deps: DepsApp) {
   api.route('/me', rutasMe(deps));
   api.route('/ediciones', rutasEdiciones(deps));
   api.route('/alumnos', rutasAlumnos(deps));
+  api.route('/empresas', rutasEmpresas(deps));
   api.all('/*', (c) => c.json({ error: 'No encontrado' }, 404));
 
   const app = new Hono();

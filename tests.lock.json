@@ -144,6 +144,14 @@
     "tests/controller/alumnos.test.ts": {
       "sha256": "95bfce77a7e5b5b035827cc79c06f9605c1152e2b7f078a08b3294bfb07f24a0",
       "lockedAt": "2026-12-01T08:57:40.394Z"
+    },
+    "tests/model/empresa.test.ts": {
+      "sha256": "eab9ee454869114c55a1ca3305f5fa2e8086f3f9bb12e4b17321acb8791b6f94",
+      "lockedAt": "2026-12-01T09:11:26.732Z"
+    },
+    "tests/controller/empresas.test.ts": {
+      "sha256": "3ecba148c3969b8a9197ffc6d8756d288b4066f1a38d830ce8274156a84c1b77",
+      "lockedAt": "2026-12-01T09:11:26.733Z"
     }
   }
 }
